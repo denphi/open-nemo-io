@@ -1,0 +1,1501 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>(111) InGaAs/GaAs piezoelectric fields: open-nemo against Adachi 1985, Sánchez-Rojas 1994, Cho 2001 and Beya-Wakata 2011 &#8212; open-nemo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_05_zincblende_piezo_111';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Nitride sheet charges with a consistent reference: open-nemo against Dreyer et al. 2016" href="15_08_02_06_dreyer2016_nitride_sheet_charges.html" />
+    <link rel="prev" title="Paul, Luisier &amp; Klimeck 2010 and 2011: MVFF phonons from bulk Si to nanowires" href="15_08_02_04_paul2010_2011_mvff_phonons.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/open-nemo-logo-compact.svg" class="logo__image only-light" alt="open-nemo"/>
+    <img src="../../../_static/open-nemo-logo-compact-dark.svg" class="logo__image only-dark pst-js-only" alt="open-nemo"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    open-nemo: devices and concepts
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../00_start/00_01_getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../00_start/00_02_configuring_a_run.html">From the physics to a run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../00_start/00_03_library_map_and_conventions.html">What is where, and the conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../00_start/00_04_debugging_a_run.html">When a run goes wrong</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../00_start/00_05_command_line.html">The command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../00_start/00_06_examples.html">Examples</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../00_start/00_07_tools/index.html">Interactive tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../00_start/00_07_tools/00_07_01_opennemo_tools.html">open-nemo tools</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Devices and concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../01_bulk_band_structure/index.html">Bulk band structure</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/index.html">Tight-binding foundations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_01_crystal_structures_and_brillouin_zones.html">Crystal structures, reciprocal lattices and Brillouin zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_02_tight_binding_step_by_step.html">Tight binding step by step: the Si Hamiltonian by hand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_03_si_bands_dos_and_strain.html">Bulk Si: band structure, density of states and strain, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_04_tb_model_comparison.html">Tight-binding models compared: sp3s*, sp3s* + spin–orbit and sp3d5s* + spin–orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_05_effective_masses_and_nonparabolicity.html">Effective masses, nonparabolicity and warping from tight binding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_06_brillouin_zone_integration.html">Brillouin-zone integration: tetrahedra, Gaussians and local refinement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/index.html">Parameter sets and materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/01_02_01_dft_to_tight_binding.html">From DFT to tight binding: a localized-basis Kohn–Sham model of Si and its sp3 map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/01_02_02_tight_binding_parameter_fitting.html">Fitting tight-binding parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/01_02_03_alloys_vca_vs_random_supercell.html">Alloys: virtual crystal against random supercells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/01_02_04_wurtzite_nitrides_tight_binding.html">Wurtzite nitrides in tight binding: GaN, AlN and InN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/01_02_05_material_property_registry.html">Material properties: one registry over the parameter sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../01_bulk_band_structure/01_02_parameters_and_materials/01_02_06_learned_tb_relaxed_and_sige.html">Learned tight binding beyond affine bulk Si: relaxed sublattices and SiGe</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../02_kp_models/index.html">k·p models and III–V heterostructures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_01_eight_band_kp_heterostructures.html">The 8-band k·p model and III–V heterostructures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_02_quantum_well_optics.html">Optical transitions and absorption of quantum wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_03_excitons_at_the_absorption_edge.html">Excitons at the absorption edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_04_semipolar_nitride_polarization.html">Semipolar and nonpolar nitride layers: strain, polarization and the Stark shift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_05_hgte_quantum_wells.html">HgTe quantum wells: the inverted band order and the critical width</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_06_strain_dependent_spin_orbit.html">Strain-dependent spin–orbit coupling: the deformation potentials b′ and d′</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_07_nitride_qsgw_parameters.html">QSGW nitride parameters: crystal field, k-linear spin terms and alloy band edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../02_kp_models/02_08_extended_kane_and_k_linear_terms.html">Bulk inversion asymmetry beyond Kane’s B: the 14-band model, C_k and a spin-dependent Kane coupling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../03_strain/index.html">Strain</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../03_strain/03_01_strain_types_and_directions.html">Strain along different directions: valley splitting, deformation potentials and masses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../03_strain/03_02_strained_si_ge_heterostructure.html">Strained Si/Ge heterostructures: relaxation and band alignment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/index.html">Resonant tunneling diodes and superlattices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/index.html">Open systems, wells and superlattices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_01_greens_functions_from_scratch.html">Quantum transport from scratch: Green’s functions on a 1-D chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_02_bound_states_in_open_devices.html">Bound states in open devices: the charge no contact brings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_03_rtd_tutorial.html">Resonant tunneling diode, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_04_bands_from_coupled_wells.html">How bands emerge: from one quantum well to fifteen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_05_superlattice_minibands.html">Superlattices: from one resonance to minibands and Wannier–Stark ladders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_06_selective_state_filtering.html">Selective state filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_07_injection_from_lead_bloch_modes.html">Injection from the leads’ Bloch modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_08_transient_currents.html">Transient currents: time-dependent NEGF of a ballistic device</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/index.html">RTD models, scattering and self-consistency</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_01_rtd_scattering.html">Scattering in a resonant-tunnelling diode: what fills the valley</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_02_rtd_sequential_scattering.html">Sequential scattering, phonons and energy quadrature in a layered RTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_03_atomistic_vs_ema_rtd.html">The RTD atom by atom: sp3d5s* tight binding against the effective-mass model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_04_rtd_bulk_utb_wire.html">One double barrier in three dimensionalities: bulk, ultra-thin body and nanowire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_05_iii_v_x_and_l_valleys.html">The X and L valleys of III–Vs: indirect AlGaAs and Γ–X in AlAs barriers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_06_rtd_self_consistent_solver_choices.html">Self-consistent RTD I–V: how each bias point is started, continued and converged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_07_energy_grid_refinement.html">Energy grids of a self-consistent RTD: an error tolerance or a fixed number of points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_08_tb_stack_interfaces_alloys_and_reservoirs.html">Atomistic layer stacks: interface anions, alloy parameters and the reservoirs’ decay edge</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/index.html">Tunnel junctions and contacts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_01_esaki_tunnel_diode.html">An Esaki tunnel diode, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_02_schottky_contacts.html">Schottky contacts and contact resistance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_03_superconducting_contacts.html">Superconducting contacts and Andreev reflection</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../05_ultra_thin_bodies/index.html">Ultra-thin bodies and quantum wells</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/index.html">Subbands of films and wells</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_01_utb_subbands_vs_thickness.html">Ultra-thin bodies: subbands versus thickness, orientation and material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_02_quantum_well_valley_splitting.html">Valley splitting in Si quantum wells: well width and electric field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_03_ema_nonparabolicity.html">Nonparabolic effective mass against 8-band k·p: an InGaAs well and an RTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_04_excitons_in_wells_and_wires.html">Excitons in quantum wells and wires</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/index.html">Schrödinger–Poisson electrostatics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_01_si_mos_capacitor.html">A Si MOS capacitor: valley subbands, the dark space and the inversion capacitance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_02_hemt_2deg_schrodinger_poisson.html">A 2-D electron gas: Schrödinger–Poisson of an AlGaAs/GaAs HEMT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_03_delta_layers_periodic_poisson.html">δ layers, donor arrays and superlattices: a periodic Poisson and a k-resolved closed system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_04_film_electrostatics_model_choices.html">Thin films and inversion layers: carrier statistics, valley-resolved exchange, and the solvers behind them</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/index.html">UTB transistors and gate leakage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_01_utb_mosfet.html">An ultra-thin-body Si MOSFET: ballistic transport with transverse k</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_02_gate_oxide_tunnelling.html">Tunnelling through an ultrathin gate oxide: an atomistic oxide region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_03_gate_leakage_tunnelling_mass.html">Gate leakage in the effective-mass model: an energy-dependent tunnelling mass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../06_nanowire_transistors/index.html">Nanowire transistors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/index.html">Wires and gate geometries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_01_atomistic_wire_transport.html">Atomistic Si nanowire, step by step: from the crystal to bond currents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_02_gaa_nanowire_fet.html">Gate-all-around Si nanowire FET, step by step (effective-mass mode space)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_01_wire_direction_and_cross_section.html">Si nanowires: transport direction, diameter and cross-section shape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_02_wire_materials.html">Nanowires of different materials: Si, Ge, GaAs and InAs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_03_wire_tb_model_and_orbital_basis.html">Which tight-binding model for a nanowire? sp3s* against sp3d5s*, with and without spin–orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_04_p_type_si_nanowire.html">p-type Si nanowires: valence subbands, spin–orbit and hole transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_05_passivation_and_imported_structures.html">Passivation and imported (relaxed) structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/index.html">Self-consistent atomistic wire FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_01_self_consistent_tb_wire.html">A self-consistent tight-binding Si nanowire FET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_02_atomistic_charge_models.html">Two charge models for an atomistic device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_03_atomistic_gate_coverage.html">Gate coverage of a self-consistent tight-binding Si wire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_04_atomistic_vs_ema_wire_fet.html">A Si nanowire FET: atomistic channel against the effective-mass mode-space model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_05_atomistic_mode_space_and_charge_options.html">Mode-space bases and the atomistic charge: the numerical options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_06_bound_state_inertia_counts.html">Counting bound states by inertia: one factorization per slab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_07_small_signal_ac_and_transit_frequency.html">Small-signal AC response and the transit frequency of a self-consistent wire FET</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../06_nanowire_transistors/06_04_tunnel_fets/index.html">Tunnel FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_04_tunnel_fets/06_04_01_wire_tfet.html">A nanowire tunnel FET: band-to-band tunnelling and the 60 mV/decade limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_04_tunnel_fets/06_04_02_si_wire_tfet_phonons.html">Phonon-assisted tunnelling in a Si nanowire TFET</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../07_quantum_dots/index.html">Quantum dots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/index.html">Dot levels and strain</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_01_silicon_quantum_dot.html">Si quantum dot, step by step: confined states of a nanocrystal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_02_dot_shape_and_size.html">Quantum dots: size, shape and material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_03_dots_in_films_and_wires.html">Quantum dots in a wire and in a film: from quasi-1-D and 2-D to 0-D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_04_strained_inas_gaas_dot.html">Self-assembled InAs/GaAs quantum dots: strain and confinement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_05_kp_dots_and_wires.html">k·p dots and wires: the 8-band model on 2-D and 3-D grids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_06_two_electrons_in_a_dot.html">Two electrons in a dot: configuration interaction on tight-binding states</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../07_quantum_dots/07_02_donors_in_silicon/index.html">Donors in silicon</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_02_donors_in_silicon/07_02_01_donors_in_silicon.html">Donors in silicon: levels, Stark shift and the interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_02_donors_in_silicon/07_02_02_atomistic_donor_qubit.html">Atomistic donor qubit in silicon</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../07_quantum_dots/07_03_polarization_in_dots/index.html">Polarization in dots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_03_polarization_in_dots/07_03_01_nitride_dot_polarization.html">A GaN/AlN quantum dot: strain, polarization field and the quantum-confined Stark effect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../07_quantum_dots/07_03_polarization_in_dots/07_03_02_atomistic_piezoelectric_potential.html">The piezoelectric potential of an InAs/GaAs dot, atom by atom</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/index.html">2-D materials and nanotubes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_01_graphene_nanoribbons.html">Graphene nanoribbons: width families, edge states and quantized conductance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_02_cnt_bands_and_transport.html">Carbon nanotubes: chirality, band gaps and ballistic transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_03_tmd_monolayers.html">TMD monolayers: valleys, spin–orbit splitting and edge states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_04_tmd_transistor_limits.html">TMD transistors: the ballistic limit and the contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_05_tmd_ribbon_electrostatics.html">TMD ribbons: how far the gate reaches into the edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_06_twisted_bilayer_graphene.html">Twisted bilayer graphene: moiré cells, the Dirac velocity and the flat bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../08_2d_materials_and_nanotubes/08_07_topological_insulator_surface_warping.html">Topological-insulator surfaces: the Dirac cone and its hexagonal warping</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../09_phonons_and_mechanics/index.html">Phonons and mechanics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../09_phonons_and_mechanics/09_01_phonon_dispersion.html">Phonons from a valence force field, step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../09_phonons_and_mechanics/09_02_phonon_models_across_materials.html">Phonons across materials: Keating and enhanced valence force fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../09_phonons_and_mechanics/09_03_wire_phonons_and_thermal_conductance.html">Phonons in nanowires: transmission, thermal conductance and what scatters heat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../09_phonons_and_mechanics/09_04_diffusive_heat_transport.html">Diffusive heat transport with phonon Büttiker probes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../09_phonons_and_mechanics/09_05_thermoelectric_nanowires.html">Thermoelectric nanowires: Seebeck coefficient, power factor and ZT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../09_phonons_and_mechanics/09_06_anharmonic_third_order_and_bond_charges.html">Anharmonic force fields and the bond-charge model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../10_scattering/index.html">Scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/index.html">The SCBA and phonon scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_01_electron_phonon_scba.html">Electron–phonon scattering in NEGF, step by step (the self-consistent Born approximation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_02_mechanisms_compared.html">Scattering mechanisms compared: from ballistic to diffusive</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_03_cryogenic_and_remote_phonons.html">Cryogenic acoustic phonons and remote phonons of gate dielectrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_04_principal_part_and_alloy_valleys.html">The real part of inelastic self-energies, and alloy valley counts on a device band edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_05_contact_scattering.html">Scattering in the contacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_06_self_heating.html">Self-heating: hot phonons and their transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_07_ac_response_with_scattering.html">The small-signal admittance with phonon scattering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_01_scba_and_phonons/10_01_08_transient_with_scattering.html">Transient currents with scattering</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../10_scattering/10_02_mobility/index.html">Mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_01_si_mobility_bulk_limit.html">Phonon-limited mobility in the bulk limit: NEGF against Boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_02_mos2_phonon_limited_mobility.html">Phonon-limited mobility of monolayer MoS₂</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_03_mobility_beyond_one_valley.html">Mobility beyond one isotropic valley</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/index.html">Non-local and atomistic self-energies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_01_nonlocal_self_energies.html">Non-local scattering self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_02_bond_phonon_coupling.html">Electron–phonon coupling from ∂H/∂u with atomistic phonons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_03_nonlocal_scattering_in_mode_space.html">Non-local electron–phonon scattering in mode space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_04_mode_space_self_energy_basis.html">The basis of a mode-space self-energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_05_gw_correlation_in_transport.html">GW correlation self-energies in transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_06_image_charge_screening_by_the_leads.html">Image-charge screening by the leads in GW transport</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/index.html">Light, LEDs and recombination</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_01_photodiodes_and_leds.html">Photodiodes, solar cells and LEDs: electron–photon self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_02_intersubband_and_cascade.html">Intersubband light and crystal momentum: non-local photon self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_03_nitride_led_eqneq.html">A nitride LED with equilibrium and non-equilibrium regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_04_eqneq_filling_and_leakage.html">EqNeq options: Geng’s local-equilibrium filling, a series resistance and trap-level recombination</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_05_trap_assisted_tunnelling.html">Trap levels: capture, emission and trap-assisted tunnelling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_06_eqneq_numerical_options.html">EqNeq numerics: the energy window, the Newton residual and line search, the one-level balance, levels with no root, the shared G^R and the k·p chains’ transverse grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_07_qcl_cavity_and_lasing.html">A quantum-cascade laser in its cavity: gain saturation, clamping and the L–I curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_04_light_leds_and_recombination/10_04_08_eqneq_acoustic_band_and_holes.html">Acoustic phonons in EqNeq: the Kane band’s rate and the heavy holes’ deformation potential</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../11_disorder_and_variability/index.html">Disorder and variability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../11_disorder_and_variability/11_01_surface_roughness_wires.html">Surface roughness in Si nanowires: mean free path and localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../11_disorder_and_variability/11_02_surface_roughness_films.html">Surface roughness in ultra-thin films: the Δ²Λ² law</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../11_disorder_and_variability/11_03_alloy_disorder_sige_wires.html">Alloy disorder in SiGe nanowires: random atoms against the virtual crystal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../11_disorder_and_variability/11_04_alloy_scattering_born.html">Alloy scattering in the Born approximation: the potential, the rate and the self-energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../11_disorder_and_variability/11_05_random_dopants.html">Random discrete dopants: device-to-device variability of a nanowire transistor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../11_disorder_and_variability/11_06_statistical_disorder.html">Statistical roughness and impurity self-energies in films and wires</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/index.html">Spin and magnetic fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_01_spin_transport/index.html">Spin transport</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_01_spin_valves_and_datta_das.html">Spin valves and the Datta–Das transistor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_02_spin_relaxation_and_dephasing.html">Spin relaxation, dephasing and spin-potential probes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_03_spin_circuits_from_negf.html">Spin circuits from NEGF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_04_atomistic_fe_mgo_junction.html">An atomistic Fe/MgO/Fe tunnel junction from DFT</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/index.html">Torques and magnet dynamics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_01_spin_transfer_torque_and_switching.html">Spin-transfer torque and NEGF–LLG switching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_02_macrospin_second_order_anisotropy.html">Second-order anisotropy of a macrospin: barrier, switching field and switching exponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_03_spin_orbit_torque.html">Spin–orbit torque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_04_precessing_magnet_and_adiabatic_coupling.html">A precessing magnet: when the adiabatic NEGF–LLG coupling is not enough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_05_low_barrier_magnets_relaxation_and_pbit_mean.html">Low-barrier magnets: relaxation times, the p-bit’s mean and torque tables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/index.html">Magnetic fields and topological states</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_01_quantum_hall_edge_states.html">Quantum Hall edge states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_02_orbital_zeeman_and_landau_levels.html">Orbital Zeeman, Landau levels and hole g-factors in tight binding, effective mass and k·p</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_03_quantum_spin_hall_edges.html">Quantum spin Hall edges</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_04_three_dimensional_topological_insulators.html">Three-dimensional topological insulators: the surfaces of Bi₂Se₃</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../13_visualization/index.html">Devices and results in 3-D</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_01_devices_and_results_in_3d.html">Devices and results in 3-D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_02_scene_and_style_options.html">Resampling, parallel files, viewer pages and palettes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_03_band_structures_and_brillouin_zones.html">Band structures and Brillouin zones in pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_04_wavefunctions_and_states.html">Wave functions and quantum states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_05_currents_and_spectra_in_real_space.html">Currents and spectra in real space: bond currents, local densities of states and current spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_06_device_fields_in_3d.html">Device fields in three dimensions: a gate-all-around wire, a fin and a nanosheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../13_visualization/13_07_matrices_bases_and_convergence.html">Matrices, bases, self-energies and convergence: what the solvers see</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../14_performance/index.html">Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/index.html">Kernels and solver options</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_01_cost_scaling.html">How open-nemo’s costs scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_02_performance_switches.html">Performance switches: what each one changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_03_interface_sweeps.html">Interface-restricted sweeps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_04_energy_reduction.html">Energy integrals inside the kernels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_05_lead_reuse.html">Lead reuse across iterations and biases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_06_fp32_block_lanczos.html">Single-precision H₀ and multiple-start Lanczos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_07_lead_self_energy_and_solver_options.html">Lead self-energies, factorizations and eigensolvers: the algorithm settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_01_kernels_and_solver_options/14_01_08_nonlocal_charge_response.html">The nonlocal charge response of the self-consistent loop</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../14_performance/14_02_parallelism/index.html">Threads, MPI, domains and GPUs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_02_parallelism/14_02_01_mpi_energy_scaling.html">Parallel scaling: threads and MPI ranks over energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_02_parallelism/14_02_02_spatial_domain_decomposition.html">Spatial domain decomposition: one energy on several cores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_02_parallelism/14_02_03_threads_mpi_and_gpu_settings.html">Threads, MPI ranks and the GPU backend: the settings that place the work</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_02_parallelism/14_02_04_fault_tolerant_sweeps.html">Fault-tolerant sweeps: checkpoints that survive a lost rank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_02_parallelism/14_02_05_task_graphs_with_resilience.html">Task graphs with resilience: an asynchronous runtime for workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_02_parallelism/14_02_06_distributed_relaxation_domain_cut.html">Distributed relaxation: slabs or a process grid</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../14_performance/14_03_mode_space/index.html">Atomistic mode space</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_03_mode_space/14_03_01_atomistic_mode_space.html">Atomistic mode space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_03_mode_space/14_03_02_mode_space_compression.html">Mode-space compression: fewer sampled directions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_03_mode_space/14_03_03_mode_space_lead_self_energies.html">Mode-space lead self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_03_mode_space/14_03_04_mode_space_energy_chunks.html">Mode-space SCBA in energy chunks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../14_performance/14_03_mode_space/14_03_05_mode_space_enrichment_schedule.html">Mode-space enrichment in blocks</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Benchmarks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../validation_report.html">Validation report</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_01_nemo5/index.html">NEMO5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_01_nemo5/15_01_01_nemo5_mapping.html">NEMO5 → open-nemo mapping</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/index.html">Bulk bands and parameter sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_01_bulk_bands.html">Benchmark: bulk bands against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_02_tb_parameter_sets.html">NEMO5 parameter sets: open-nemo’s generated files against NEMO5’s own bulk bands</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_03_alloys.html">Alloys: open-nemo’s virtual crystal against NEMO5’s alloy materials</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_04_nitrides_param_yaohua.html">NEMO5’s nitride sets: Yaohua Tan’s <code class="docutils literal notranslate"><span class="pre">param_Yaohua</span></code> for GaN, InN, AlN and the LED’s alloys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_05_tmd_tan_bands.html">TMD monolayers with Yaohua Tan’s sets from NEMO5’s database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_06_iivi_ti_bulk_bands.html">NEMO5’s II–VI <code class="docutils literal notranslate"><span class="pre">YWang</span></code> sets and Bi₂Te₃’s <code class="docutils literal notranslate"><span class="pre">param_Lee_von_Allmen</span></code> against NEMO5 r24719’s bulk bands</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_07_black_phosphorus_bands.html">Black phosphorus’s sp3d5s* set <code class="docutils literal notranslate"><span class="pre">test_para</span></code> against NEMO5 r24719</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_08_tmd_bilayer_bands.html">TMD bilayers: Fan Chen’s and Yaohua Tan’s sets against NEMO5 r24719</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../15_01_nemo5/15_01_03_strain_and_phonons/index.html">Strain and phonons</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_01_strain_hamiltonian.html">Benchmark: the strained sp3d5s* Hamiltonian against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_02_strain_directions.html">Strained Hamiltonians along every direction: open-nemo against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_03_phonons_and_relaxation.html">Benchmark: valence force fields, phonons and relaxation against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_04_phonon_materials.html">Keating phonons of six materials: open-nemo against NEMO5 r24719</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_05_three_atom_rule.html">NEMO5’s rule for species-dependent angle constants: the three-atom average</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../15_01_nemo5/15_01_04_devices/index.html">Devices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_04_devices/15_01_04_01_rtd_electrostatics.html">Benchmark: RTD electrostatics against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_04_devices/15_01_04_02_wire_transport.html">Benchmark: Si nanowire transmission against NEMO5 (QTBM)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_04_devices/15_01_04_03_hydrogen_passivation.html">NEMO5’s hydrogen passivation, reproduced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_04_devices/15_01_04_04_led_eqneq_geng.html">NEMO5’s six-well LED: Geng’s MultiEqNeq runs against open-nemo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_01_nemo5/15_01_04_devices/15_01_04_05_relaxed_wire_and_poscar_import.html">A Keating-relaxed wire and a POSCAR import, against NEMO5</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_02_nemo1d/index.html">NEMO-1D</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_01_default_rtd_outputs.html">NEMO-1D’s RTD outputs, reproduced with open-nemo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_02_selfconsistent.html">Benchmark: self-consistent RTD (Hartree and LDA exchange–correlation) against NEMO-1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_03_device_matrix.html">Benchmark: six more devices against NEMO-1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_04_temperature_and_doping_sweep.html">One RTD across temperature and contact doping, against NEMO-1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_05_interface_roughness_scb.html">Benchmark: interface-roughness SCB (NEMO-1D <code class="docutils literal notranslate"><span class="pre">SCB_Scatter</span></code>) against the NEMO papers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_06_deck_algaas_rtd.html">A NEMO-1D input deck run by open-nemo: every output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_02_nemo1d/15_02_07_deck_multiband_sp3s.html">A NEMO-1D deck in its multiband band models: sp3s* materials and the atomistic RTD</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_03_nemo3d/index.html">NEMO 3-D</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_03_nemo3d/15_03_01_klimeck2002_nemo3d.html">NEMO 3-D in 2002: bulk GaAs/InAs, random InGaAs and an alloyed dot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_03_nemo3d/15_03_02_usman2009_dot.html">NEMO 3-D itself, side by side: an InAs dot under an InGaAs capping layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_03_nemo3d/15_03_03_dot_strain_profiles.html">InAs/GaAs dot strain against NEMO 3-D’s published profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_03_nemo3d/15_03_04_part2_piezo_p_levels.html">NEMO 3-D’s piezoelectric chain: its sign, Part II’s P levels and Fig. 6</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_04_omen/index.html">OMEN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_04_omen/15_04_01_nanowires.html">Benchmark: atomistic nanowires against OMEN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_04_omen/15_04_02_device_series.html">Benchmark: nanowire size, length and gate type against OMEN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_05_nanohub_tools/index.html">nanoHUB tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_01_band_structures_and_barriers/index.html">Band structures and barriers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_01_band_structure_lab_strain.html">Benchmark: strain sweeps of the nanoHUB Band Structure Lab</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_02_band_structure_lab_films.html">Ultra-thin films: open-nemo against the nanoHUB Band Structure Lab (NEMO5 r17881)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_03_band_structure_lab_wires.html">Nanowires: open-nemo against the nanoHUB Band Structure Lab (NEMO5 r17881)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_04_pcpbt.html">Benchmark: piecewise-constant barriers against nanoHUB’s PCPBT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_05_periodic_potential_lab.html">Benchmark: Kronig–Penney minibands against nanoHUB’s Periodic Potential Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_02_device_tools/index.html">Device tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_02_device_tools/15_05_02_01_nanowire_gaa.html">Benchmark: effective-mass GAA wires against the nanoHUB <code class="docutils literal notranslate"><span class="pre">nanowire</span></code> tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_02_device_tools/15_05_02_02_quantum_dot_lab.html">Quantum Dot Lab (nanoHUB <code class="docutils literal notranslate"><span class="pre">qdot</span></code>, NEMO5): every dot shape reproduced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_02_device_tools/15_05_02_03_schred_mos_capacitor.html">Schred (nanoHUB): the self-consistent Si MOS capacitor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_02_device_tools/15_05_02_04_moscap_mos_capacitor.html">MOSCap (nanoHUB): the classical MOS capacitor and its C–V</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_05_nanohub_tools/15_05_02_device_tools/15_05_02_05_quantum_dot_lab_stacked.html">Stacked and strained Quantum Dot Lab dots (NEMO5 r24719)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_06_dft_codes/index.html">DFT and DFTB codes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_01_code_band_structures.html">CP2K, SIESTA, OpenMX and DFTB+: their matrices against their own bands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_02_dftb_graphene_hbn_couplings.html">Graphene on hBN from DFTB+: separate C–B and C–N couplings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_03_dftb_metal_si_contacts.html">Al/Si and Cu/Si contacts from DFTB+: one supercell, cut into a device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_04_dftb_sb2te3_surface.html">Sb₂Te₃ from DFTB+ with spin–orbit: the bulk levels, the parity and the surface state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_05_dftb_si_wire_mode_space.html">A DFTB Si nanowire in mode space (Melican et al., SISPAD 2024)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_06_nitride_kp_from_pbe.html">InGaN’s and AlInN’s 6-band parameters from PBE supercells: the pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_06_dft_codes/15_06_07_siesta_fe_mgo_junction.html">An Fe/MgO/Fe tunnel junction from SIESTA: the checks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_07_open_codes/index.html">Open-source codes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_07_open_codes/15_07_01_mos_capacitor_schrodinger_poisson.html">Benchmark: a MOS capacitor’s Schrödinger–Poisson solution against an independent code</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Literature</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_01_parameter_sets/index.html">Tight-binding and k·p parameter sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_01_tan2016_etb_tables.html">Tan et al. 2016: do the printed tables give the paper’s band edges?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_02_hegde2014_setb_metals.html">Hegde et al. 2014: SETB metals, Cu wires and a Cu/Si contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_03_vurgaftman2001_alloy_bowings.html">Vurgaftman et al. 2001: virtual-crystal alloys with fitted gap bowings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_04_deformation_potential_fits.html">Strain tables fitted to deformation potentials</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_05_gaas_momentum_matrix_elements.html">GaAs momentum matrix elements: where the intra-atomic dipole sits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_06_tan2013_explicit_basis.html">Tan et al. 2013 GaAs and MgO sets: open-nemo against the paper’s Table 2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_07_tan2015_hse06_sets.html">Tan et al.’s HSE06-mapped sp3d5s* sets: open-nemo against PRB 92, 085301 (2015) and nanoHUB resource 15173</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_01_parameter_sets/15_08_01_08_jancu1998_2005_kane_b.html">Jancu’s sp3d5s* bands and Kane’s B: open-nemo against Jancu 1998, Cartoixà 2002, Winkler 2003 and Jancu 2005</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">Phonons, strain and polarization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_01_strauch1990_gaas_phonons.html">GaAs phonons against neutron scattering (Strauch and Dorner 1990)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_02_glassbrenner1964_thermal_kappa.html">Glassbrenner and Slack 1964: the lattice thermal conductivity of Si and Ge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_03_iii_v_evff_phonons.html">EVFF force fields for the zincblende III–Vs, fitted to measured phonons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_04_paul2010_2011_mvff_phonons.html">Paul, Luisier &amp; Klimeck 2010 and 2011: MVFF phonons from bulk Si to nanowires</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">(111) InGaAs/GaAs piezoelectric fields: open-nemo against Adachi 1985, Sánchez-Rojas 1994, Cho 2001 and Beya-Wakata 2011</a></li>
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_06_dreyer2016_nitride_sheet_charges.html">Nitride sheet charges with a consistent reference: open-nemo against Dreyer et al. 2016</a></li>
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_07_lazarenkova2004_anharmonic_keating.html"># The anharmonic Keating model: open-nemo against Lazarenkova et al. 2004, Tables II and III</a></li>
+
+<li class="toctree-l4"><a class="reference internal" href="15_08_02_08_stier1999_pyramid_dots.html">InAs/GaAs pyramid dots in 8-band k·p: open-nemo against Stier, Grundmann and Bimberg 1999</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/index.html">Heterostructures and RTDs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_01_pratap2026_gaas111_surface_states.html">Pratap et al. 2026: surface states of a GaAs (111) film and their removal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_02_lake1997_multiband_negf.html">Lake et al. 1997: multiple sequential scattering against SCB in two RTDs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_03_bowen1997_rtd.html">Bowen et al. 1997: a measured InGaAs/InAlAs RTD, single band against sp3s*</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_04_bastard1982_greene1984_miller1985_qw_excitons.html">Quantum-well excitons and their Stark shift: open-nemo against Bastard 1982, Greene 1984 and Miller 1985</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/index.html">Silicon: donors, valleys and mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_01_si_donor_levels.html">Atomistic Si donors: the valley–orbit split 1s levels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_02_kharche2007_miscut_valley_splitting.html">Valley splitting in flat and 2° miscut Si wells: open-nemo against Kharche et al. 2007</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_03_mehrotra2011_sige_alloy_scattering.html">Mehrotra 2011 and Boykin 2007: atomistic alloy scattering in SiGe and the Si₄Ge₄ superlattice</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_04_ochoa2024_p_donor_arrays.html">Ochoa 2024: phosphorus-donor arrays in silicon (open-nemo pending)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100): open-nemo against Takagi et al. 1994</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_06_nardelli2026_edtb.html"># Si_n/Ge_8 valley splitting: Boykin’s sp3d5s* against Buongiorno Nardelli’s EDTB (2026)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/15_08_04_07_lee2011_sip_delta_layers.html"># Si:P δ-doped layers: Lee et al. 2011 (NEMO 3-D)</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_05_silicon_nanowires/index.html">Silicon nanowires</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_01_neophytou2008_si_nanowires.html"># Si nanowire bands, valleys and masses: open-nemo against Neophytou et al. 2008</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_02_luisier2006_nanowire_obc.html">Luisier et al. 2006: the non-iterative open boundary condition of atomistic nanowires</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_03_huang2018_mode_space.html">Atomistic mode space on Huang et al.’s 4.34 nm Si wire</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_04_milnikov2012_pfet.html">Mil’nikov 2012: a valence mode space and a self-consistent Si p-FET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_05_luisier2009_wire_eph.html">Luisier &amp; Klimeck 2009: electron–phonon scattering in Si nanowire MOSFETs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_06_luisier2010_wire_tfet_pat.html">Luisier &amp; Klimeck 2010: phonon-assisted tunnelling in Si nanowire TFETs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_07_buin2008_wire_mobility.html">Buin et al. 2008: acoustic-phonon-limited mobility of [110] Si nanowires</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_05_silicon_nanowires/15_08_05_08_neophytou2011_wire_mobility.html">Neophytou &amp; Kosina 2011: phonon-limited mobility of Si nanowires in three orientations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_06_carbon_nanotubes/index.html">Carbon nanotubes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_06_carbon_nanotubes/15_08_06_01_narendra2026_single_ion_detector.html">Narendra &amp; Kubis 2026: a single ion in a carbon-nanotube transistor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_06_carbon_nanotubes/15_08_06_02_koswatta2005_cnt_pat.html">Koswatta et al. 2005: phonon-assisted tunnelling in a carbon-nanotube FET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_06_carbon_nanotubes/15_08_06_03_koswatta2007_cnt_mosfet_pat.html">Koswatta et al. 2007: phonon-assisted tunnelling dominates BTBT in a CNT MOSFET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_06_carbon_nanotubes/15_08_06_04_koswatta2007_cnt_phonons.html">Koswatta et al. 2007: phonon scattering and ballisticity in CNT MOSFETs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_06_carbon_nanotubes/15_08_06_05_afzalian2025_cnt_2d_roadmap.html">Afzalian 2025: nanotube gaps against hybrid-functional DFT</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_07_two_dimensional_materials/index.html">2-D materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_07_two_dimensional_materials/15_08_07_01_enaldiev2020_tmd_relaxation.html">Enaldiev 2020 and Carr 2018: relaxation constants of twisted TMD bilayers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_07_two_dimensional_materials/15_08_07_02_jung2015_graphene_hbn_gap.html">Aligned graphene on hBN: the Dirac gap against the mismatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_07_two_dimensional_materials/15_08_07_03_ribeiro2011_rudenko2014_2d_sets.html">2-D tight-binding sets: open-nemo against Ribeiro and Peres 2011 (hBN) and Rudenko and Katsnelson 2014 (black phosphorus)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_07_two_dimensional_materials/15_08_07_04_nam_koshino2017_tbg_relaxation.html">Relaxed twisted bilayer graphene: open-nemo against Nam and Koshino 2017 (erratum 2020) and Koshino and Nam 2020</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/15_08_08_01_datta2010_mtj.html">Datta et al. 2010: the effective-mass MTJ model against its published curves</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/15_08_08_02_faria2017_stochastic_mtj.html">Faria 2017: a low-barrier in-plane magnet as a p-bit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/15_08_08_03_hayakawa2021_inplane_mtj.html">Hayakawa 2021: nanosecond relaxation of in-plane low-barrier magnets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/15_08_08_04_stochastic_mtj_measurements.html">Measured stochastic MTJs: Kobayashi 2021, Kanai 2021, Borders 2019, and the in-plane p-bits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/15_08_08_05_datta_educational_spin_models.html">The Datta group’s educational spin models: polarized contacts, compact conductances, torque and precession</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_09_molecular_junctions/index.html">Molecular junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_09_molecular_junctions/15_08_09_01_thygesen2008_conserving_gw.html">Conserving GW transport: Thygesen and Rubio (2008), the Anderson model and a benzene junction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_10_iii_v_nanowire_transistors/index.html">III–V nanowire transistors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_10_iii_v_nanowire_transistors/15_08_10_01_pala2013_inas_wire_traps.html">Pala and Esseni 2013: interface traps in InAs nanowire tunnel FETs (open-nemo pending)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_09_studies/index.html">Studies within open-nemo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_01_broken_gap_kp_vs_tb.html">Broken-gap InAs/GaSb wells: 8-band k·p against sp3d5s* tight binding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_02_si_wire_tfet_pat.html">Phonon-assisted tunnelling in a Si nanowire TFET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_03_mos2_scba_mobility.html">Phonon-limited mobility of a MoS₂ sheet: SCBA against Boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_04_qcl_lo_extraction.html">A quantum-cascade stage with LO-phonon extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_05_sige_valley_splitting.html">Valley splitting of a Si well between random SiGe barriers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_06_bi2te3_klein_tunnelling.html">Klein tunnelling of a topological-insulator film’s surface states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_07_nitride_led_hole_models.html">Nitride LED: single-band against six-band holes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_09_studies/15_09_08_film_scba_mobility.html">A Si film’s mobility: the SCBA of the statistical self-energies against Kubo–Greenwood</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../15_10_performance/index.html">Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../15_10_performance/15_10_01_timings_against_reference_codes.html">Timings against NEMO-1D, nanoHUB nanowire, OMEN and NEMO5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_10_performance/15_10_02_self_consistent_iterations.html">Iteration counts of the self-consistent loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_10_performance/15_10_03_negishi_scaling.html">Strong scaling on a cluster: Negishi, Slurm jobs 43662715 and 43821049</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_10_performance/15_10_04_gpu_backend.html">The GPU backend on NVIDIA H100 and AMD MI210 nodes</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory manual</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../16_theory/index.html">Theory manual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../16_theory/16_01_hamiltonians.html">Hamiltonians</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../16_theory/16_02_open_systems.html">Open systems and ballistic transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../16_theory/16_03_electrostatics.html">Electrostatics and self-consistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../16_theory/16_04_scattering.html">Scattering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../16_theory/16_05_beyond_charge.html">Spin, light, phonons and mechanics</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../17_developers/index.html">Developers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_01_adding_examples.html">Adding a notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_02_match_a_paper.html">Prompt: match a paper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_03_benchmark_another_code.html">Prompt: benchmark against another code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_04_add_or_check_physics.html">Prompt: add or check physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_05_add_or_check_algorithm.html">Prompt: add or check an algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_06_new_device.html">Adding a device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_07_explorer.html">The explorer: adding a study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../17_developers/17_08_diagnostics_and_data_paths.html">Diagnostics and data paths</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../18_api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_01_structures.html">Structures and lattices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_02_hamiltonians.html">Materials and Hamiltonians</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_03_electronic_structure.html">Electronic structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_04_transport.html">Ballistic transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_05_selfconsistency.html">Electrostatics and self-consistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_06_scattering.html">Scattering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_07_mechanics.html">Mechanics and disorder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../18_api/18_08_infrastructure.html">Parallelism, options, results and utilities</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>(111) InGaAs/GaAs piezoelectric fields: open-nemo against Adachi 1985, Sánchez-Rojas 1994, Cho 2001 and Beya-Wakata 2011</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-e14-table">1. The e14 table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-direction-of-the-field-on-111-b">2. The direction of the field on (111)B</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cho-et-al-s-well-the-strain-and-the-linear-field-against-the-measured-one">3. Cho et al.’s well: the strain, and the linear field against the measured one</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-beya-wakata-et-al-s-table-iv-and-fig-4">4. Second order: Beya-Wakata et al.’s Table IV and Fig. 4</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#against-the-measured-fields-the-field-in-the-well-or-the-field-step">5. Against the measured fields: the field in the well or the field step</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-agrees-and-what-does-not">What agrees, and what does not</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ingaas-gaas-piezoelectric-fields-open-nemo-against-adachi-1985-sanchez-rojas-1994-cho-2001-and-beya-wakata-2011">
+<h1>(111) InGaAs/GaAs piezoelectric fields: open-nemo against Adachi 1985, Sánchez-Rojas 1994, Cho 2001 and Beya-Wakata 2011<a class="headerlink" href="#ingaas-gaas-piezoelectric-fields-open-nemo-against-adachi-1985-sanchez-rojas-1994-cho-2001-and-beya-wakata-2011" title="Link to this heading">#</a></h1>
+<p><strong>What is benchmarked.</strong> A strained InGaAs layer grown on (111) GaAs carries a shear strain, and a
+zincblende crystal answers a shear with a polarization P = 2e14 (ε_yz, ε_zx, ε_xy). open-nemo’s
+<code class="docutils literal notranslate"><span class="pre">opennemo.models.polarization</span></code> has the measured e14 table (<code class="docutils literal notranslate"><span class="pre">ZINCBLENDE_E14</span></code>), its sign convention
+(cation at the origin, (111)B growth along −[111]) and the second-order term of Beya-Wakata,
+Prodhomme and Bester (<code class="docutils literal notranslate"><span class="pre">ZINCBLENDE_SECOND_ORDER</span></code>, <code class="docutils literal notranslate"><span class="pre">zincblende_piezoelectric(strain,</span> <span class="pre">e14,</span> <span class="pre">b)</span></code>). The
+references:</p>
+<ul class="simple">
+<li><p><strong>Adachi</strong>, J. Appl. Phys. 58, R1 (1985), Table IV and Eq. (48): e14 of GaAs and AlGaAs;</p></li>
+<li><p><strong>Sánchez-Rojas et al.</strong>, Appl. Phys. Lett. 65, 2042 (1994): the field’s direction in (111)B wells
+and the measured e14(x) at 5 K;</p></li>
+<li><p><strong>Moise et al.</strong>, Appl. Phys. Lett. 60, 2637 (1992): the single well behind Table IV’s S15;</p></li>
+<li><p><strong>Cho et al.</strong>, J. Appl. Phys. 90, 915 (2001): the strain and the measured field of a ten-period
+In0.17Ga0.83As multiple quantum well (170 ± 12 kV/cm);</p></li>
+<li><p><strong>Beya-Wakata et al.</strong>, Phys. Rev. B 84, 195207 (2011): measured e14 (Table I), the LDA first- and
+second-order coefficients (Table I), the 22 samples of Table IV and the series of Fig. 4.</p></li>
+</ul>
+<p><strong>Result.</strong> The table and the sign are the papers’. open-nemo’s strain of Cho’s well is theirs
+(6.0 × 10⁻³ against 5.9 ± 0.5 × 10⁻³). The linear model overestimates the measured field by 1.5×.
+Beya-Wakata’s Table IV comes back within 2 % with their inputs on all 22 samples but S15, first and
+second order, and Fig. 4’s printed series within 9 kV/cm once its lattice constants are found
+(<code class="docutils literal notranslate"><span class="pre">tests/test_zincblende_e14.py</span></code>). Against the measured fields, their Sec. IX set reads as the
+field step P/ε_w on the samples where the reading matters (§5); three papers not at hand would say
+whether those samples report it (<code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>). The reference values are in
+<span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">15_08_02_05_zincblende_piezo_111/data/reference.json</span></code></span>, transcribed
+in <code class="docutils literal notranslate"><span class="pre">docs/papers/adachi1985_e14_check.md</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="s2">"notebook_utils.py"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">())))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">notebook_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">bench</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">polarization</span> <span class="k">as</span> <span class="n">pz</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">style</span>
+
+<span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pf</span> <span class="o">=</span> <span class="n">bench</span><span class="p">(</span><span class="s2">"literature/zincblende_piezo_111/piezo_fields"</span><span class="p">)</span>
+<span class="n">REF</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">REF</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="the-e14-table">
+<h2>1. The e14 table<a class="headerlink" href="#the-e14-table" title="Link to this heading">#</a></h2>
+<p>The measured e14 (C/m²) the module carries, against the papers’ values. AlAs’s −0.225 is Adachi’s
+Eq. (48) at x = 1, an interpolation in ionicity, not a measurement (Beya-Wakata et al. list it as
+unknown; their LDA value is −0.048). InP has no measured value, and <code class="docutils literal notranslate"><span class="pre">zincblende_e14(&quot;InP&quot;)</span></code> raises.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ref</span> <span class="o">=</span> <span class="n">REF</span><span class="p">[</span><span class="s2">"e14_measured"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">''</span><span class="si">:</span><span class="s2">6s</span><span class="si">}{</span><span class="s1">'open-nemo'</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">'paper'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2">   source"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"GaAs"</span><span class="p">,</span> <span class="s2">"AlAs"</span><span class="p">,</span> <span class="s2">"InAs"</span><span class="p">,</span> <span class="s2">"GaP"</span><span class="p">,</span> <span class="s2">"GaSb"</span><span class="p">,</span> <span class="s2">"InSb"</span><span class="p">):</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="s2">"Adachi 1985, Table IV"</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"GaAs"</span> <span class="k">else</span> <span class="s2">"Adachi 1985, Eq. (48)"</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"AlAs"</span> <span class="k">else</span> <span class="s2">"Beya-Wakata 2011, Table I (exp.)"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">6s</span><span class="si">}{</span><span class="n">pz</span><span class="o">.</span><span class="n">zincblende_e14</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">:</span><span class="s2">11.3f</span><span class="si">}{</span><span class="n">ref</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">:</span><span class="s2">9.3f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">pz</span><span class="o">.</span><span class="n">zincblende_e14</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="n">ref</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Al</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">Ga</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">As: </span><span class="si">{</span><span class="n">pz</span><span class="o">.</span><span class="n">zincblende_e14</span><span class="p">(</span><span class="s1">'GaAs-AlAs'</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (Adachi Eq. (48): </span><span class="si">{</span><span class="o">-</span><span class="mf">0.16</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.065</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">pz</span><span class="o">.</span><span class="n">zincblende_e14</span><span class="p">(</span><span class="s2">"InP"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"InP:"</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        open-nemo    paper   source
+GaAs       -0.160   -0.160   Adachi 1985, Table IV
+AlAs       -0.225   -0.225   Adachi 1985, Eq. (48)
+InAs       -0.045   -0.045   Beya-Wakata 2011, Table I (exp.)
+GaP        -0.150   -0.150   Beya-Wakata 2011, Table I (exp.)
+GaSb       -0.120   -0.120   Beya-Wakata 2011, Table I (exp.)
+InSb       -0.071   -0.071   Beya-Wakata 2011, Table I (exp.)
+Al0.3Ga0.7As: -0.1795 (Adachi Eq. (48): -0.1795)
+Al0.7Ga0.3As: -0.2055 (Adachi Eq. (48): -0.2055)
+InP: no checked e14 for InP; known: ['AlAs', 'GaAs', 'GaP', 'GaSb', 'InAs', 'InSb'] (pass e14 explicitly)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-direction-of-the-field-on-111-b">
+<h2>2. The direction of the field on (111)B<a class="headerlink" href="#the-direction-of-the-field-on-111-b" title="Link to this heading">#</a></h2>
+<p>Sánchez-Rojas et al.’s wells (x = 0.07, 0.17, 0.23) sit in p-i-n diodes grown n⁺ first on (111)B
+GaAs. They blue-shift under reverse bias, so the piezoelectric field in the well opposes the
+built-in field: it points to the substrate. With e14 &lt; 0 and the cation at the origin, (111)B is
+growth along −[111]; open-nemo’s field in the well, E = −P/ε, along the growth normal n:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">REF</span><span class="p">[</span><span class="s2">"sanchez_rojas1994"</span><span class="p">][</span><span class="s2">"x"</span><span class="p">]:</span>
+    <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">field_direction</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">pf</span><span class="o">.</span><span class="n">field_direction</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"In</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">Ga</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">As: (111)B E·n </span><span class="si">{</span><span class="s1">'&lt; 0, to the substrate'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'&gt; 0, to the surface'</span><span class="si">}</span><span class="s2">;"</span>
+          <span class="sa">f</span><span class="s2">"  (111)A E·n </span><span class="si">{</span><span class="s1">'&lt; 0'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'&gt; 0, reversed'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">a</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>In0.07Ga0.93As: (111)B E·n &lt; 0, to the substrate;  (111)A E·n &gt; 0, reversed
+In0.17Ga0.83As: (111)B E·n &lt; 0, to the substrate;  (111)A E·n &gt; 0, reversed
+In0.23Ga0.77As: (111)B E·n &lt; 0, to the substrate;  (111)A E·n &gt; 0, reversed
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="cho-et-al-s-well-the-strain-and-the-linear-field-against-the-measured-one">
+<h2>3. Cho et al.’s well: the strain, and the linear field against the measured one<a class="headerlink" href="#cho-et-al-s-well-the-strain-and-the-linear-field-against-the-measured-one" title="Link to this heading">#</a></h2>
+<p>open-nemo’s own strain (<code class="docutils literal notranslate"><span class="pre">kp.pseudomorphic_strain</span></code> with Vurgaftman’s elastic constants) and the
+linear e14 (Vegard between GaAs and InAs), with Cho et al.’s ε_w = 13.0:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span><span class="p">,</span> <span class="n">cho</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cho_field</span><span class="p">(),</span> <span class="n">REF</span><span class="p">[</span><span class="s2">"cho2001"</span><span class="p">]</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"shear strain u_xy (10⁻³)"</span><span class="p">,</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">c</span><span class="p">[</span><span class="s2">"u_xy"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cho</span><span class="p">[</span><span class="s1">'u_xy'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cho</span><span class="p">[</span><span class="s1">'u_xy'</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"linear |e14| at 17 % (C/m²)"</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"e14"</span><span class="p">]),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cho</span><span class="p">[</span><span class="s1">'e14_linear'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"field, linear e14 (kV/cm)"</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"field"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"measured </span><span class="si">{</span><span class="n">cho</span><span class="p">[</span><span class="s1">'field_300K'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">cho</span><span class="p">[</span><span class="s1">'field_300K'</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> (300 K)"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"|e14| from the measured field (C/m²)"</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"e14_from_measured"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cho</span><span class="p">[</span><span class="s1">'e14_from_field'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">cho</span><span class="p">[</span><span class="s1">'e14_from_field'</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">''</span><span class="si">:</span><span class="s2">40s</span><span class="si">}{</span><span class="s1">'open-nemo'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2">   Cho 2001"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">ours</span><span class="p">,</span> <span class="n">theirs</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">40s</span><span class="si">}{</span><span class="n">ours</span><span class="si">:</span><span class="s2">10.4f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">theirs</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"linear field / measured: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'field'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">cho</span><span class="p">[</span><span class="s1">'field_300K'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                                         open-nemo   Cho 2001
+shear strain u_xy (10⁻³)                    5.9999   5.9 ± 0.5
+linear |e14| at 17 % (C/m²)                 0.1404   0.140
+field, linear e14 (kV/cm)                 253.6078   measured 170 ± 12 (300 K)
+|e14| from the measured field (C/m²)        0.0941   0.093 ± 0.003
+linear field / measured: 1.49
+</pre></div>
+</div>
+</div>
+</div>
+<p>The strain is Cho’s within their error, and so is the e14 their measured field implies with
+open-nemo’s strain (0.094 against 0.093 ± 0.003). The linear field, 254 kV/cm, is 1.49 times the
+measured 170 kV/cm (the test asserts 254 ± 1 and a ratio of 1.3–1.7). Sánchez-Rojas et al. find
+the same deficit over x = 0.07–0.23. The table and the strain are right; the first-order model is
+what overestimates.</p>
+</section>
+<section id="second-order-beya-wakata-et-al-s-table-iv-and-fig-4">
+<h2>4. Second order: Beya-Wakata et al.’s Table IV and Fig. 4<a class="headerlink" href="#second-order-beya-wakata-et-al-s-table-iv-and-fig-4" title="Link to this heading">#</a></h2>
+<p>Beya-Wakata et al. explain the deficit with second-order piezoelectricity. With their inputs
+(Table I’s lattice constants and coefficients, Table III’s elastic constants, ε of p. 8) and their
+Eq. (43) or (44), open-nemo’s <code class="docutils literal notranslate"><span class="pre">zincblende_piezoelectric</span></code> gives their Table IV (next cell). The
+table does not state all of its inputs, and reproducing it finds them: S20–S22 use the measured
+lattice constants and the others the LDA ones, S17’s barrier is strained on GaAs, and S18 and S19’s
+wells are strained to their barriers. S15’s printed geometry is not its source’s (§5).</p>
+<p>Fig. 4 prints the field at x = 0.2 to 1 under its polar plots, and its caption the linear series, for
+10 nm wells between 30 nm GaAs barriers (Fig. 6 plots the same curves with no numbers). Those series
+take a third set: the measured GaAs lattice constant with the LDA InAs one (the cell after).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">table_iv</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'sample'</span><span class="si">:</span><span class="s2">13s</span><span class="si">}{</span><span class="s1">'x'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}{</span><span class="s1">'well/barrier (nm)'</span><span class="si">:</span><span class="s2">&gt;19s</span><span class="si">}{</span><span class="s1">'lin: open-nemo / paper'</span><span class="si">:</span><span class="s2">&gt;26s</span><span class="si">}{</span><span class="s1">'nonlin: open-nemo / paper'</span><span class="si">:</span><span class="s2">&gt;28s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="n">wb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'well_nm'</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'well_nm'</span><span class="p">]</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'—'</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'barrier_nm'</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'barrier_nm'</span><span class="p">]</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'—'</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">xs_r</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="s2">"x"</span> <span class="ow">in</span> <span class="n">r</span> <span class="k">else</span> <span class="s2">"     —"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'sample'</span><span class="p">]</span><span class="si">:</span><span class="s2">13s</span><span class="si">}{</span><span class="n">xs_r</span><span class="si">}{</span><span class="n">wb</span><span class="si">:</span><span class="s2">&gt;19s</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'lin_here'</span><span class="p">]</span><span class="si">:</span><span class="s2">15.1f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'lin'</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'lin_here'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'lin'</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> %)"</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'nonlin_here'</span><span class="p">]</span><span class="si">:</span><span class="s2">13.1f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'nonlin'</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'nonlin_here'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'nonlin'</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> %)"</span><span class="p">)</span>
+<span class="n">s10</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"S10"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"S10 'e_exp' (measured e14 and lattice constants, linear): </span><span class="si">{</span><span class="n">s10</span><span class="p">[</span><span class="s1">'e_exp_step'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> against </span><span class="si">{</span><span class="n">s10</span><span class="p">[</span><span class="s1">'e_exp'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sample            x  well/barrier (nm)    lin: open-nemo / paper   nonlin: open-nemo / paper
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>S1            0.200          10.0/50.0          400.4 /  404 (-0.9 %)        306.6 /  301 (+1.9 %)
+S2            0.230         10.0/100.0          462.5 /  462 (+0.1 %)        328.6 /  331 (-0.7 %)
+S3            0.150                —/—          350.4 /  350 (+0.1 %)        288.1 /  289 (-0.3 %)
+S4            0.150           7.0/14.0          235.6 /  235 (+0.3 %)        193.7 /  194 (-0.1 %)
+S5            0.150          10.0/22.0          242.8 /  242 (+0.3 %)        199.7 /  200 (-0.2 %)
+S6            0.150          10.0/15.0          212.4 /  212 (+0.2 %)        174.6 /  175 (-0.2 %)
+S7            0.170           9.5/14.5          239.2 /  239 (+0.1 %)        190.3 /  191 (-0.4 %)
+S8            0.150          10.0/15.0          212.4 /  212 (+0.2 %)        174.6 /  175 (-0.2 %)
+S9            0.130              4.1/—          308.0 /  307 (+0.3 %)        261.3 /  262 (-0.3 %)
+S10           0.170              8.7/—          391.5 /  391 (+0.1 %)        311.4 /  313 (-0.5 %)
+S11           0.170             10.0/—          391.5 /  391 (+0.1 %)        311.4 /  313 (-0.5 %)
+S12           0.210             10.0/—          469.8 /  469 (+0.2 %)        347.5 /  349 (-0.4 %)
+S13 (2 nm)    0.210           2.0/50.0          452.3 /  452 (+0.1 %)        334.6 /  337 (-0.7 %)
+S13 (16 nm)   0.210          16.0/50.0          359.0 /  358 (+0.3 %)        265.5 /  267 (-0.6 %)
+S14           0.100             10.0/—          242.0 /  242 (+0.0 %)        214.4 /  215 (-0.3 %)
+S15           0.055          25.0/50.0           91.9 /  101 (-9.0 %)         86.3 /   94 (-8.2 %)
+S16           0.150          10.0/15.0          212.4 /  212 (+0.2 %)        174.6 /  175 (-0.2 %)
+S17               —          13.1/58.6          136.0 /  136 (+0.0 %)        146.3 /  146 (+0.2 %)
+S18           0.530          17.5/35.0          312.7 /  312 (+0.2 %)        185.8 /  188 (-1.2 %)
+S19           0.530          17.5/35.0         -235.6 / -234 (+0.7 %)       -311.6 / -308 (+1.2 %)
+S20           0.240         10.0/100.0          465.0 /  464 (+0.2 %)        327.6 /  330 (-0.7 %)
+S21           0.280         10.0/100.0          526.9 /  527 (-0.0 %)        339.7 /  343 (-1.0 %)
+S22           0.330         10.0/100.0          598.5 /  598 (+0.1 %)        337.8 /  343 (-1.5 %)
+S10 'e_exp' (measured e14 and lattice constants, linear): 245.7 against 246
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig4</span> <span class="o">=</span> <span class="n">REF</span><span class="p">[</span><span class="s2">"beya_wakata2011_fig4"</span><span class="p">]</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">lin</span> <span class="o">=</span> <span class="p">[</span><span class="n">pf</span><span class="o">.</span><span class="n">bw_well_field</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lattice</span><span class="o">=</span><span class="s2">"a_fig4"</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>
+<span class="n">non</span> <span class="o">=</span> <span class="p">[</span><span class="n">pf</span><span class="o">.</span><span class="n">bw_well_field</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="n">lattice</span><span class="o">=</span><span class="s2">"a_fig4"</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>
+<span class="n">non_lda</span> <span class="o">=</span> <span class="p">[</span><span class="n">pf</span><span class="o">.</span><span class="n">bw_well_field</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>
+<span class="n">c2</span> <span class="o">=</span> <span class="n">style</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">lin</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"open-nemo, linear (LDA e14; measured a of GaAs, LDA a of InAs)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">non</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">OPEN_NEMO</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"open-nemo, second order (the same a)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">non_lda</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">OPEN_NEMO</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"open-nemo, second order, LDA a"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fig4</span><span class="p">[</span><span class="s2">"x"</span><span class="p">],</span> <span class="n">fig4</span><span class="p">[</span><span class="s2">"lin"</span><span class="p">],</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">REFERENCE</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Beya-Wakata 2011, Fig. 4, linear"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fig4</span><span class="p">[</span><span class="s2">"x"</span><span class="p">],</span> <span class="n">fig4</span><span class="p">[</span><span class="s2">"nonlin"</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">REFERENCE</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Beya-Wakata 2011, Fig. 4, second order"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">CONTEXT</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"In fraction x"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"field in the well (kV/cm)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"10 nm wells, 30 nm GaAs barriers (Fig. 4)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">mk</span><span class="p">,</span> <span class="n">lab</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"lin"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"nonlin"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="s2">"second order"</span><span class="p">)):</span>
+    <span class="n">paper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]);</span> <span class="n">here</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_here"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">paper</span><span class="p">,</span> <span class="n">here</span><span class="p">,</span> <span class="n">mk</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"lin"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">OPEN_NEMO</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"open-nemo against Beya-Wakata 2011, Table IV, </span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="o">-</span><span class="mi">350</span><span class="p">,</span> <span class="mi">650</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">350</span><span class="p">,</span> <span class="mi">650</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">CONTEXT</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Table IV field (kV/cm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"open-nemo field (kV/cm)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Table IV, all 22 samples"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">got</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">fig4_series</span><span class="p">();</span> <span class="n">lda</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">fig4_series</span><span class="p">(</span><span class="s2">"a_lda"</span><span class="p">);</span> <span class="n">exp</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">fig4_series</span><span class="p">(</span><span class="s2">"a_exp"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'x'</span><span class="si">:</span><span class="s2">&gt;5s</span><span class="si">}{</span><span class="s1">'lin: Fig. 4'</span><span class="si">:</span><span class="s2">&gt;13s</span><span class="si">}{</span><span class="s1">'here'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}{</span><span class="s1">'LDA a'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}{</span><span class="s1">'meas. a'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">'2nd: Fig. 4'</span><span class="si">:</span><span class="s2">&gt;14s</span><span class="si">}{</span><span class="s1">'here'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">'LDA a'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">'meas. a'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fig4</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}{</span><span class="n">fig4</span><span class="p">[</span><span class="s1">'lin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">13d</span><span class="si">}{</span><span class="n">got</span><span class="p">[</span><span class="s1">'lin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}{</span><span class="n">lda</span><span class="p">[</span><span class="s1">'lin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}{</span><span class="n">exp</span><span class="p">[</span><span class="s1">'lin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fig4</span><span class="p">[</span><span class="s1">'nonlin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">14d</span><span class="si">}{</span><span class="n">got</span><span class="p">[</span><span class="s1">'nonlin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}{</span><span class="n">lda</span><span class="p">[</span><span class="s1">'nonlin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}{</span><span class="n">exp</span><span class="p">[</span><span class="s1">'nonlin'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">non</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"second-order field crosses zero at x ≈ </span><span class="si">{</span><span class="n">xs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> (Fig. 6: near </span><span class="si">{</span><span class="n">fig4</span><span class="p">[</span><span class="s1">'nonlin_zero_near_x'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    x  lin: Fig. 4    here   LDA a  meas. a   2nd: Fig. 4     here    LDA a  meas. a
+  0.2          324   323.5   340.9    330.7           249    247.9    257.0    251.8
+  0.4          561   561.1   590.8    573.5           259    254.5    250.9    253.2
+  0.6          720   719.5   757.1    735.2            28     20.3    -17.1      5.2
+  0.8          804   804.2   845.5    821.4          -447   -455.2   -546.7   -492.6
+  1.0          819   819.2   860.8    836.6         -1169  -1173.8  -1339.6  -1241.8
+second-order field crosses zero at x ≈ 0.62 (Fig. 6: near 0.6)
+</pre></div>
+</div>
+<img alt="../../../_images/ecd48a9fc3b4fa35c7d546158d44aa9f210702e460e882e98c18276ad7e2393c.png" src="../../../_images/ecd48a9fc3b4fa35c7d546158d44aa9f210702e460e882e98c18276ad7e2393c.png" />
+</div>
+</div>
+</section>
+<section id="against-the-measured-fields-the-field-in-the-well-or-the-field-step">
+<h2>5. Against the measured fields: the field in the well or the field step<a class="headerlink" href="#against-the-measured-fields-the-field-in-the-well-or-the-field-step" title="Link to this heading">#</a></h2>
+<p>Beya-Wakata et al.’s Sec. IX suggests the measured e14 in the linear term with their LDA B’s. A
+well’s polarization makes a step in the field at each interface, the same whatever the barriers:
+−P/(ε0 ε_w), Eq. (44), the polarization’s own field. What the field <em>in the well</em> then is depends on
+the rest of the structure: a short-circuited superlattice, Eq. (43), gives
+−P/ε0 × L_b/(L_w ε_b + L_b ε_w), and a p-i-n diode gives the barrier field minus the step. For
+10 nm wells and 15 nm barriers Eq. (43) is 0.61 of the step, for 100 nm barriers 0.91.</p>
+<p>Table IV compares its measured fields with Eq. (43), or Eq. (44) where it prints no barrier. The next
+cell runs both, and the step of Sánchez-Rojas et al.’s measured law e14 = 115.0 − 232.4x (10⁻³ C/m²;
+their Fig. 4, 5 K, x = 0.07–0.23), on every sample; S15 runs as its source’s single well.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows_m</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">measured_fields</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'sample'</span><span class="si">:</span><span class="s2">13s</span><span class="si">}{</span><span class="s1">'barrier'</span><span class="si">:</span><span class="s2">&gt;19s</span><span class="si">}{</span><span class="s1">'measured'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">'in the well'</span><span class="si">:</span><span class="s2">&gt;13s</span><span class="si">}{</span><span class="s1">'field step'</span><span class="si">:</span><span class="s2">&gt;12s</span><span class="si">}{</span><span class="s1">'e14(x), 5 K'</span><span class="si">:</span><span class="s2">&gt;13s</span><span class="si">}</span><span class="s2">   (kV/cm; ratio to measured)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows_m</span><span class="p">:</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'e14_fit_step'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'e14_fit_step'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'measured'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"e14_fit_step"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"—"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'sample'</span><span class="p">]</span><span class="si">:</span><span class="s2">13s</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'group'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;19s</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'measured'</span><span class="p">]</span><span class="si">:</span><span class="s2">9d</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'in_well'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'in_well_ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'step'</span><span class="p">]</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'step_ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)</span><span class="si">{</span><span class="n">fit</span><span class="si">:</span><span class="s2">&gt;13s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"thin barrier"</span><span class="p">,</span> <span class="s2">"no barrier printed"</span><span class="p">,</span> <span class="s2">"single well"</span><span class="p">,</span> <span class="s2">"long barrier"</span><span class="p">,</span> <span class="s2">"other barrier"</span><span class="p">):</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">reading_counts</span><span class="p">([</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows_m</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">==</span> <span class="n">g</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">g</span><span class="si">:</span><span class="s2">19s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows, within 15 %: in the well </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'in_well'</span><span class="p">]</span><span class="si">}</span><span class="s2">, step </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'step'</span><span class="p">]</span><span class="si">}</span><span class="s2">; median ratio </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'median_in_well'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'median_step'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">reading_counts</span><span class="p">(</span><span class="n">rows_m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'all'</span><span class="si">:</span><span class="s2">19s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows, within 15 %: in the well </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'in_well'</span><span class="p">]</span><span class="si">}</span><span class="s2">, step </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'step'</span><span class="p">]</span><span class="si">}</span><span class="s2">; median ratio </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'median_in_well'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'median_step'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"thin barrier"</span><span class="p">:</span> <span class="s2">"o"</span><span class="p">,</span> <span class="s2">"no barrier printed"</span><span class="p">:</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"single well"</span><span class="p">:</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"long barrier"</span><span class="p">:</span> <span class="s2">"^"</span><span class="p">,</span> <span class="s2">"other barrier"</span><span class="p">:</span> <span class="s2">"v"</span><span class="p">}</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="p">((</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"in_well"</span><span class="p">,</span> <span class="s2">"As the field in the well, Eq. (43)"</span><span class="p">),</span> <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"step"</span><span class="p">,</span> <span class="s2">"As the field step, Eq. (44)"</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">mk</span> <span class="ow">in</span> <span class="n">marks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">sel</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows_m</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">==</span> <span class="n">g</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"measured"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sel</span><span class="p">],</span> <span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sel</span><span class="p">],</span> <span class="n">mk</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">OPEN_NEMO</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">g</span> <span class="o">!=</span> <span class="s2">"thin barrier"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"open-nemo, </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">40</span><span class="p">,</span> <span class="mi">320</span><span class="p">],</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">320</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">CONTEXT</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"equal to the measured"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"measured field, Beya-Wakata 2011 Table IV (kV/cm)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"open-nemo, measured e14 with the LDA B's (kV/cm)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sample                   barrier measured  in the well  field step  e14(x), 5 K   (kV/cm; ratio to measured)
+S1                 other barrier      154   170.9 (1.11)  201.3 (1.31)            —
+S2                  long barrier      240   160.7 (0.67)  176.1 (0.73) 144.4 (0.60)
+S3            no barrier printed      220   165.5 (0.75)  165.5 (0.75) 124.1 (0.56)
+S4                  thin barrier      200   111.3 (0.56)  165.5 (0.83) 124.1 (0.62)
+S5                  thin barrier      200   114.7 (0.57)  165.5 (0.83) 124.1 (0.62)
+S6                  thin barrier      166   100.3 (0.60)  165.5 (1.00) 124.1 (0.75)
+S7                  thin barrier      135   105.9 (0.78)  173.2 (1.28) 132.1 (0.98)
+S8                  thin barrier      155   100.3 (0.65)  165.5 (1.07) 124.1 (0.80)
+S9            no barrier printed      131   154.5 (1.18)  154.5 (1.18) 114.1 (0.87)
+S10           no barrier printed      170   173.2 (1.02)  173.2 (1.02) 132.1 (0.78)
+S11           no barrier printed      160   173.2 (1.08)  173.2 (1.08) 132.1 (0.83)
+S12           no barrier printed      166   178.5 (1.08)  178.5 (1.08) 142.2 (0.86)
+S13 (2 nm)          long barrier      145   171.8 (1.19)  178.5 (1.23) 142.2 (0.98)
+S13 (16 nm)         long barrier      145   136.4 (0.94)  178.5 (1.23) 142.2 (0.98)
+S14           no barrier printed      170   131.6 (0.77)  131.6 (0.77)  95.5 (0.56)
+S15                  single well       90    82.9 (0.92)   82.9 (0.92)  58.9 (0.65)
+S16                 thin barrier      165   100.3 (0.61)  165.5 (1.00) 124.1 (0.75)
+S17                other barrier      220   106.7 (0.48)  130.5 (0.59)            —
+S18                other barrier      141    52.4 (0.37)   73.9 (0.52)            —
+S19                other barrier      137  -211.1 (1.54) -314.6 (2.30)            —
+S20                 long barrier      149   158.5 (1.06)  173.7 (1.17) 144.8 (0.97)
+S21                 long barrier      146   142.0 (0.97)  155.6 (1.07) 141.6 (0.97)
+S22                 long barrier      131   104.5 (0.80)  114.4 (0.87) 127.1 (0.97)
+thin barrier       : 6 rows, within 15 %: in the well 0, step 3; median ratio 0.61, 1.00
+no barrier printed : 6 rows, within 15 %: in the well 3, step 3; median ratio 1.05, 1.05
+single well        : 1 rows, within 15 %: in the well 1, step 1; median ratio 0.92, 0.92
+long barrier       : 6 rows, within 15 %: in the well 3, step 2; median ratio 0.96, 1.12
+other barrier      : 4 rows, within 15 %: in the well 1, step 0; median ratio 0.80, 0.95
+all                : 23 rows, within 15 %: in the well 8, step 9; median ratio 0.80, 1.02
+</pre></div>
+</div>
+<img alt="../../../_images/9ab605b530abc43899feb3a6d47ad04e2dfde023831d66949b782db81048582e.png" src="../../../_images/9ab605b530abc43899feb3a6d47ad04e2dfde023831d66949b782db81048582e.png" />
+</div>
+</div>
+<p><strong>Which reading fits which samples.</strong></p>
+<ul class="simple">
+<li><p><strong>Thin barriers</strong> (S4, S5, S6, S7, S8, S16; in-well/step 0.61–0.69): these alone tell the readings
+apart. As the in-well field all six fall to 0.56–0.78 of the measured. As the step S6, S8, S16 are
+1.00–1.07 and S4, S5 0.83. S7 is 1.28 as the step of this set, and 0.98 as the step of the 5 K law.</p></li>
+<li><p><strong>No barrier printed</strong> (S3, S9, S10, S11, S12, S14): the same either way. S10, S11, S12 1.02–1.08,
+S9 1.18, S3 0.75 of 220 ± 50, S14 0.77.</p></li>
+<li><p><strong>S15</strong>, Moise’s single well: the same either way, 0.92.</p></li>
+<li><p><strong>Long barriers</strong> (S2, S13, S20–S22; in-well/step 0.76–0.96): no test of the readings. S20–S22 lie 3 %
+above the 5 K law’s step at all three x, and S13 2 %. S2 is above everything (240 against 176).</p></li>
+<li><p><strong>Other barriers</strong>: S1 is 1.11 in the well and 1.31 as the step; S17, S18 and S19 are met by neither.</p></li>
+</ul>
+<p>In all, 9 of 23 rows are within 15 % as the step (median 1.02) and 8 as the in-well field (median 0.80),
+so the count over all samples says little; the thin-barrier group says most.</p>
+<p><strong>What the papers say.</strong> Cho’s sample is not a single well (next cell), and its F_p is the step by
+definition. Moise’s field is the step too: the paper converts it to an interface charge,
+σ = ε0 ε_w F. Sánchez-Rojas et al. fit e14 itself to the bias dependence of E1–HH1, with the number of
+wells in their electrostatics, so their method yields the polarization, not a field; their paper is
+not in Table IV’s list, though its fitted M2 (x = 0.168–0.177, 95 Å) resembles S7 (0.17, 9.5 nm) and a
+co-author is on S20–S22’s source. It also reads the In0.15 fields of its Ref. 6, S8’s source, as about
+30 % below the linear interpolation: 155 is 0.70 of the interpolation as the step, 221, but above it as
+the in-well field, 134. Table IV’s e_exp column agrees (the second cell below): S5, S15, S20–S22 and
+S6, S8 sit on Eq. (44), not Eq. (43).</p>
+<p><strong>What is not known.</strong> S6, S8 and S16’s own papers (David et al. 1995, Hogg et al. 1993, Ballet et al. 1997)
+are not at hand, so which field they extract is inferred, not read; Beya-Wakata’s Sec. VI.D warns that
+Eq. (44) is often misapplied to multiple wells, and if those samples’ 155–166 were true in-well fields, the
+step would have to be about 1.6 times larger. Nor are the temperatures known: Cho’s field falls from 170 to
+129 kV/cm between 300 and 11 K, a quarter, which the model has no term for.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cho_fields</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cho et al. 2001, ten periods of 8.7 nm in a 475 nm intrinsic region, 300 K (kV/cm):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  field step F_p, their Eq. (2):                </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'step'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ± 12"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  in-well F, from their printed pyroelectric term: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'in_well'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'in_well_error'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  barrier field F_b = F_p − F:                  </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'barrier'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  V_bi that Eq. (2) then needs:                 </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'vbi'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> V (a GaAs p-i-n)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  in-well F, from their printed average field:  </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">'in_well_from_average'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">sec_ix</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows_m</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"S10"</span><span class="p">)[</span><span class="s2">"step"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  open-nemo, Sec. IX set, field step:           </span><span class="si">{</span><span class="n">sec_ix</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Cho et al. 2001, ten periods of 8.7 nm in a 475 nm intrinsic region, 300 K (kV/cm):
+  field step F_p, their Eq. (2):                170 ± 12
+  in-well F, from their printed pyroelectric term: 109 ± 11
+  barrier field F_b = F_p − F:                  61
+  V_bi that Eq. (2) then needs:                 1.41 V (a GaAs p-i-n)
+  in-well F, from their printed average field:  128
+  open-nemo, Sec. IX set, field step:           173.2
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'sample'</span><span class="si">:</span><span class="s2">13s</span><span class="si">}{</span><span class="s1">'e_exp'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">'Eq. (43)'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">'Eq. (44)'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2">   (measured e14 and a, linear, kV/cm)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"S5"</span><span class="p">,</span> <span class="s2">"S6"</span><span class="p">,</span> <span class="s2">"S8"</span><span class="p">,</span> <span class="s2">"S15"</span><span class="p">,</span> <span class="s2">"S20"</span><span class="p">,</span> <span class="s2">"S21"</span><span class="p">,</span> <span class="s2">"S22"</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'sample'</span><span class="p">]</span><span class="si">:</span><span class="s2">13s</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'e_exp'</span><span class="p">]</span><span class="si">:</span><span class="s2">7d</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'e_exp_in_well'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.1f</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'e_exp_step'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">s8_step</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"S8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"S8's 155 over the interpolation: </span><span class="si">{</span><span class="mi">155</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s8_step</span><span class="p">[</span><span class="s1">'e_exp_step'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> as the step, </span><span class="si">{</span><span class="mi">155</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s8_step</span><span class="p">[</span><span class="s1">'e_exp_in_well'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> as the in-well field"</span><span class="p">)</span>
+<span class="n">x_peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"5 K law: field step </span><span class="si">{</span><span class="n">pf</span><span class="o">.</span><span class="n">e14_fit_step</span><span class="p">(</span><span class="mf">0.24</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">pf</span><span class="o">.</span><span class="n">e14_fit_step</span><span class="p">(</span><span class="mf">0.28</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">pf</span><span class="o">.</span><span class="n">e14_fit_step</span><span class="p">(</span><span class="mf">0.33</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> at x = 0.24, 0.28, 0.33 "</span>
+      <span class="sa">f</span><span class="s2">"(S20–S22: 149, 146, 131); peak near x = </span><span class="si">{</span><span class="n">x_peak</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">([</span><span class="n">pf</span><span class="o">.</span><span class="n">e14_fit_step</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">x_peak</span><span class="p">])]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sample         e_exp  Eq. (43)  Eq. (44)   (measured e14 and a, linear, kV/cm)
+S5               220     153.2     221.0
+S6               237     134.0     221.0
+S8               227     134.0     221.0
+S15               89      59.2      88.6
+S20              320     295.3     323.6
+S21              360     330.8     362.4
+S22              404     370.0     405.0
+S8's 155 over the interpolation: 0.70 as the step, 1.16 as the in-well field
+5 K law: field step 145, 142, 127 at x = 0.24, 0.28, 0.33 (S20–S22: 149, 146, 131); peak near x = 0.24
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="what-agrees-and-what-does-not">
+<h2>What agrees, and what does not<a class="headerlink" href="#what-agrees-and-what-does-not" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>open-nemo</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p>Test tolerance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>e14 table (GaAs, AlAs, InAs, GaP, GaSb, InSb)</p></td>
+<td><p>equal</p></td>
+<td><p>Adachi 1985; Beya-Wakata 2011, Table I</p></td>
+<td><p>exact</p></td>
+</tr>
+<tr class="row-odd"><td><p>AlGaAs e14(x)</p></td>
+<td><p>−0.16 − 0.065x</p></td>
+<td><p>Adachi, Eq. (48)</p></td>
+<td><p>10⁻¹⁵</p></td>
+</tr>
+<tr class="row-even"><td><p>field direction on (111)B and (111)A</p></td>
+<td><p>to the substrate, reversed on A</p></td>
+<td><p>Sánchez-Rojas 1994, Figs. 1–2</p></td>
+<td><p>sign</p></td>
+</tr>
+<tr class="row-odd"><td><p>u_xy of Cho’s well</p></td>
+<td><p>6.0 × 10⁻³</p></td>
+<td><p>(5.9 ± 0.5) × 10⁻³</p></td>
+<td><p>the paper’s error</p></td>
+</tr>
+<tr class="row-even"><td><p>linear field of Cho’s well (ε_w = 13.0)</p></td>
+<td><p>254 kV/cm</p></td>
+<td><p>170 ± 12 measured</p></td>
+<td><p>254 ± 1; 1.3–1.7× the measured</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table IV, lin and nonlin, all 22 samples but S15</p></td>
+<td><p>−1.2 to +1.9 %</p></td>
+<td><p>Beya-Wakata, Table IV</p></td>
+<td><p>2 %</p></td>
+</tr>
+<tr class="row-even"><td><p>S10 “e_exp”</p></td>
+<td><p>245.7</p></td>
+<td><p>246</p></td>
+<td><p>0.5 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fig. 4, linear series</p></td>
+<td><p>−0.2 to 0 %</p></td>
+<td><p>324, 561, 720, 804, 819</p></td>
+<td><p>0.2 %</p></td>
+</tr>
+<tr class="row-even"><td><p>Fig. 4, second-order series</p></td>
+<td><p>248, 255, 20, −455, −1174</p></td>
+<td><p>249, 259, 28, −447, −1169</p></td>
+<td><p>9 kV/cm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cho’s F_p and in-well field</p></td>
+<td><p>V_bi 1.41 V from them</p></td>
+<td><p>their Eqs. (2), (4)</p></td>
+<td><p>1.3–1.5 V</p></td>
+</tr>
+<tr class="row-even"><td><p>measured fields, Sec. IX set as the field step</p></td>
+<td><p>S6, S8, S16 166; S10 173; S15 83</p></td>
+<td><p>166, 155, 165; 170 ± 12; 90</p></td>
+<td><p>7–8 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>5 K law’s field step</p></td>
+<td><p>S7 132; S20–S22 145, 142, 127</p></td>
+<td><p>135; 149, 146, 131</p></td>
+<td><p>3 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Not met, and recorded:</strong></p>
+<ul class="simple">
+<li><p><strong>S15</strong> (In0.055Ga0.945As, 25/50 nm in Table IV): 92/86 against 101/94 kV/cm, and the test allows it
+10 %. The sample’s source (Moise et al., APL 60, 2637 (1992)) confirms x = 0.055 but is one 25 nm
+well inside 0.8 µm of undoped Al0.15Ga0.85As, measured at about 9 V/µm. With that geometry the
+paper’s model gives 137/129 kV/cm, and the measured e14 with the second-order terms 83 against
+the measured 90; what produced the table’s 101/94 is not stated.</p></li>
+<li><p><strong>Neither reading</strong> reaches S2 (240 against 161 and 176), S14 (170 against 132), S17 (220 against 107
+and 131), S18 (141 against 52 and 74) or S19 (137, printed unsigned, against −211 and
+−315).</p></li>
+<li><p><strong>The measured field itself</strong> (Cho’s 170 kV/cm) is met by none of the papers’ models: linear with
+measured e14 246, LDA linear 391, LDA second order 313 kV/cm. Their Sec. IX set meets it, 173. Beya-Wakata
+et al. note that 7 of their 22 samples agree with their model.</p></li>
+<li><p><strong>Which field S6, S8 and S16 report</strong> is inferred, not read: their papers are not at hand (§5).</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="15_08_02_04_paul2010_2011_mvff_phonons.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Paul, Luisier &amp; Klimeck 2010 and 2011: MVFF phonons from bulk Si to nanowires</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="15_08_02_06_dreyer2016_nitride_sheet_charges.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Nitride sheet charges with a consistent reference: open-nemo against Dreyer et al. 2016</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-e14-table">1. The e14 table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-direction-of-the-field-on-111-b">2. The direction of the field on (111)B</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cho-et-al-s-well-the-strain-and-the-linear-field-against-the-measured-one">3. Cho et al.’s well: the strain, and the linear field against the measured one</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-beya-wakata-et-al-s-table-iv-and-fig-4">4. Second order: Beya-Wakata et al.’s Table IV and Fig. 4</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#against-the-measured-fields-the-field-in-the-well-or-the-field-step">5. Against the measured fields: the field in the well or the field step</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-agrees-and-what-does-not">What agrees, and what does not</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The open-nemo contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

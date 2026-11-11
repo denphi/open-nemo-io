@@ -1,0 +1,1433 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Electrostatics and self-consistency &#8212; open-nemo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '16_theory/16_03_electrostatics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Scattering" href="16_04_scattering.html" />
+    <link rel="prev" title="Open systems and ballistic transport" href="16_02_open_systems.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/open-nemo-logo-compact.svg" class="logo__image only-light" alt="open-nemo"/>
+    <img src="../_static/open-nemo-logo-compact-dark.svg" class="logo__image only-dark pst-js-only" alt="open-nemo"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    open-nemo: devices and concepts
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00_start/00_01_getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00_start/00_02_configuring_a_run.html">From the physics to a run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00_start/00_03_library_map_and_conventions.html">What is where, and the conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00_start/00_04_debugging_a_run.html">When a run goes wrong</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00_start/00_05_command_line.html">The command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../00_start/00_06_examples.html">Examples</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../00_start/00_07_tools/index.html">Interactive tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../00_start/00_07_tools/00_07_01_opennemo_tools.html">open-nemo tools</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Devices and concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01_bulk_band_structure/index.html">Bulk band structure</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/index.html">Tight-binding foundations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_01_crystal_structures_and_brillouin_zones.html">Crystal structures, reciprocal lattices and Brillouin zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_02_tight_binding_step_by_step.html">Tight binding step by step: the Si Hamiltonian by hand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_03_si_bands_dos_and_strain.html">Bulk Si: band structure, density of states and strain, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_04_tb_model_comparison.html">Tight-binding models compared: sp3s*, sp3s* + spin–orbit and sp3d5s* + spin–orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_05_effective_masses_and_nonparabolicity.html">Effective masses, nonparabolicity and warping from tight binding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_01_tight_binding_foundations/01_01_06_brillouin_zone_integration.html">Brillouin-zone integration: tetrahedra, Gaussians and local refinement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/index.html">Parameter sets and materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/01_02_01_dft_to_tight_binding.html">From DFT to tight binding: a localized-basis Kohn–Sham model of Si and its sp3 map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/01_02_02_tight_binding_parameter_fitting.html">Fitting tight-binding parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/01_02_03_alloys_vca_vs_random_supercell.html">Alloys: virtual crystal against random supercells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/01_02_04_wurtzite_nitrides_tight_binding.html">Wurtzite nitrides in tight binding: GaN, AlN and InN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/01_02_05_material_property_registry.html">Material properties: one registry over the parameter sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../01_bulk_band_structure/01_02_parameters_and_materials/01_02_06_learned_tb_relaxed_and_sige.html">Learned tight binding beyond affine bulk Si: relaxed sublattices and SiGe</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02_kp_models/index.html">k·p models and III–V heterostructures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_01_eight_band_kp_heterostructures.html">The 8-band k·p model and III–V heterostructures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_02_quantum_well_optics.html">Optical transitions and absorption of quantum wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_03_excitons_at_the_absorption_edge.html">Excitons at the absorption edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_04_semipolar_nitride_polarization.html">Semipolar and nonpolar nitride layers: strain, polarization and the Stark shift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_05_hgte_quantum_wells.html">HgTe quantum wells: the inverted band order and the critical width</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_06_strain_dependent_spin_orbit.html">Strain-dependent spin–orbit coupling: the deformation potentials b′ and d′</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_07_nitride_qsgw_parameters.html">QSGW nitride parameters: crystal field, k-linear spin terms and alloy band edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kp_models/02_08_extended_kane_and_k_linear_terms.html">Bulk inversion asymmetry beyond Kane’s B: the 14-band model, C_k and a spin-dependent Kane coupling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_strain/index.html">Strain</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_strain/03_01_strain_types_and_directions.html">Strain along different directions: valley splitting, deformation potentials and masses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_strain/03_02_strained_si_ge_heterostructure.html">Strained Si/Ge heterostructures: relaxation and band alignment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04_resonant_tunneling_diodes/index.html">Resonant tunneling diodes and superlattices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/index.html">Open systems, wells and superlattices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_01_greens_functions_from_scratch.html">Quantum transport from scratch: Green’s functions on a 1-D chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_02_bound_states_in_open_devices.html">Bound states in open devices: the charge no contact brings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_03_rtd_tutorial.html">Resonant tunneling diode, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_04_bands_from_coupled_wells.html">How bands emerge: from one quantum well to fifteen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_05_superlattice_minibands.html">Superlattices: from one resonance to minibands and Wannier–Stark ladders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_06_selective_state_filtering.html">Selective state filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_07_injection_from_lead_bloch_modes.html">Injection from the leads’ Bloch modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_01_open_systems_and_wells/04_01_08_transient_currents.html">Transient currents: time-dependent NEGF of a ballistic device</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/index.html">RTD models, scattering and self-consistency</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_01_rtd_scattering.html">Scattering in a resonant-tunnelling diode: what fills the valley</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_02_rtd_sequential_scattering.html">Sequential scattering, phonons and energy quadrature in a layered RTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_03_atomistic_vs_ema_rtd.html">The RTD atom by atom: sp3d5s* tight binding against the effective-mass model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_04_rtd_bulk_utb_wire.html">One double barrier in three dimensionalities: bulk, ultra-thin body and nanowire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_05_iii_v_x_and_l_valleys.html">The X and L valleys of III–Vs: indirect AlGaAs and Γ–X in AlAs barriers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_06_rtd_self_consistent_solver_choices.html">Self-consistent RTD I–V: how each bias point is started, continued and converged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_07_energy_grid_refinement.html">Energy grids of a self-consistent RTD: an error tolerance or a fixed number of points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_02_rtd_models_and_scattering/04_02_08_tb_stack_interfaces_alloys_and_reservoirs.html">Atomistic layer stacks: interface anions, alloy parameters and the reservoirs’ decay edge</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/index.html">Tunnel junctions and contacts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_01_esaki_tunnel_diode.html">An Esaki tunnel diode, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_02_schottky_contacts.html">Schottky contacts and contact resistance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_03_superconducting_contacts.html">Superconducting contacts and Andreev reflection</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_ultra_thin_bodies/index.html">Ultra-thin bodies and quantum wells</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/index.html">Subbands of films and wells</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_01_utb_subbands_vs_thickness.html">Ultra-thin bodies: subbands versus thickness, orientation and material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_02_quantum_well_valley_splitting.html">Valley splitting in Si quantum wells: well width and electric field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_03_ema_nonparabolicity.html">Nonparabolic effective mass against 8-band k·p: an InGaAs well and an RTD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_01_subbands_of_films_and_wells/05_01_04_excitons_in_wells_and_wires.html">Excitons in quantum wells and wires</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/index.html">Schrödinger–Poisson electrostatics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_01_si_mos_capacitor.html">A Si MOS capacitor: valley subbands, the dark space and the inversion capacitance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_02_hemt_2deg_schrodinger_poisson.html">A 2-D electron gas: Schrödinger–Poisson of an AlGaAs/GaAs HEMT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_03_delta_layers_periodic_poisson.html">δ layers, donor arrays and superlattices: a periodic Poisson and a k-resolved closed system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_04_film_electrostatics_model_choices.html">Thin films and inversion layers: carrier statistics, valley-resolved exchange, and the solvers behind them</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/index.html">UTB transistors and gate leakage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_01_utb_mosfet.html">An ultra-thin-body Si MOSFET: ballistic transport with transverse k</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_02_gate_oxide_tunnelling.html">Tunnelling through an ultrathin gate oxide: an atomistic oxide region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_03_gate_leakage_tunnelling_mass.html">Gate leakage in the effective-mass model: an energy-dependent tunnelling mass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06_nanowire_transistors/index.html">Nanowire transistors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/index.html">Wires and gate geometries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_01_atomistic_wire_transport.html">Atomistic Si nanowire, step by step: from the crystal to bond currents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_02_gaa_nanowire_fet.html">Gate-all-around Si nanowire FET, step by step (effective-mass mode space)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_01_wire_direction_and_cross_section.html">Si nanowires: transport direction, diameter and cross-section shape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_02_wire_materials.html">Nanowires of different materials: Si, Ge, GaAs and InAs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_03_wire_tb_model_and_orbital_basis.html">Which tight-binding model for a nanowire? sp3s* against sp3d5s*, with and without spin–orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_04_p_type_si_nanowire.html">p-type Si nanowires: valence subbands, spin–orbit and hole transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_05_passivation_and_imported_structures.html">Passivation and imported (relaxed) structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/index.html">Self-consistent atomistic wire FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_01_self_consistent_tb_wire.html">A self-consistent tight-binding Si nanowire FET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_02_atomistic_charge_models.html">Two charge models for an atomistic device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_03_atomistic_gate_coverage.html">Gate coverage of a self-consistent tight-binding Si wire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_04_atomistic_vs_ema_wire_fet.html">A Si nanowire FET: atomistic channel against the effective-mass mode-space model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_05_atomistic_mode_space_and_charge_options.html">Mode-space bases and the atomistic charge: the numerical options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_06_bound_state_inertia_counts.html">Counting bound states by inertia: one factorization per slab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/06_03_07_small_signal_ac_and_transit_frequency.html">Small-signal AC response and the transit frequency of a self-consistent wire FET</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../06_nanowire_transistors/06_04_tunnel_fets/index.html">Tunnel FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_04_tunnel_fets/06_04_01_wire_tfet.html">A nanowire tunnel FET: band-to-band tunnelling and the 60 mV/decade limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_04_tunnel_fets/06_04_02_si_wire_tfet_phonons.html">Phonon-assisted tunnelling in a Si nanowire TFET</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_quantum_dots/index.html">Quantum dots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/index.html">Dot levels and strain</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_01_silicon_quantum_dot.html">Si quantum dot, step by step: confined states of a nanocrystal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_02_dot_shape_and_size.html">Quantum dots: size, shape and material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_03_dots_in_films_and_wires.html">Quantum dots in a wire and in a film: from quasi-1-D and 2-D to 0-D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_04_strained_inas_gaas_dot.html">Self-assembled InAs/GaAs quantum dots: strain and confinement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_05_kp_dots_and_wires.html">k·p dots and wires: the 8-band model on 2-D and 3-D grids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_06_two_electrons_in_a_dot.html">Two electrons in a dot: configuration interaction on tight-binding states</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../07_quantum_dots/07_02_donors_in_silicon/index.html">Donors in silicon</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_02_donors_in_silicon/07_02_01_donors_in_silicon.html">Donors in silicon: levels, Stark shift and the interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_02_donors_in_silicon/07_02_02_atomistic_donor_qubit.html">Atomistic donor qubit in silicon</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../07_quantum_dots/07_03_polarization_in_dots/index.html">Polarization in dots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_03_polarization_in_dots/07_03_01_nitride_dot_polarization.html">A GaN/AlN quantum dot: strain, polarization field and the quantum-confined Stark effect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_03_polarization_in_dots/07_03_02_atomistic_piezoelectric_potential.html">The piezoelectric potential of an InAs/GaAs dot, atom by atom</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08_2d_materials_and_nanotubes/index.html">2-D materials and nanotubes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_01_graphene_nanoribbons.html">Graphene nanoribbons: width families, edge states and quantized conductance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_02_cnt_bands_and_transport.html">Carbon nanotubes: chirality, band gaps and ballistic transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_03_tmd_monolayers.html">TMD monolayers: valleys, spin–orbit splitting and edge states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_04_tmd_transistor_limits.html">TMD transistors: the ballistic limit and the contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_05_tmd_ribbon_electrostatics.html">TMD ribbons: how far the gate reaches into the edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_06_twisted_bilayer_graphene.html">Twisted bilayer graphene: moiré cells, the Dirac velocity and the flat bands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../08_2d_materials_and_nanotubes/08_07_topological_insulator_surface_warping.html">Topological-insulator surfaces: the Dirac cone and its hexagonal warping</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09_phonons_and_mechanics/index.html">Phonons and mechanics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09_phonons_and_mechanics/09_01_phonon_dispersion.html">Phonons from a valence force field, step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_phonons_and_mechanics/09_02_phonon_models_across_materials.html">Phonons across materials: Keating and enhanced valence force fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_phonons_and_mechanics/09_03_wire_phonons_and_thermal_conductance.html">Phonons in nanowires: transmission, thermal conductance and what scatters heat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_phonons_and_mechanics/09_04_diffusive_heat_transport.html">Diffusive heat transport with phonon Büttiker probes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_phonons_and_mechanics/09_05_thermoelectric_nanowires.html">Thermoelectric nanowires: Seebeck coefficient, power factor and ZT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_phonons_and_mechanics/09_06_anharmonic_third_order_and_bond_charges.html">Anharmonic force fields and the bond-charge model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10_scattering/index.html">Scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/index.html">The SCBA and phonon scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_01_electron_phonon_scba.html">Electron–phonon scattering in NEGF, step by step (the self-consistent Born approximation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_02_mechanisms_compared.html">Scattering mechanisms compared: from ballistic to diffusive</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_03_cryogenic_and_remote_phonons.html">Cryogenic acoustic phonons and remote phonons of gate dielectrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_04_principal_part_and_alloy_valleys.html">The real part of inelastic self-energies, and alloy valley counts on a device band edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_05_contact_scattering.html">Scattering in the contacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_06_self_heating.html">Self-heating: hot phonons and their transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_07_ac_response_with_scattering.html">The small-signal admittance with phonon scattering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_01_scba_and_phonons/10_01_08_transient_with_scattering.html">Transient currents with scattering</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../10_scattering/10_02_mobility/index.html">Mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_02_mobility/10_02_01_si_mobility_bulk_limit.html">Phonon-limited mobility in the bulk limit: NEGF against Boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_02_mobility/10_02_02_mos2_phonon_limited_mobility.html">Phonon-limited mobility of monolayer MoS₂</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_02_mobility/10_02_03_mobility_beyond_one_valley.html">Mobility beyond one isotropic valley</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/index.html">Non-local and atomistic self-energies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_01_nonlocal_self_energies.html">Non-local scattering self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_02_bond_phonon_coupling.html">Electron–phonon coupling from ∂H/∂u with atomistic phonons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_03_nonlocal_scattering_in_mode_space.html">Non-local electron–phonon scattering in mode space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_04_mode_space_self_energy_basis.html">The basis of a mode-space self-energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_05_gw_correlation_in_transport.html">GW correlation self-energies in transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_03_nonlocal_and_atomistic_self_energies/10_03_06_image_charge_screening_by_the_leads.html">Image-charge screening by the leads in GW transport</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/index.html">Light, LEDs and recombination</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_01_photodiodes_and_leds.html">Photodiodes, solar cells and LEDs: electron–photon self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_02_intersubband_and_cascade.html">Intersubband light and crystal momentum: non-local photon self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_03_nitride_led_eqneq.html">A nitride LED with equilibrium and non-equilibrium regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_04_eqneq_filling_and_leakage.html">EqNeq options: Geng’s local-equilibrium filling, a series resistance and trap-level recombination</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_05_trap_assisted_tunnelling.html">Trap levels: capture, emission and trap-assisted tunnelling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_06_eqneq_numerical_options.html">EqNeq numerics: the energy window, the Newton residual and line search, the one-level balance, levels with no root, the shared G^R and the k·p chains’ transverse grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_07_qcl_cavity_and_lasing.html">A quantum-cascade laser in its cavity: gain saturation, clamping and the L–I curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../10_scattering/10_04_light_leds_and_recombination/10_04_08_eqneq_acoustic_band_and_holes.html">Acoustic phonons in EqNeq: the Kane band’s rate and the heavy holes’ deformation potential</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11_disorder_and_variability/index.html">Disorder and variability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11_disorder_and_variability/11_01_surface_roughness_wires.html">Surface roughness in Si nanowires: mean free path and localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../11_disorder_and_variability/11_02_surface_roughness_films.html">Surface roughness in ultra-thin films: the Δ²Λ² law</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../11_disorder_and_variability/11_03_alloy_disorder_sige_wires.html">Alloy disorder in SiGe nanowires: random atoms against the virtual crystal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../11_disorder_and_variability/11_04_alloy_scattering_born.html">Alloy scattering in the Born approximation: the potential, the rate and the self-energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../11_disorder_and_variability/11_05_random_dopants.html">Random discrete dopants: device-to-device variability of a nanowire transistor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../11_disorder_and_variability/11_06_statistical_disorder.html">Statistical roughness and impurity self-energies in films and wires</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12_spin_and_magnetic_fields/index.html">Spin and magnetic fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_01_spin_transport/index.html">Spin transport</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_01_spin_valves_and_datta_das.html">Spin valves and the Datta–Das transistor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_02_spin_relaxation_and_dephasing.html">Spin relaxation, dephasing and spin-potential probes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_03_spin_circuits_from_negf.html">Spin circuits from NEGF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_01_spin_transport/12_01_04_atomistic_fe_mgo_junction.html">An atomistic Fe/MgO/Fe tunnel junction from DFT</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/index.html">Torques and magnet dynamics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_01_spin_transfer_torque_and_switching.html">Spin-transfer torque and NEGF–LLG switching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_02_macrospin_second_order_anisotropy.html">Second-order anisotropy of a macrospin: barrier, switching field and switching exponent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_03_spin_orbit_torque.html">Spin–orbit torque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_04_precessing_magnet_and_adiabatic_coupling.html">A precessing magnet: when the adiabatic NEGF–LLG coupling is not enough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_02_torques_and_magnet_dynamics/12_02_05_low_barrier_magnets_relaxation_and_pbit_mean.html">Low-barrier magnets: relaxation times, the p-bit’s mean and torque tables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/index.html">Magnetic fields and topological states</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_01_quantum_hall_edge_states.html">Quantum Hall edge states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_02_orbital_zeeman_and_landau_levels.html">Orbital Zeeman, Landau levels and hole g-factors in tight binding, effective mass and k·p</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_03_quantum_spin_hall_edges.html">Quantum spin Hall edges</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../12_spin_and_magnetic_fields/12_03_magnetic_fields_and_topology/12_03_04_three_dimensional_topological_insulators.html">Three-dimensional topological insulators: the surfaces of Bi₂Se₃</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13_visualization/index.html">Devices and results in 3-D</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_01_devices_and_results_in_3d.html">Devices and results in 3-D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_02_scene_and_style_options.html">Resampling, parallel files, viewer pages and palettes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_03_band_structures_and_brillouin_zones.html">Band structures and Brillouin zones in pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_04_wavefunctions_and_states.html">Wave functions and quantum states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_05_currents_and_spectra_in_real_space.html">Currents and spectra in real space: bond currents, local densities of states and current spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_06_device_fields_in_3d.html">Device fields in three dimensions: a gate-all-around wire, a fin and a nanosheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../13_visualization/13_07_matrices_bases_and_convergence.html">Matrices, bases, self-energies and convergence: what the solvers see</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../14_performance/index.html">Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/index.html">Kernels and solver options</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_01_cost_scaling.html">How open-nemo’s costs scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_02_performance_switches.html">Performance switches: what each one changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_03_interface_sweeps.html">Interface-restricted sweeps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_04_energy_reduction.html">Energy integrals inside the kernels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_05_lead_reuse.html">Lead reuse across iterations and biases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_06_fp32_block_lanczos.html">Single-precision H₀ and multiple-start Lanczos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_07_lead_self_energy_and_solver_options.html">Lead self-energies, factorizations and eigensolvers: the algorithm settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_01_kernels_and_solver_options/14_01_08_nonlocal_charge_response.html">The nonlocal charge response of the self-consistent loop</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../14_performance/14_02_parallelism/index.html">Threads, MPI, domains and GPUs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_02_parallelism/14_02_01_mpi_energy_scaling.html">Parallel scaling: threads and MPI ranks over energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_02_parallelism/14_02_02_spatial_domain_decomposition.html">Spatial domain decomposition: one energy on several cores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_02_parallelism/14_02_03_threads_mpi_and_gpu_settings.html">Threads, MPI ranks and the GPU backend: the settings that place the work</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_02_parallelism/14_02_04_fault_tolerant_sweeps.html">Fault-tolerant sweeps: checkpoints that survive a lost rank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_02_parallelism/14_02_05_task_graphs_with_resilience.html">Task graphs with resilience: an asynchronous runtime for workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_02_parallelism/14_02_06_distributed_relaxation_domain_cut.html">Distributed relaxation: slabs or a process grid</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../14_performance/14_03_mode_space/index.html">Atomistic mode space</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_03_mode_space/14_03_01_atomistic_mode_space.html">Atomistic mode space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_03_mode_space/14_03_02_mode_space_compression.html">Mode-space compression: fewer sampled directions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_03_mode_space/14_03_03_mode_space_lead_self_energies.html">Mode-space lead self-energies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_03_mode_space/14_03_04_mode_space_energy_chunks.html">Mode-space SCBA in energy chunks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../14_performance/14_03_mode_space/14_03_05_mode_space_enrichment_schedule.html">Mode-space enrichment in blocks</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../15_benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../15_benchmarks/validation_report.html">Validation report</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/index.html">NEMO5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_01_nemo5_mapping.html">NEMO5 → open-nemo mapping</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/index.html">Bulk bands and parameter sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_01_bulk_bands.html">Benchmark: bulk bands against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_02_tb_parameter_sets.html">NEMO5 parameter sets: open-nemo’s generated files against NEMO5’s own bulk bands</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_03_alloys.html">Alloys: open-nemo’s virtual crystal against NEMO5’s alloy materials</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_04_nitrides_param_yaohua.html">NEMO5’s nitride sets: Yaohua Tan’s <code class="docutils literal notranslate"><span class="pre">param_Yaohua</span></code> for GaN, InN, AlN and the LED’s alloys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_05_tmd_tan_bands.html">TMD monolayers with Yaohua Tan’s sets from NEMO5’s database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_06_iivi_ti_bulk_bands.html">NEMO5’s II–VI <code class="docutils literal notranslate"><span class="pre">YWang</span></code> sets and Bi₂Te₃’s <code class="docutils literal notranslate"><span class="pre">param_Lee_von_Allmen</span></code> against NEMO5 r24719’s bulk bands</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_07_black_phosphorus_bands.html">Black phosphorus’s sp3d5s* set <code class="docutils literal notranslate"><span class="pre">test_para</span></code> against NEMO5 r24719</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_02_bulk_bands_and_parameter_sets/15_01_02_08_tmd_bilayer_bands.html">TMD bilayers: Fan Chen’s and Yaohua Tan’s sets against NEMO5 r24719</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_03_strain_and_phonons/index.html">Strain and phonons</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_01_strain_hamiltonian.html">Benchmark: the strained sp3d5s* Hamiltonian against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_02_strain_directions.html">Strained Hamiltonians along every direction: open-nemo against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_03_phonons_and_relaxation.html">Benchmark: valence force fields, phonons and relaxation against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_04_phonon_materials.html">Keating phonons of six materials: open-nemo against NEMO5 r24719</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_03_strain_and_phonons/15_01_03_05_three_atom_rule.html">NEMO5’s rule for species-dependent angle constants: the three-atom average</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_04_devices/index.html">Devices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_01_rtd_electrostatics.html">Benchmark: RTD electrostatics against NEMO5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_02_wire_transport.html">Benchmark: Si nanowire transmission against NEMO5 (QTBM)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_03_hydrogen_passivation.html">NEMO5’s hydrogen passivation, reproduced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_04_led_eqneq_geng.html">NEMO5’s six-well LED: Geng’s MultiEqNeq runs against open-nemo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_05_relaxed_wire_and_poscar_import.html">A Keating-relaxed wire and a POSCAR import, against NEMO5</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/index.html">NEMO-1D</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_01_default_rtd_outputs.html">NEMO-1D’s RTD outputs, reproduced with open-nemo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_02_selfconsistent.html">Benchmark: self-consistent RTD (Hartree and LDA exchange–correlation) against NEMO-1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_03_device_matrix.html">Benchmark: six more devices against NEMO-1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_04_temperature_and_doping_sweep.html">One RTD across temperature and contact doping, against NEMO-1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_05_interface_roughness_scb.html">Benchmark: interface-roughness SCB (NEMO-1D <code class="docutils literal notranslate"><span class="pre">SCB_Scatter</span></code>) against the NEMO papers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_06_deck_algaas_rtd.html">A NEMO-1D input deck run by open-nemo: every output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_02_nemo1d/15_02_07_deck_multiband_sp3s.html">A NEMO-1D deck in its multiband band models: sp3s* materials and the atomistic RTD</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/index.html">NEMO 3-D</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_01_klimeck2002_nemo3d.html">NEMO 3-D in 2002: bulk GaAs/InAs, random InGaAs and an alloyed dot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_02_usman2009_dot.html">NEMO 3-D itself, side by side: an InAs dot under an InGaAs capping layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_03_dot_strain_profiles.html">InAs/GaAs dot strain against NEMO 3-D’s published profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_04_part2_piezo_p_levels.html">NEMO 3-D’s piezoelectric chain: its sign, Part II’s P levels and Fig. 6</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_04_omen/index.html">OMEN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_04_omen/15_04_01_nanowires.html">Benchmark: atomistic nanowires against OMEN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_04_omen/15_04_02_device_series.html">Benchmark: nanowire size, length and gate type against OMEN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/index.html">nanoHUB tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_01_band_structures_and_barriers/index.html">Band structures and barriers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_01_band_structure_lab_strain.html">Benchmark: strain sweeps of the nanoHUB Band Structure Lab</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_02_band_structure_lab_films.html">Ultra-thin films: open-nemo against the nanoHUB Band Structure Lab (NEMO5 r17881)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_03_band_structure_lab_wires.html">Nanowires: open-nemo against the nanoHUB Band Structure Lab (NEMO5 r17881)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_04_pcpbt.html">Benchmark: piecewise-constant barriers against nanoHUB’s PCPBT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_01_band_structures_and_barriers/15_05_01_05_periodic_potential_lab.html">Benchmark: Kronig–Penney minibands against nanoHUB’s Periodic Potential Lab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/index.html">Device tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/15_05_02_01_nanowire_gaa.html">Benchmark: effective-mass GAA wires against the nanoHUB <code class="docutils literal notranslate"><span class="pre">nanowire</span></code> tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/15_05_02_02_quantum_dot_lab.html">Quantum Dot Lab (nanoHUB <code class="docutils literal notranslate"><span class="pre">qdot</span></code>, NEMO5): every dot shape reproduced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/15_05_02_03_schred_mos_capacitor.html">Schred (nanoHUB): the self-consistent Si MOS capacitor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/15_05_02_04_moscap_mos_capacitor.html">MOSCap (nanoHUB): the classical MOS capacitor and its C–V</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/15_05_02_05_quantum_dot_lab_stacked.html">Stacked and strained Quantum Dot Lab dots (NEMO5 r24719)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/index.html">DFT and DFTB codes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_01_code_band_structures.html">CP2K, SIESTA, OpenMX and DFTB+: their matrices against their own bands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_02_dftb_graphene_hbn_couplings.html">Graphene on hBN from DFTB+: separate C–B and C–N couplings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_03_dftb_metal_si_contacts.html">Al/Si and Cu/Si contacts from DFTB+: one supercell, cut into a device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_04_dftb_sb2te3_surface.html">Sb₂Te₃ from DFTB+ with spin–orbit: the bulk levels, the parity and the surface state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_05_dftb_si_wire_mode_space.html">A DFTB Si nanowire in mode space (Melican et al., SISPAD 2024)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_06_nitride_kp_from_pbe.html">InGaN’s and AlInN’s 6-band parameters from PBE supercells: the pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_06_dft_codes/15_06_07_siesta_fe_mgo_junction.html">An Fe/MgO/Fe tunnel junction from SIESTA: the checks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_07_open_codes/index.html">Open-source codes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_07_open_codes/15_07_01_mos_capacitor_schrodinger_poisson.html">Benchmark: a MOS capacitor’s Schrödinger–Poisson solution against an independent code</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/index.html">Literature</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/index.html">Tight-binding and k·p parameter sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_01_tan2016_etb_tables.html">Tan et al. 2016: do the printed tables give the paper’s band edges?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_02_hegde2014_setb_metals.html">Hegde et al. 2014: SETB metals, Cu wires and a Cu/Si contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_03_vurgaftman2001_alloy_bowings.html">Vurgaftman et al. 2001: virtual-crystal alloys with fitted gap bowings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_04_deformation_potential_fits.html">Strain tables fitted to deformation potentials</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_05_gaas_momentum_matrix_elements.html">GaAs momentum matrix elements: where the intra-atomic dipole sits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_06_tan2013_explicit_basis.html">Tan et al. 2013 GaAs and MgO sets: open-nemo against the paper’s Table 2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_07_tan2015_hse06_sets.html">Tan et al.’s HSE06-mapped sp3d5s* sets: open-nemo against PRB 92, 085301 (2015) and nanoHUB resource 15173</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_08_jancu1998_2005_kane_b.html">Jancu’s sp3d5s* bands and Kane’s B: open-nemo against Jancu 1998, Cartoixà 2002, Winkler 2003 and Jancu 2005</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/index.html">Phonons, strain and polarization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_01_strauch1990_gaas_phonons.html">GaAs phonons against neutron scattering (Strauch and Dorner 1990)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_02_glassbrenner1964_thermal_kappa.html">Glassbrenner and Slack 1964: the lattice thermal conductivity of Si and Ge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_03_iii_v_evff_phonons.html">EVFF force fields for the zincblende III–Vs, fitted to measured phonons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_04_paul2010_2011_mvff_phonons.html">Paul, Luisier &amp; Klimeck 2010 and 2011: MVFF phonons from bulk Si to nanowires</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_05_zincblende_piezo_111.html">(111) InGaAs/GaAs piezoelectric fields: open-nemo against Adachi 1985, Sánchez-Rojas 1994, Cho 2001 and Beya-Wakata 2011</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_06_dreyer2016_nitride_sheet_charges.html">Nitride sheet charges with a consistent reference: open-nemo against Dreyer et al. 2016</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_07_lazarenkova2004_anharmonic_keating.html"># The anharmonic Keating model: open-nemo against Lazarenkova et al. 2004, Tables II and III</a></li>
+
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_02_phonons_strain_and_polarization/15_08_02_08_stier1999_pyramid_dots.html">InAs/GaAs pyramid dots in 8-band k·p: open-nemo against Stier, Grundmann and Bimberg 1999</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/index.html">Heterostructures and RTDs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_01_pratap2026_gaas111_surface_states.html">Pratap et al. 2026: surface states of a GaAs (111) film and their removal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_02_lake1997_multiband_negf.html">Lake et al. 1997: multiple sequential scattering against SCB in two RTDs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_03_bowen1997_rtd.html">Bowen et al. 1997: a measured InGaAs/InAlAs RTD, single band against sp3s*</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_04_bastard1982_greene1984_miller1985_qw_excitons.html">Quantum-well excitons and their Stark shift: open-nemo against Bastard 1982, Greene 1984 and Miller 1985</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/index.html">Silicon: donors, valleys and mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_01_si_donor_levels.html">Atomistic Si donors: the valley–orbit split 1s levels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_02_kharche2007_miscut_valley_splitting.html">Valley splitting in flat and 2° miscut Si wells: open-nemo against Kharche et al. 2007</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_03_mehrotra2011_sige_alloy_scattering.html">Mehrotra 2011 and Boykin 2007: atomistic alloy scattering in SiGe and the Si₄Ge₄ superlattice</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_04_ochoa2024_p_donor_arrays.html">Ochoa 2024: phosphorus-donor arrays in silicon (open-nemo pending)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100): open-nemo against Takagi et al. 1994</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_06_nardelli2026_edtb.html"># Si_n/Ge_8 valley splitting: Boykin’s sp3d5s* against Buongiorno Nardelli’s EDTB (2026)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_07_lee2011_sip_delta_layers.html"># Si:P δ-doped layers: Lee et al. 2011 (NEMO 3-D)</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/index.html">Silicon nanowires</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_01_neophytou2008_si_nanowires.html"># Si nanowire bands, valleys and masses: open-nemo against Neophytou et al. 2008</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_02_luisier2006_nanowire_obc.html">Luisier et al. 2006: the non-iterative open boundary condition of atomistic nanowires</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_03_huang2018_mode_space.html">Atomistic mode space on Huang et al.’s 4.34 nm Si wire</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_04_milnikov2012_pfet.html">Mil’nikov 2012: a valence mode space and a self-consistent Si p-FET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_05_luisier2009_wire_eph.html">Luisier &amp; Klimeck 2009: electron–phonon scattering in Si nanowire MOSFETs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_06_luisier2010_wire_tfet_pat.html">Luisier &amp; Klimeck 2010: phonon-assisted tunnelling in Si nanowire TFETs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_07_buin2008_wire_mobility.html">Buin et al. 2008: acoustic-phonon-limited mobility of [110] Si nanowires</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/15_08_05_08_neophytou2011_wire_mobility.html">Neophytou &amp; Kosina 2011: phonon-limited mobility of Si nanowires in three orientations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/index.html">Carbon nanotubes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/15_08_06_01_narendra2026_single_ion_detector.html">Narendra &amp; Kubis 2026: a single ion in a carbon-nanotube transistor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/15_08_06_02_koswatta2005_cnt_pat.html">Koswatta et al. 2005: phonon-assisted tunnelling in a carbon-nanotube FET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/15_08_06_03_koswatta2007_cnt_mosfet_pat.html">Koswatta et al. 2007: phonon-assisted tunnelling dominates BTBT in a CNT MOSFET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/15_08_06_04_koswatta2007_cnt_phonons.html">Koswatta et al. 2007: phonon scattering and ballisticity in CNT MOSFETs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/15_08_06_05_afzalian2025_cnt_2d_roadmap.html">Afzalian 2025: nanotube gaps against hybrid-functional DFT</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/index.html">2-D materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_01_enaldiev2020_tmd_relaxation.html">Enaldiev 2020 and Carr 2018: relaxation constants of twisted TMD bilayers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_02_jung2015_graphene_hbn_gap.html">Aligned graphene on hBN: the Dirac gap against the mismatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_03_ribeiro2011_rudenko2014_2d_sets.html">2-D tight-binding sets: open-nemo against Ribeiro and Peres 2011 (hBN) and Rudenko and Katsnelson 2014 (black phosphorus)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_04_nam_koshino2017_tbg_relaxation.html">Relaxed twisted bilayer graphene: open-nemo against Nam and Koshino 2017 (erratum 2020) and Koshino and Nam 2020</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_01_datta2010_mtj.html">Datta et al. 2010: the effective-mass MTJ model against its published curves</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_02_faria2017_stochastic_mtj.html">Faria 2017: a low-barrier in-plane magnet as a p-bit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_03_hayakawa2021_inplane_mtj.html">Hayakawa 2021: nanosecond relaxation of in-plane low-barrier magnets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_04_stochastic_mtj_measurements.html">Measured stochastic MTJs: Kobayashi 2021, Kanai 2021, Borders 2019, and the in-plane p-bits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_05_datta_educational_spin_models.html">The Datta group’s educational spin models: polarized contacts, compact conductances, torque and precession</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_09_molecular_junctions/index.html">Molecular junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_09_molecular_junctions/15_08_09_01_thygesen2008_conserving_gw.html">Conserving GW transport: Thygesen and Rubio (2008), the Anderson model and a benzene junction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_10_iii_v_nanowire_transistors/index.html">III–V nanowire transistors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_10_iii_v_nanowire_transistors/15_08_10_01_pala2013_inas_wire_traps.html">Pala and Esseni 2013: interface traps in InAs nanowire tunnel FETs (open-nemo pending)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_09_studies/index.html">Studies within open-nemo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_01_broken_gap_kp_vs_tb.html">Broken-gap InAs/GaSb wells: 8-band k·p against sp3d5s* tight binding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_02_si_wire_tfet_pat.html">Phonon-assisted tunnelling in a Si nanowire TFET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility.html">Phonon-limited mobility of a MoS₂ sheet: SCBA against Boltzmann</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_04_qcl_lo_extraction.html">A quantum-cascade stage with LO-phonon extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_05_sige_valley_splitting.html">Valley splitting of a Si well between random SiGe barriers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_06_bi2te3_klein_tunnelling.html">Klein tunnelling of a topological-insulator film’s surface states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_07_nitride_led_hole_models.html">Nitride LED: single-band against six-band holes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_09_studies/15_09_08_film_scba_mobility.html">A Si film’s mobility: the SCBA of the statistical self-energies against Kubo–Greenwood</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_10_performance/index.html">Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_10_performance/15_10_01_timings_against_reference_codes.html">Timings against NEMO-1D, nanoHUB nanowire, OMEN and NEMO5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_10_performance/15_10_02_self_consistent_iterations.html">Iteration counts of the self-consistent loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_10_performance/15_10_03_negishi_scaling.html">Strong scaling on a cluster: Negishi, Slurm jobs 43662715 and 43821049</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_10_performance/15_10_04_gpu_backend.html">The GPU backend on NVIDIA H100 and AMD MI210 nodes</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory manual</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory manual</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="16_01_hamiltonians.html">Hamiltonians</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_02_open_systems.html">Open systems and ballistic transport</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Electrostatics and self-consistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_04_scattering.html">Scattering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_05_beyond_charge.html">Spin, light, phonons and mechanics</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../17_developers/index.html">Developers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_01_adding_examples.html">Adding a notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_02_match_a_paper.html">Prompt: match a paper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_03_benchmark_another_code.html">Prompt: benchmark against another code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_04_add_or_check_physics.html">Prompt: add or check physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_05_add_or_check_algorithm.html">Prompt: add or check an algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_06_new_device.html">Adding a device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_07_explorer.html">The explorer: adding a study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../17_developers/17_08_diagnostics_and_data_paths.html">Diagnostics and data paths</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../18_api/index.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_01_structures.html">Structures and lattices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_02_hamiltonians.html">Materials and Hamiltonians</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_03_electronic_structure.html">Electronic structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_04_transport.html">Ballistic transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_05_selfconsistency.html">Electrostatics and self-consistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_06_scattering.html">Scattering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_07_mechanics.html">Mechanics and disorder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../18_api/18_08_infrastructure.html">Parallelism, options, results and utilities</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Electrostatics and self-consistency</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-poisson-equation">The Poisson equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transportpoisson-loop">The transport–Poisson loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-models">Charge models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-system-and-semiclassical-solvers">Closed-system and semiclassical solvers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polarization-charge">Polarization charge</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="electrostatics-and-self-consistency">
+<h1>Electrostatics and self-consistency<a class="headerlink" href="#electrostatics-and-self-consistency" title="Link to this heading">#</a></h1>
+<section id="the-poisson-equation">
+<h2>The Poisson equation<a class="headerlink" href="#the-poisson-equation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">opennemo.solvers.poisson.Poisson</span></code> solves</p>
+<div class="math notranslate nohighlight">
+\[\nabla\cdot(\varepsilon_r\nabla\phi) = -\frac{q}{\varepsilon_0}\,\rho, \qquad
+\rho = p - n + N_D^+ - N_A^- + \rho_{fixed},\]</div>
+<p>by finite volumes on a tensor grid in 1–3 dimensions. The permittivity on the cell faces is the
+harmonic mean of the two nodes, or, given per cell (the boxes between nodes), the area-weighted
+permittivity of the cells each face crosses. Per cell, an interface on a grid plane is exact: a
+two-layer capacitor’s divider to 1e-12, where the harmonic mean misses it by 8 %. Gates and contacts are Dirichlet nodes, and the other boundaries
+have zero flux. The electron potential energy is U = −qφ. Missing dimensions count as unit
+widths, so a 1-D grid gives charges per nm². The Newton step’s linear system is solved by
+SuperLU, or by conjugate gradients for large grids (the Jacobian is symmetric negative definite).
+CG is preconditioned by an incomplete LU in 1-D and 2-D. In 3-D it uses algebraic multigrid when
+pyamg is installed, else the diagonal: there SuperLU’s unsymmetric incomplete LU stalls CG.
+Interface and polarization charges enter as fixed charge. Three charges that a Fermi level fills
+enter the Newton step exactly, with their derivatives, and move with the potential like the bands
+(a level E sits at E − φ) (<code class="docutils literal notranslate"><span class="pre">tests/test_poisson.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_poisson_traps.py</span></code>):</p>
+<ul class="simple">
+<li><p>traps, a uniform density of levels over [E₁, E₂] (<code class="docutils literal notranslate"><span class="pre">add_traps</span></code>);</p></li>
+<li><p>partially ionized dopants (<code class="docutils literal notranslate"><span class="pre">add_dopants</span></code>): N_D⁺ = N_D / (1 + g_D e^{(μ − E_D + φ)/kT}) and
+N_A⁻ = N_A / (1 + g_A e^{(E_A − φ − μ)/kT}), with g_D = 2 and g_A = 4 by default;</p></li>
+<li><p>classical bands with their own Fermi level (<code class="docutils literal notranslate"><span class="pre">add_band</span></code>): N 𝓕_{1/2}(η), η = (μ − E_c + φ)/kT for
+electrons and (E_v − φ − μ)/kT for holes. A poly-Si gate is such a band at the gate’s Fermi
+level −qV_G, beside a channel that another Fermi level fills; its depletion layer then adds a
+capacitance in series with the oxide (n⁺-poly capacitors to 1.2 % in C_tot against a reference code,
+<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_05_nanohub_tools/15_05_02_device_tools/15_05_02_03_schred_mos_capacitor</span></code>). With <code class="docutils literal notranslate"><span class="pre">dimension=2</span></code> the band is a sheet’s, N ln(1 + e^η), with
+N = g m kT/(2πħ²) divided by the sheet nodes’ width normal to the sheet: a monolayer channel.</p></li>
+</ul>
+<p><strong>Axial symmetry.</strong> A nanotube or nanowire along x with a coaxial gate and charges on its axis is
+a two-dimensional problem in (x, r). <code class="docutils literal notranslate"><span class="pre">Grid(x,</span> <span class="pre">r,</span> <span class="pre">cylindrical=True,</span> <span class="pre">axis=(y₀,</span> <span class="pre">z₀))</span></code> makes the
+control volumes annuli, π(r₊² − r₋²) times their x width, and the faces between nodes the annuli
+(normal to x) and the cylinders 2πr Δx (normal to r), so the same finite-volume operator solves
+(1/r)∂_r(rε ∂_rφ) + ∂_x(ε ∂_xφ) = −qρ/ε₀ in three-dimensional units. The node at r = 0 owns the
+disc around the axis, and atoms map to (x, √((y − y₀)² + (z − z₀)²)), so a tube’s atoms deposit
+their charge on its ring of nodes. Checks: a coaxial capacitor (V ln(b/r)/ln(b/a) to 2e-4 V), a
+charged shell in a grounded cylinder, and a point charge on the axis against Coulomb’s law (0.4 %
+ten grid spacings away).</p>
+<p><strong>Gate dielectrics by name.</strong> The FET builders take every permittivity as a number, a diagonal
+tensor, or a material’s name (<code class="docutils literal notranslate"><span class="pre">eps_oxide=&quot;HfO2&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">Gate(layers=((0.5,</span> <span class="pre">&quot;SiO2&quot;),</span> <span class="pre">(1.5,</span> <span class="pre">&quot;HfO2&quot;)))</span></code>):
+<code class="docutils literal notranslate"><span class="pre">devices.fet.permittivity</span></code> reads the static ε of the <code class="docutils literal notranslate"><span class="pre">gate_dielectrics</span></code> set (SiO₂ 3.9, Si₃N₄ 7.8,
+HfO₂ 16), then a channel material’s. The defaults keep their numbers: SiO₂ 3.9 and <code class="docutils literal notranslate"><span class="pre">cnt_gaa</span></code>’s HfO₂
+16.0, the value of Koswatta et al.’s devices, which the set records as a modelling value (ALD films
+measure about 15; other device papers use 20–25). The set also holds the gaps, ε∞, the band offsets
+to Si (Robertson’s calculated ones for HfO₂, ZrO₂, Al₂O₃) and the tunnelling masses where a source
+gives them (<code class="docutils literal notranslate"><span class="pre">fet.dielectric_constants</span></code>). ZrO₂ and Al₂O₃ have no sourced static ε yet, nor do any of
+them have the surface-optical-phonon constants of remote-phonon scattering (Fischetti, Neumayer and
+Cartier 2001), nor hBN its ε∥, ε⊥: a name without the value raises, and a number is needed.</p>
+<p><strong>Predictor charge.</strong> The quantum density depends non-locally on φ, which makes the coupled
+problem stiff. Each Poisson solve therefore uses the charge model of Trellakis et al. (JAP 81, 7880
+(1997)), anchored at the last quantum densities n₀, p₀ computed at φ₀:</p>
+<div class="math notranslate nohighlight">
+\[n(\phi) = n_0\, e^{(\phi - \phi_0)/V_T}, \qquad p(\phi) = p_0\, e^{-(\phi - \phi_0)/V_T}.\]</div>
+<p>The Newton iteration then sees the local response of the carriers, and the outer loop converges
+in a handful of iterations.</p>
+<p><strong>The Newton step.</strong> The predictor problem is convex, so it has one solution, but its charge is
+exponential in φ/V_T. Where a node holds few carriers the linearized step overshoots: by up to the
+step cap (<code class="docutils literal notranslate"><span class="pre">max_step</span></code>, 0.1–0.2 V), which multiplies their density by e^(max_step/V_T), and Newton
+then comes back by about V_T per step. At 300 K the cap is 4–8 kT; at 4.2 K (V_T = 0.36 mV) it is
+280–550 kT. The step is therefore halved until the residual ‖F‖₂ falls (Armijo backtracking,
+<code class="docutils literal notranslate"><span class="pre">Poisson(line_search=)</span></code>), so only a step whose full length makes the residual grow is shortened:
+on NEMO-1D’s resonant-tunnelling diode at 4.2 K, past its fold, solutions 4–6 mV from the start
+took 108–182 full steps and take 9 this way.</p>
+<p><strong>Full-band predictors.</strong> <code class="docutils literal notranslate"><span class="pre">FullBandCharge</span></code> has no electrons and holes, only each site’s net
+charge, which mixes carriers with the polarization charge of the filled bands. The exponential
+above then makes polarization dipoles respond like carriers. It overestimates degenerate carriers
+(n₀/V_T against the true ∂n/∂μ) and misses screening by charge-neutral filled bands. With
+<code class="docutils literal notranslate"><span class="pre">predictor=</span></code> the predictor uses the device’s own response instead:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code>: a rigid shift of each site’s local density of states,
+<span class="math notranslate nohighlight">\(\Delta n_i(s) = \int D_i(E)\,[f(E - s - \mu) - f(E - \mu)]\,dE\)</span> for a potential change s, the
+open-system form of Trellakis’ eigenstate predictor. It is exact for degenerate carriers, sees a
+band edge before it reaches μ, and leaves filled bands where they are. With complex Fermi
+functions, the integral runs along E + iπkT/2. No Fermi pole lies between that line and the
+real axis, so the result is the real-axis integral, with none of the tails of a broadened DOS.
+The rectangle rule converges as exp(−2πd/h), with d = πkT/2 the distance to the nearest
+singularity, about 1e-6 at h = 0.7 kT. Poisson gets a table of Δn_i(s) and its analytic slope
+on a 0.5 kT grid, interpolated by cubic Hermite polynomials. The continuous derivative keeps
+the Newton solve from cycling between segments. The table holds s = 0 exactly, so at the anchor
+the predictor is the actual charge, and the fixed point is the same as with any other
+predictor;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;polarization&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> plus the filled bands’ polarization. The static response
+<span class="math notranslate nohighlight">\(\chi_{ij} = \partial n_i/\partial U_j = -\tfrac{g}{\pi}\,\mathrm{Im}\int f(E)\sum_{a\in i,b\in j}
+G_{ab}G_{ba}\,dE\)</span> (from ∂G/∂U_j = G P_j G) is analytic in the upper half plane like the density,
+so it uses the same contour (<code class="docutils literal notranslate"><span class="pre">contour.equilibrium_response</span></code>). It is evaluated for the sites of
+one slab and of neighbouring slabs, from a block recursion at all contour energies at once.
+Its charge-conserving part, P = χ − diag(Σ_j χ_ij), has xᵀPx = −½ Σ_ij χ_ij (x_i − x_j)². With
+the couplings χ_ij &lt; 0 left out, it is negative semidefinite and enters Poisson as a linear
+term.</p></li>
+</ul>
+<p>On a 2 eV-gap chain screening a sheet charge (5 V bare, ε = 1, the band pulled below μ),
+<code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;polarization&quot;</span></code> converge in 11 and 10 iterations against the exponential’s 20, to
+the same potential (<code class="docutils literal notranslate"><span class="pre">tests/test_selfconsistent.py</span></code>). Where the filled bands’ polarization carries
+much of the screening, <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> alone under-screens. The exponential’s spurious response to
+the polarization dipoles had been standing in for the missing polarization. On the (11,0)
+nanotube transistor of <code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_08_literature/15_08_06_carbon_nanotubes/15_08_06_01_narendra2026_single_ion_detector/single_ion_detector.py</span></code> (vacuum around the tube, the gate
+near threshold), <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> diverges at mixing 0.4. The exponential stalls at 10⁻³–10⁻² V for 200
+iterations. <code class="docutils literal notranslate"><span class="pre">&quot;polarization&quot;</span></code> converges in 25.</p>
+<p>Between metal electrodes the exponential has nothing to work with: a metal’s sites are neutral
+to within a few hundredths of an electron, so n₀/V_T is far below the metal’s ∂n/∂μ, and the
+loop overshoots the metal’s screening. On a toy magnetic tunnel junction (two spin channels,
+metal / insulator / metal, 0.2 V) the exponential does not converge in 10 iterations;
+<code class="docutils literal notranslate"><span class="pre">&quot;polarization&quot;</span></code> converges in 6, with the metal screening within one atomic plane
+(<code class="docutils literal notranslate"><span class="pre">tests/test_nonorthogonal.py</span></code>).</p>
+<p>On a non-orthogonal basis (overlap S) both predictors use Mulliken forms. A potential U_j on
+site j enters the Hamiltonian as <span class="math notranslate nohighlight">\(Q_j = \tfrac12\{P_j, S\}\)</span>, and site i holds
+<span class="math notranslate nohighlight">\(N_i = \mathrm{tr}(Q_i\rho)\)</span> electrons. The density of states of the <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> table is then
+<span class="math notranslate nohighlight">\(-\tfrac1\pi\,\mathrm{Im}\,\tfrac12[(GS)_{ii} + (SG)_{ii}]\)</span> summed over the site’s orbitals
+(<code class="docutils literal notranslate"><span class="pre">NonOrthogonalDevice.greens_mulliken</span></code>, by block recursion with the overlap to the leads’ cells).
+The response is
+<span class="math notranslate nohighlight">\(\chi_{ij} = -\tfrac{g}{\pi}\,\mathrm{Im}\int f\,\mathrm{tr}(Q_i G Q_j G)\,dE
+= -\tfrac{g}{4\pi}\,\mathrm{Im}\int f \sum_{a\in i,b\in j}
+[X_{ab}X_{ba} + Z_{ab}G_{ba} + G_{ab}Z_{ba} + Y_{ab}Y_{ba}]\,dE\)</span>,
+with X = SG, Y = GS and Z = SGS (<code class="docutils literal notranslate"><span class="pre">NonOrthogonalDevice.equilibrium_response</span></code>, from the dense G of
+the device at each contour energy). Both are invariant under a site-local change of basis
+(S = AᵀA, H′ = AᵀHA per site), and the test checks them against the orthogonal device to 1e-15.
+At S = 1 they reduce to the forms above.</p>
+<p><strong>Spin channels.</strong> A collinear magnet’s two spin channels are separate devices of degeneracy 1:
+the majority and minority devices of a ferromagnetic junction, or the two spliced devices of its
+antiparallel state. <code class="docutils literal notranslate"><span class="pre">SpinSummedCharge</span></code> solves each one on its own energy grid and hands the loop
+the sums of the electrons, holes, current, bias derivative and predictor terms, on one Poisson
+grid. Two identical channels give the spinless device’s fixed point (<code class="docutils literal notranslate"><span class="pre">tests/test_selfconsistent.py</span></code>).
+<code class="docutils literal notranslate"><span class="pre">transport_axis</span></code> maps the device’s transport axis to the grid’s first one, so that a junction cut
+along z (<code class="docutils literal notranslate"><span class="pre">dft.LocalizedBasisModel.junction(axis=2)</span></code>) collects each atomic plane’s charge on a 1-D
+grid. The Fe/MgO/Fe junction imported from DFT uses this (<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_06_dft_codes/15_06_07_siesta_fe_mgo_junction/fe_mgo_mtj.py</span> <span class="pre">--self-consistent-bias</span></code>).</p>
+<p><strong>Each electrode from its own contact.</strong> Under bias the full-band charge takes the Fermi sea at
+the lower level μ_lo on the contour and adds the window, (g/2π) ∫ [A_L (f_L − f_lo) + A_R (f_R −
+f_lo)] dE. A state that no lead reaches is then filled to f_lo wherever it sits. The interface
+states of a tunnel junction can lie in both electrodes’ projected gaps: the minority Fe/MgO
+ones do, within 0.2 eV of E_F on 4 of the 10 points of an 8 × 8 k∥ wedge. Those on the μ_hi
+side stay empty between the two levels, ~0.1 e per lateral cell at 0.1 V, and the potential
+bends 40 mV into that electrode to refill them. <code class="docutils literal notranslate"><span class="pre">FullBandCharge(contour_split=)</span></code> fills each side
+from its own contact instead:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}n_i = \begin{cases} \rho^{\mathrm{eq}}_i(\mu_L) - \tfrac{g}{2\pi}\int A_{R,i}\,(f_L - f_R)\,dE &amp; x_i &lt; x_s \\
+\rho^{\mathrm{eq}}_i(\mu_R) + \tfrac{g}{2\pi}\int A_{L,i}\,(f_L - f_R)\,dE &amp; x_i \ge x_s. \end{cases}\end{split}\]</div>
+<p>These are the two forms of Brandbyge et al.’s non-equilibrium density (PRB 65, 165401 (2002)),
+which agree wherever A_L and A_R hold every state; each is used on its own side of x_s (the
+barrier centre). It costs a second contour, and the window’s bound-state search is not needed.
+The predictor’s LDOS table is built at each side’s level too: with μ_lo’s table for all sites the
+Fe/MgO loop cycles, since the left interface states respond at μ_L. A level that couples to no
+contact, next to the left interface of a test chain, gains exactly (f_L − f_R)(E_b) of filling
+(<code class="docutils literal notranslate"><span class="pre">tests/test_selfconsistent.py</span></code>).</p>
+<p><strong>Mode-space predictor.</strong> The effective-mass GAA wire (<code class="docutils literal notranslate"><span class="pre">nanowire.GateAllAroundWire.solve</span></code>) uses
+the same idea per mode, <code class="docutils literal notranslate"><span class="pre">predictor=&quot;ldos&quot;</span></code> by default. Mode k on slice j has the spectral weight
+<span class="math notranslate nohighlight">\(A_{kj}(E)\)</span> of each contact on the energy grid of the last transport solve. The node p of that
+slice then holds <span class="math notranslate nohighlight">\(n_j(p) = \sum_k W_{kj}(p)\, n_{kj}(\delta V_j(p))\)</span>, with
+<span class="math notranslate nohighlight">\(n_{kj}(s) = \sum_E A_{kj}(E)\, f(E - s - \mu)\)</span> summed over both contacts and <span class="math notranslate nohighlight">\(W_{kj}\)</span> the mode’s
+weights on the Poisson nodes. At δV = 0 this is the quantum charge. In the non-degenerate limit it
+is the exponential predictor; in the n⁺ source and drain its response f(1 − f)/kT is the true
+one, where the exponential’s n/kT overstates it. <span class="math notranslate nohighlight">\(n_{kj}(s)\)</span> and its slope are tabulated once per
+iteration on a kT/2 grid, one product <span class="math notranslate nohighlight">\(A_k^T f\)</span> per contact, and interpolated by cubic Hermite
+polynomials (2e-4; exact at s = 0).</p>
+<p><code class="docutils literal notranslate"><span class="pre">predictor=&quot;rigid&quot;</span></code> shifts each mode as a whole by <span class="math notranslate nohighlight">\(s_{kj} = \langle\psi_k|\delta V_j\rangle\)</span>
+instead, so the Jacobian adds the rank-K term <span class="math notranslate nohighlight">\(c\,l_j \sum_k n'_{kj} W_{kj} W_{kj}^T\)</span> to each
+slice’s block. It keeps every mode’s shape, and so has no response to a change of the potential’s
+shape across the wire. On a tri-gate fin with one mode per valley pair, the second gate voltage
+then takes 16 iterations, against 5 for the node-local form.</p>
+<p>Each gate voltage is one point of the shared loop (<code class="docutils literal notranslate"><span class="pre">SelfConsistent</span></code>, the wire’s charge as a
+transport-free model and its prism mesh as the Poisson solve, <code class="docutils literal notranslate"><span class="pre">nanowire.PrismPoisson</span></code>), and
+starts from the quadratic through the last three converged potentials (<code class="docutils literal notranslate"><span class="pre">extrapolate=2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mixing.predict</span></code>). On a 2 nm wire at V_D = 0.5 V (six gate voltages, 0.1 mV tolerance), the loop
+takes 32 iterations and 245 s against 44 and 393 s for the exponential started from the previous
+solution, to the same currents. That is 4–6 per inner point against 7–8 (<code class="docutils literal notranslate"><span class="pre">tests/test_nanowire.py</span></code>).
+The updates then shrink 3–7 times per iteration. What is left is the charge’s non-local response
+along the wire, which neither predictor holds. With ∂G/∂U_k = G P_k G, that response is</p>
+<p>χ_ik = ∂N_i/∂U_k = (g/2π) ∫ Σ_c f_c(E) 2 Re[G_ik(E) A^c_ki(E)] dE,</p>
+<p>and on the atomistic chain its charge-conserving part in the predictor cuts the iterations by
+31 %. Formed from the dense G of every energy, as first tried, it made the loop 12× longer.
+Jacobian-free Newton–Krylov on F(φ) = Poisson(n(φ)) − φ took 2.5× the transport
+solves of Anderson mixing, whose secant history already holds what the predictor misses
+(<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_10_performance/15_10_02_self_consistent_iterations/newton_krylov.py</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">SelfConsistent(charge_response=&quot;nonlocal&quot;)</span></code> (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SC_RESPONSE</span></code>;
+<code class="docutils literal notranslate"><span class="pre">opennemo.simulations.charge_response</span></code>) now adds it to the loop’s predictor at every iteration, summed
+over slabs, χ_st = Σ_{a∈s, b∈t} χ_ab, over all slab pairs. With the contacts’ scattering states
+Ψ^c = G_{:,c} V_c √γ_c (Γ_c = V_c γ_c V_c†), χ_st = Σ_c 2 Re tr[Φ^c_s† G_st Ψ^c_t] with Φ^c = w^c Ψ^c, and
+G_st Ψ_t follows from G_tt Ψ_t by the left-connected recursions on the couplings’ interface orbitals
+(<code class="docutils literal notranslate"><span class="pre">opennemo.solvers.density_response</span></code>): about one transport solve on the chapter-6 sp3s* wire,
+and two matrix products of slabs × energies on single-orbital slabs, whose G is semiseparable. Its
+redistribution part P = χ − diag(Σ_t χ_st) enters Poisson’s Newton Jacobian as R = C P Bᵀ (the
+slab’s charge shared among its nodes by its orbitals’ quantum capacitance), not symmetrized and not
+clipped (both lose the gain), so it needs Poisson’s sparse LU; a step beyond kT/q falls back to the
+local predictor. The chain’s sweep takes 61 iterations against 87 and the chapter-6 wire’s 36
+against 60 (25 against 30 without its 0.3 V point, which neither predictor reproduces at its 1 mV
+tolerance), in about the same and 1.2× the time; the effective-mass devices, whose transport is
+cheap, take an order of magnitude longer, and around an RTD’s resonance the loop stops farther from
+its fixed point, so <code class="docutils literal notranslate"><span class="pre">local</span></code> stays the default
+(<code class="docutils literal notranslate"><span class="pre">book/14_performance/14_01_kernels_and_solver_options/14_01_08_nonlocal_charge_response.ipynb</span></code>).</p>
+</section>
+<section id="the-transportpoisson-loop">
+<h2>The transport–Poisson loop<a class="headerlink" href="#the-transportpoisson-loop" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">opennemo.simulations.selfconsistent.SelfConsistent</span></code> alternates two steps:</p>
+<ol class="arabic simple">
+<li><p>quantum transport at fixed potential (<a class="reference internal" href="16_02_open_systems.html"><span class="std std-doc">Open systems</span></a>), which gives n₀ and p₀ on
+the Poisson nodes through a charge model;</p></li>
+<li><p>the nonlinear Poisson solve with the predictor charge anchored there.</p></li>
+</ol>
+<p>The update of φ is mixed, by default plainly and optionally with Anderson acceleration, until it
+changes by less than <code class="docutils literal notranslate"><span class="pre">tol</span></code> (0.1 mV by default, about kT/250), and the fixed point is near: the
+updates’ contraction ρ gives its distance, Δφ ρ/(1 − ρ), and where they show none (a first update, or
+updates that did not contract, as next to a fold, where ∂F/∂φ has an eigenvalue near 1) two more
+evaluations of the map give the Newton step (1 − ∂F/∂φ)⁻¹ Δφ in the Krylov space of the update, which must
+be within 7 <code class="docutils literal notranslate"><span class="pre">tol</span></code> (<code class="docutils literal notranslate"><span class="pre">fixed_point_check</span></code>). An Anderson step cancels the modes it knows, so its landing’s ρ says
+nothing of them; its secants do, J Δφ = Δ(F − φ) + Δφ over the steps it holds, and where the slope λ they read has
+Δφ λ/(1 − λ) above <code class="docutils literal notranslate"><span class="pre">tol</span></code>, the same evaluations decide: the stop stands within <code class="docutils literal notranslate"><span class="pre">tol</span></code> or below 7 updates. Two or three secants can miss a slow
+mode, and the part of J’s action that leaves their span, known at no cost, says so: the stop is also questioned where
+λ plus that residual reaches 6/7 (book 04_02_06 §5.3). The applied bias lowers the right
+contact’s chemical potential, μ_R = μ_L − qV. The contacts are charge-neutral, with zero-flux
+boundaries. <code class="docutils literal notranslate"><span class="pre">iv_sweep</span></code> extrapolates the potential linearly from the previous bias points and can
+checkpoint every point. The second point, which has no secant yet, starts from the first point’s
+tangent. Moving the bias at fixed potential changes the charge by ∂ρ/∂V = −∂n/∂V, where
+∂n/∂V = −∂n/∂μ_R comes from the right-injected states. The potential then answers through a local
+Jacobian:</p>
+<p>(L + q/ε₀ V diag ∂(p − n)/∂μ) dφ/dV = −q/ε₀ V ∂ρ/∂V,</p>
+<p>where ∂(p − n)/∂μ is each node’s quantum capacitance, the change when both contact levels move
+together. It costs one sparse solve. The Trellakis predictor’s n/V_T in its place over-screens
+degenerate contacts; neither Jacobian sees the nonlocal response of a ballistic channel, which is
+why the secant wins from the third point on. With <code class="docutils literal notranslate"><span class="pre">charge_response=&quot;nonlocal&quot;</span></code> the tangent has it
+(R above): its error against converged points falls from 66 % to 7 % of max |dφ/dV| on the atomistic
+chain and from 10 % to 0.1 % on a GaAs resistor. A point that fails is approached in 2, 4, …
+substeps, and the next point starts with half as many.</p>
+<p>Bistable devices (an RTD at low temperature) need continuation along a branch instead
+(<code class="docutils literal notranslate"><span class="pre">continuation=&quot;bisect&quot;</span></code>). Each point starts from the secant through the last two converged
+states of its branch, φ₀(V) = φ(V_a) + (V − V_a) [φ(V_a) − φ(V_b)]/(V_a − V_b), and its step is
+halved when the loop fails or when the converged potential leaves φ₀ by more than <code class="docutils literal notranslate"><span class="pre">branch_tol</span></code>,
+the sign of a branch change: on a branch the secant misses by under 0.5 meV at 20 mV steps, a
+change of branch moves φ by 20–50 mV. At the finest step a converged jump is accepted as a
+fold, and the next steps start without a secant, from φ(V_a) + (V − V_a) s with an assumed
+profile s (<code class="docutils literal notranslate"><span class="pre">bias_shape</span></code>; a linear drop between the contacts for an RTD). A charge model with its
+own self-consistent state (V_xc) has the state of the point it continues from restored before
+each attempt. Contacts pinned at the bias (the band edge held at 0 at one end and at −V at the other) are set by
+<code class="docutils literal notranslate"><span class="pre">SelfConsistent(boundary=)</span></code> before each solve. <code class="docutils literal notranslate"><span class="pre">ema.hartree_iv</span></code> is this sweep with the
+Thomas–Fermi start at each point (<code class="docutils literal notranslate"><span class="pre">extrapolate=&quot;none&quot;</span></code>) or the previous point plus the linear
+drop (<code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">bias_shape</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">iv_map</span></code> covers a (V_G, V_D) grid row by row, with the axis of the smaller step inside. Point
+(i, j) of row i starts from the previous row and the difference between the two rows,
+extrapolated along the row:</p>
+<p>φ₀(i, j) = φ(i−1, j) + D(j−1) + [D(j−1) − D(j−2)] (x_j − x_{j−1}) / (x_{j−1} − x_{j−2}),
+D(j) = φ(i, j) − φ(i−1, j),</p>
+<p>which is exact when φ = A(V_D) + B(V_G) + c V_G V_D. Each row thus inherits the previous row’s
+curvature along the inner axis, which a secant along the row alone misses. With fewer converged
+neighbours the start falls back to φ(i−1, j) + φ(i, j−1) − φ(i−1, j−1), then to a secant along
+the row or the column, then to the nearest converged point. Where a device has two
+self-consistent solutions, the path through the grid chooses between them, as the sweep
+direction does in <code class="docutils literal notranslate"><span class="pre">iv_sweep</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">DissipativeSelfConsistent</span></code> runs the same loop with the SCBA converged at
+every Poisson step (<a class="reference internal" href="16_04_scattering.html"><span class="std std-doc">Scattering</span></a>), on films too: with the charge model’s transverse
+k grid, the local self-energies come from the k-averaged Green’s functions. A one-cell film with
+8 k-points and its two-cell supercell with the 4 folded ones give the same potential and twice
+the current per period, with optical phonons in the loop (<code class="docutils literal notranslate"><span class="pre">tests/test_selfconsistent.py</span></code>).</p>
+<p>Each contact’s μ is the level at which one lead cell holds its doping’s net carriers
+(<code class="docutils literal notranslate"><span class="pre">AtomisticCharge.neutral_fermi_level</span></code>). Either the lead’s spectral function is integrated on the
+charge model’s energy grid, or its Bloch states are counted. The second way solves
+H(k) c = E S(k) c on N_k points of the zone and takes</p>
+<p>n(μ) = g Σ_k∥ w_k∥ (1/N_k) Σ_k Σ_n f(E_n(k) − μ)</p>
+<p>over the bands above the charge model’s reference energy. With holes, the empty states below it
+are subtracted. A state normalized with S puts one electron in the cell’s Mulliken populations, so the two counts
+agree. The band sum does not depend on the energy grid. N_k starts at 64 and doubles until μ moves
+by less than 1 µeV. For lead cells of 64 orbitals or more, one eigenproblem per k is much cheaper
+than a decimation per energy, so <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the bands there.</p>
+</section>
+<section id="charge-models">
+<h2>Charge models<a class="headerlink" href="#charge-models" title="Link to this heading">#</a></h2>
+<p>A charge model maps transport densities to carriers per Poisson node and the potential back to
+the device’s sites:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EffectiveMassCharge</span></code>: 1-D effective-mass devices, whose sites are the grid nodes. The transverse
+integral is analytic, and the energy grid combines a uniform part, band-edge segments and
+resonance packing. <code class="docutils literal notranslate"><span class="pre">ema.ReservoirTransport</span></code> adds reservoir relaxation (an energy-dependent broadening η(E) that relaxes
+carriers to the contact’s level), which fills the states below the lead band edges (emitter notches);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ema.HartreeCharge</span></code>: the self-consistent Hartree device (<code class="docutils literal notranslate"><span class="pre">hartree_iv</span></code>). Reservoir-NEGF electrons
+on the quantum sites, on an adaptive energy grid seeded at the quasi-bound states, and
+Thomas–Fermi electrons on the others. The Thomas–Fermi charge goes to Poisson as <code class="docutils literal notranslate"><span class="pre">local_charge</span></code>,
+an exact function of the local potential that Newton solves without a predictor. Only the
+quantum charge is predicted. With exchange and correlation, V_xc is the model’s own state,
+refreshed from the density after each Poisson step (<code class="docutils literal notranslate"><span class="pre">update_state</span></code>); the loop converges when the
+potential and V_xc both change by less than the tolerance;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AtomisticCharge</span></code>: tight-binding devices. Electrons are the states above a reference energy
+(typically mid-gap) shifted by the local potential, deposited on the nearest Poisson node and
+divided by its control volume. With <code class="docutils literal notranslate"><span class="pre">carriers=&quot;both&quot;</span></code>, holes are the empty states below it.
+Transverse k grids average films and wires. Bound states that no contact reaches are added from
+<code class="docutils literal notranslate"><span class="pre">opennemo.solvers.boundstates</span></code>. <code class="docutils literal notranslate"><span class="pre">initial=&quot;subbands&quot;</span></code> starts from the confined semiclassical charge below.
+The energy grid ends 15 kT (<code class="docutils literal notranslate"><span class="pre">window_kt</span></code>) above the higher Fermi level, or 10 kT (<code class="docutils literal notranslate"><span class="pre">barrier_kt</span></code>)
+above the top of the conduction-band barrier, whichever is higher. The barrier top is the left
+lead’s lowest subband edge plus the largest slab-mean potential energy. Above μ + 15 kT the
+occupation is below 3 × 10⁻⁷, so the charge does not need those energies, but the current over
+a deep off-state barrier does. A grid ending at the Fermi window loses e^{−(μ + 15 kT − E_top)/kT}
+of it: 7 % at E_top = μ + 12.6 kT in a 1.1 nm Si wire, and 97 % at μ + 16.5 kT. With holes the
+grid mirrors this below the valence band. In a ballistic solve the grid then keeps only the
+energies where a lead propagates, since neither contact injects anywhere else. The bound states there are counted apart, and the quadrature’s weights are local
+to each segment between lead band edges, so dropping a gap’s segments is exact. In a FET this
+removes the gap between the reference and the band edge, 30–40 % of the energies. On a mode
+space (<code class="docutils literal notranslate"><span class="pre">ModeSpaceHamiltonian</span></code>, <code class="docutils literal notranslate"><span class="pre">NonOrthogonalModeSpace</span></code>) the lead edges are searched only
+inside the bases’ clean ranges. A bound or narrow quasi-bound state whose local energy
+(E − ⟨V⟩) lies outside them is not counted. Beyond the clean range the reduced model’s states
+can be unphysical, and band bending can bring them into the leads’ gap. There a valence basis
+under a 0.7 eV bend shows bound states that full TB does not have (<code class="docutils literal notranslate"><span class="pre">tests/test_modespace.py</span></code>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FullBandCharge</span></code>: no electron–hole split. Every occupied state above an energy below the whole
+spectrum counts: the equilibrium part by the complex contour and the bias window on the real
+axis, minus the neutral filling of each site. A bound state (no lead reaches it) is a pole the
+contour fills to f(μ_lo), and the injected spectra never see it; under bias, those between
+μ_lo − 15 kT and μ_hi + 15 kT get |ψ_i|² (f_edges − f(μ_lo)) more, f_edges being the filling of
+the leads whose bands bracket the level, as <code class="docutils literal notranslate"><span class="pre">AtomisticCharge</span></code>’s <code class="docutils literal notranslate"><span class="pre">bound_fermi=&quot;edges&quot;</span></code> fills it
+(<code class="docutils literal notranslate"><span class="pre">bound_states=True</span></code>). This is the model for broken-gap and topological
+materials, where no gap separates electrons from holes, and for explicit screening by the
+filled bands (a Poisson ε of vacuum). With a transverse k grid everything is summed over it; a
+nanotube under an axially symmetric potential is its unrolled sheet with the n angular momenta
+as k_y = 2πq/(n a), 4 orbitals per slab instead of 4n (<code class="docutils literal notranslate"><span class="pre">tests/test_selfconsistent.py</span></code>, equal to
+the rolled tube plane by plane). <code class="docutils literal notranslate"><span class="pre">FETElectrostatics.atomistic_charge</span></code> (and
+<code class="docutils literal notranslate"><span class="pre">charge.tight_binding_charge</span></code>) builds it with <code class="docutils literal notranslate"><span class="pre">model=&quot;full_band&quot;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">OPENNEMO_ATOMISTIC_CHARGE</span></code>); the default stays the split <code class="docutils literal notranslate"><span class="pre">AtomisticCharge</span></code> (2026-10-16): on
+Koswatta et al.’s CNT FET both models match the paper’s ballistic I–V alike within its read-off
+(this one in 153 iterations and 1913 s against 167 and 2299 s), and the split is what a mode
+space and the SCBA loop need. With a Poisson ε
+that already holds the valence electrons’ screening (Si’s 11.9) it counts that screening twice;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kp.KPDevice</span></code>: electrons and holes from the 8-band spectral functions, integrated over k∥.</p></li>
+</ul>
+</section>
+<section id="closed-system-and-semiclassical-solvers">
+<h2>Closed-system and semiclassical solvers<a class="headerlink" href="#closed-system-and-semiclassical-solvers" title="Link to this heading">#</a></h2>
+<ul>
+<li><p><strong>Schrödinger–Poisson in a box</strong> (<code class="docutils literal notranslate"><span class="pre">ema.schrodinger_poisson</span></code>, <code class="docutils literal notranslate"><span class="pre">selfconsistent.closed_system_tb</span></code>): the
+bound states of H + U are filled with the 2-D Fermi–Dirac density of each subband, or with the
+Fermi function for a cluster. This serves quantum wells, MOS stacks, HEMT channels and quantum
+dots (<code class="docutils literal notranslate"><span class="pre">book/05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_02_hemt_2deg_schrodinger_poisson</span></code>).</p>
+<ul class="simple">
+<li><p>With valley sets (<code class="docutils literal notranslate"><span class="pre">valleys=</span></code>, <code class="docutils literal notranslate"><span class="pre">ema.valley_sets</span></code>), each set <span class="math notranslate nohighlight">\(v\)</span> of <span class="math notranslate nohighlight">\(g_v\)</span> equivalent valleys has
+its own Hamiltonian, with its quantization mass along the confinement direction. It fills its
+subbands with <span class="math notranslate nohighlight">\(g_v\,m_{d,i} k_BT/(\pi\hbar^2)\ln(1+e^{(\mu-E_i)/k_BT})\)</span>, where <span class="math notranslate nohighlight">\(m_{d,i}\)</span> is its
+in-plane density-of-states mass weighted by <span class="math notranslate nohighlight">\(|\psi_i|^2\)</span>. For an ellipsoid with inverse-mass
+tensor <span class="math notranslate nohighlight">\(W\)</span> confined along <span class="math notranslate nohighlight">\(\hat n\)</span>, <span class="math notranslate nohighlight">\(m_x = 1/(\hat n\cdot W\hat n)\)</span> and
+<span class="math notranslate nohighlight">\(m_d = (\det M/m_x)^{1/2}\)</span> (Stern and Howard 1967). On Si (100) this gives the Δ2 ladder
+(<span class="math notranslate nohighlight">\(m_l\)</span>, <span class="math notranslate nohighlight">\(m_t\)</span>, <span class="math notranslate nohighlight">\(g = 2\)</span>) and the Δ4 ladder (<span class="math notranslate nohighlight">\(m_t\)</span>, <span class="math notranslate nohighlight">\(\sqrt{m_l m_t}\)</span>, <span class="math notranslate nohighlight">\(g = 4\)</span>).</p></li>
+<li><p>Classical holes (<code class="docutils literal notranslate"><span class="pre">holes=</span></code>) add the 3-D Fermi–Dirac density of a valence band at the band edge
+minus the gap, for depletion and accumulation (<code class="docutils literal notranslate"><span class="pre">book/05_ultra_thin_bodies/05_02_schrodinger_poisson_electrostatics/05_02_01_si_mos_capacitor</span></code>).</p></li>
+<li><p>Exchange and correlation (<code class="docutils literal notranslate"><span class="pre">exchange_correlation=True</span></code>, Hedin–Lundqvist or exchange alone) with
+valley sets: exchange acts only between electrons of one valley, so each set <span class="math notranslate nohighlight">\(v\)</span> feels the
+<span class="math notranslate nohighlight">\(V_{xc}\)</span> of one valley’s density <span class="math notranslate nohighlight">\(n_v/g_v\)</span>, with <span class="math notranslate nohighlight">\(r_s\)</span> from its valleys’ density-of-states mass
+<span class="math notranslate nohighlight">\((m_x m_d^2)^{1/3}\)</span>; holes feel the <span class="math notranslate nohighlight">\(V_{xc}\)</span> of the hole density with their mass, which raises
+the valence edge by <span class="math notranslate nohighlight">\(|V_{xc,h}|\)</span> (<code class="docutils literal notranslate"><span class="pre">xc_valleys=&quot;resolved&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_XC_VALLEYS</span></code>; Combescot and
+Nozières 1972, Brinkman and Rice 1973). The correlation between valleys and the exchange’s
+mass-anisotropy factor are dropped. On a <span class="math notranslate nohighlight">\(10^{19}\)</span> cm⁻³ Si (100) film the Δ2 pair’s <span class="math notranslate nohighlight">\(V_{xc}\)</span> is
+0.67 of the total-density form’s (<span class="math notranslate nohighlight">\(-21.4\)</span> against <span class="math notranslate nohighlight">\(-31.8\)</span> meV), which <code class="docutils literal notranslate"><span class="pre">xc_valleys=&quot;total&quot;</span></code> keeps
+(the form before the review of 2026-10-16). The potential and <span class="math notranslate nohighlight">\(V_{xc}\)</span> are one fixed point,
+mixed together by the Anderson accelerator.</p></li>
+<li><p>The single-band solver agrees with an independent code on a double-gate capacitor, to the
+second-order difference of the two Poisson discretizations (<code class="docutils literal notranslate"><span class="pre">15_benchmarks/open_codes</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Thomas–Fermi and semiclassical</strong> (<code class="docutils literal notranslate"><span class="pre">ema.thomas_fermi_iv</span></code>, <code class="docutils literal notranslate"><span class="pre">ema.semiclassical</span></code>): local 3-D
+Fermi–Dirac densities with the local band edge (no quantum confinement). The 1-D Poisson problem
+is solved by Newton’s method.</p></li>
+<li><p><strong>Confinement-corrected semiclassical charge</strong> (<code class="docutils literal notranslate"><span class="pre">opennemo.simulations.subbands</span></code>): the band minima of a lead
+cell become subbands <span class="math notranslate nohighlight">\(E_i\)</span>, each with its transport mass <span class="math notranslate nohighlight">\(m_i\)</span> and weight <span class="math notranslate nohighlight">\(|\psi_i|^2\)</span> on the
+orbitals. In a slab with potential U they shift to first order,
+<span class="math notranslate nohighlight">\(E_i + \sum_o|\psi_{io}|^2U_o\)</span>, and hold the 1-D density
+<span class="math notranslate nohighlight">\(g_s g_i\frac{L}{2\pi}\sqrt{m_i kT/(\hbar^2/2m_0)}\sqrt\pi\,F_{-1/2}\big((\mu - E_i - \langle U\rangle_i)/kT\big)\)</span>.
+This gives the NEGF loop a confined, screened starting potential.</p></li>
+<li><p><strong>Gated monolayer ribbons</strong> (<code class="docutils literal notranslate"><span class="pre">opennemo.devices.sheet.GatedRibbon</span></code>). A ribbon of width W on a gate
+dielectric over a metal plane, with air (or other layers) above. The cross-section (y, z) is
+solved with the permittivity per cell, the sheet on the interface between the two media, for a
+long channel: no source or drain fields, one Fermi level. The ribbon carries interface traps
+D_it (donor-like below a neutral level, acceptor-like above) and an optional fixed edge charge.
+Its electrons come in two forms:</p>
+<ul class="simple">
+<li><p>quantum (the default): transverse modes χ_j(y) with hard walls at the edges, each a 1-D
+subband along the channel,
+<span class="math notranslate nohighlight">\(n(y) = \sum_j |\chi_j(y)|^2\,g\sqrt{m_x kT/2\pi\hbar^2}\,F_{-1/2}((\mu-arepsilon_j)/kT)\)</span>.
+The loop uses a Thomas–Fermi-shaped predictor and Anderson mixing; without the mixing, a
+state bound in the well the fringing field digs along each edge appears and vanishes on
+alternate iterations;</p></li>
+<li><p>classical: Thomas–Fermi at every point;</p></li>
+<li><p>tight binding (<code class="docutils literal notranslate"><span class="pre">ribbon=RibbonTB...</span></code>): the ribbon’s own Bloch states along the channel, in the
+potential at each site, k from 0 to π/a (time reversal gives −k). The charge per site is the
+electrons less the neutral ion’s, so edge states and the filled bands’ polarization are
+included. The whole width is solved, and each site’s rigid shift is the predictor. A
+one-orbital square-lattice ribbon gives the hard-wall density to 0.3 % (the cosine band
+along the channel).</p></li>
+</ul>
+<p>Checks (<code class="docutils literal notranslate"><span class="pre">tests/test_sheet.py</span></code>):</p>
+<ul class="simple">
+<li><p>the infinite sheet satisfies C_ox(V_G − ψ) = qN_2D ln(1 + e^η) to 1e-9 V;</p></li>
+<li><p>with traps it has the swing (kT/q) ln 10 (1 + q²D_it/C_ox);</p></li>
+<li><p>a degenerate sheet in a uniform medium has a metal strip’s capacitance, within 0.2 % of the
+method of moments with the image Green’s function. The strip and its image are a dipole whose
+field falls off as 1/r, so the domain reaches twice the width;</p></li>
+<li><p>the hard-wall line density at flat potential is the Jacobi sum (√(π/a) − 1)/2, to 1e-3:
+Weyl’s law, the walls taking half a mode.</p></li>
+</ul>
+<p>The edges see the gate through the fringing field, so a narrow ribbon has more gate control
+per width. Thomas–Fermi electrons crowd into the last nanometre, where that field is
+strongest, and take most of the gain. Hard-wall electrons vanish there and take little of it
+(book <code class="docutils literal notranslate"><span class="pre">08_2d_materials_and_nanotubes/tmd_ribbon_electrostatics</span></code>).</p>
+</li>
+<li><p><strong>Schottky contacts</strong> (<code class="docutils literal notranslate"><span class="pre">opennemo.simulations.contacts.SchottkyContact</span></code>): an n-type semiconductor on an ideal
+metal, the band edge pinned φ_B above the metal’s Fermi level. The band bending is self-consistent
+Poisson with Fermi–Dirac electrons at a flat quasi-Fermi level (Dirichlet at the interface, a
+neutral bulk). Its interface field obeys the first integral of Poisson’s equation,
+<span class="math notranslate nohighlight">\(\tfrac{\varepsilon}{2}F_s^2 = q\int_0^{V_s}[N - n(V)]\,dV\)</span>, to 10⁻⁶. That is the depletion
+field with the Debye-tail correction −kT for non-degenerate electrons. The image force
+<span class="math notranslate nohighlight">\(-q^2/16\pi\varepsilon x\)</span> (clamped at 0.3 nm) rounds the barrier into a maximum at
+<span class="math notranslate nohighlight">\(x_m = \sqrt{q/16\pi\varepsilon F}\)</span>, lowered by <span class="math notranslate nohighlight">\(\Delta\phi = \sqrt{q^3F/4\pi\varepsilon}\)</span>.
+The self-consistent profile gives both within 2 % and 3 %; the field falling across x_m makes the
+lowering slightly smaller. The NEGF current through the lowered barrier is about twice the
+current without it at 10¹⁶ cm⁻³. Tunnelling through the rounded top and the smaller step
+reflection at the interface enter alongside the e^{Δφ/kT} of the lowering
+(<code class="docutils literal notranslate"><span class="pre">tests/test_contacts.py</span></code>).</p></li>
+</ul>
+</section>
+<section id="polarization-charge">
+<h2>Polarization charge<a class="headerlink" href="#polarization-charge" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">opennemo.models.polarization</span></code> computes the spontaneous and piezoelectric polarization of [0001] wurtzite
+nitrides (Ambacher et al. parameters, linear or second-order piezo), and their interface sheet
+charges σ = P_below − P_above. The spontaneous polarization of a wurtzite is defined only against a
+reference structure. Ambacher’s set and most simulators take zincblende with the proper e31, as is
+current practice. Dreyer et al. (PRX 6, 021038 (2016); <code class="docutils literal notranslate"><span class="pre">parameter_set=&quot;dreyer2016_nitrides&quot;</span></code>)
+take the layered hexagonal structure, whose formal polarization vanishes, with the improper
+<span class="math notranslate nohighlight">\(e_{31} - P_{sp}\)</span>. That form needs no interface correction. The same formula
+<span class="math notranslate nohighlight">\(P = P_{sp} + 2\varepsilon(e_{31} - e_{33}C_{13}/C_{33})\)</span> serves both
+(<code class="docutils literal notranslate"><span class="pre">OPENNEMO_POLARIZATION_REFERENCE</span></code>). With their HSE constants the two differ by 6, 12 and 30 % in
+the sheet charge of Al₀.₂GaN, In₀.₂GaN and InN on GaN (<code class="docutils literal notranslate"><span class="pre">tests/test_nitride_parameters.py</span></code>). For zincblende it gives the piezoelectric polarization
+<span class="math notranslate nohighlight">\(\mathbf P = 2e_{14}(\varepsilon_{yz}, \varepsilon_{zx}, \varepsilon_{xy})\)</span> of any strain, and for (111)
+interfaces the sheet charges. <code class="docutils literal notranslate"><span class="pre">polarization_charge</span></code> turns a polarization field on a grid into the
+bound charge −∇·P per control volume, which enters Poisson as fixed charge
+(<code class="docutils literal notranslate"><span class="pre">tests/test_polarization.py</span></code>).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./16_theory"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="16_02_open_systems.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Open systems and ballistic transport</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="16_04_scattering.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scattering</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-poisson-equation">The Poisson equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transportpoisson-loop">The transport–Poisson loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-models">Charge models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-system-and-semiclassical-solvers">Closed-system and semiclassical solvers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polarization-charge">Polarization charge</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The open-nemo contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
