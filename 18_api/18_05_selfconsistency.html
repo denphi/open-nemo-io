@@ -50,6 +50,20 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -12353,16 +12367,12 @@ them, so that the self-energies answer the signal as the Green’s functions do.
 first order of G(t, t’) (Jauho, Wingreen and Meir, Phys. Rev. B 50, 5528 (1994)). The local
 mechanisms’ lesser and greater self-energies are products of G with the phonon’s correlation in
 the two times, Σ^≷(t, t’) = D G^≷_ii(t, t’) d^≷(t − t’) (d = 1 for an elastic phonon,
-d^&lt;(τ) = N e^{−iω₀τ} + (N + 1) e^{iω₀τ} for an optical one of energy ħω₀), so to first order</p>
-<blockquote>
-<div><p>δΣ^&lt;_ii(E + ħω, E) = D δG^&lt;_ii(E + ħω, E)                                (elastic),
-δΣ^&lt;_ii(E + ħω, E) = D [(N + 1) δG^&lt;_ii(E + ħω + ħω₀, E + ħω₀)</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>N δG^&lt;_ii(E + ħω − ħω₀, E − ħω₀)]               (optical),</p></li>
-</ul>
-</div></blockquote>
-</div></blockquote>
+d^&lt;(τ) = N e^{−iω₀τ} + (N + 1) e^{iω₀τ} for an optical one of energy ħω₀), so to first order:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>δΣ^&lt;_ii(E + ħω, E) = D δG^&lt;_ii(E + ħω, E)                                (elastic),
+δΣ^&lt;_ii(E + ħω, E) = D [(N + 1) δG^&lt;_ii(E + ħω + ħω₀, E + ħω₀)
+                        + N δG^&lt;_ii(E + ħω − ħω₀, E − ħω₀)]               (optical),
+</pre></div>
+</div>
 <p>and alike for δΣ^&gt; (the energy pair moves together by ±ħω₀: the phonon factor depends on t − t’
 only). Written per pair as a function of its lower energy E, these are the DC mechanism’s own
 formulas (<a class="reference internal" href="18_06_scattering.html#opennemo.solvers.mechanisms.ElasticPhonon" title="opennemo.solvers.mechanisms.ElasticPhonon"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElasticPhonon</span></code></a>,
@@ -12599,46 +12609,27 @@ response (<code class="xref py py-meth docutils literal notranslate"><span class
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>hamiltonian</strong> (<em>Any</em>)</p></li>
-<li><p><strong>electrostatics</strong> (<a class="reference internal" href="#opennemo.simulations.dynamic_admittance.Electrostatics" title="opennemo.simulations.dynamic_admittance.Electrostatics"><em>Electrostatics</em></a>)</p></li>
-<li><p><strong>energies</strong> (<em>ArrayLike</em>)</p></li>
-<li><p><strong>fermi_level</strong> (<em>float</em>)</p></li>
-<li><p><strong>temperature</strong> (<em>float</em>)</p></li>
-<li><p><strong>k</strong> (<em>ArrayLike</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>spin_degeneracy</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>eta_lead</strong> (<em>float</em>)</p></li>
-<li><p><strong>mechanisms</strong> (<em>Sequence</em><em>[</em><em>Any</em><em>]</em>)</p></li>
-<li><p><strong>obc</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>potential_response</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>background</strong> (<em>ArrayLike</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>response_solver</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>response_tol</strong> (<em>float</em>)</p></li>
-<li><p><strong>scba_tol</strong> (<em>float</em>)</p></li>
-<li><p><strong>scba_options</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>quadrature</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>scba_edge</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>phonon_grid</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-</dl>
-<p>:param :
-:param obc: As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s</p>
-<blockquote>
-<div><p>functions). <code class="docutils literal notranslate"><span class="pre">energies</span></code> is also the SCBA’s grid: uniform, with ħω a whole number of its
-steps, its top ħω beyond where the occupations vanish (the AC pairs leave it out) and, with
-an inelastic phonon, its first energy ħω below the lowest band bottom.</p>
-</div></blockquote>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>potential_response</strong> (<em>str</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
-functions). <code class="docutils literal notranslate"><span class="pre">energies</span></code> is also the SCBA’s grid: uniform, with ħω a whole number of its
-steps, its top ħω beyond where the occupations vanish (the AC pairs leave it out) and, with
-an inelastic phonon, its first energy ħω below the lowest band bottom.</p></li>
-<li><p><strong>background</strong> (<em>ArrayLike</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
-functions). <code class="docutils literal notranslate"><span class="pre">energies</span></code> is also the SCBA’s grid: uniform, with ħω a whole number of its
-steps, its top ħω beyond where the occupations vanish (the AC pairs leave it out) and, with
-an inelastic phonon, its first energy ħω below the lowest band bottom.</p></li>
+<li><p><strong>hamiltonian</strong> (<em>Any</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>electrostatics</strong> (<a class="reference internal" href="#opennemo.simulations.dynamic_admittance.Electrostatics" title="opennemo.simulations.dynamic_admittance.Electrostatics"><em>Electrostatics</em></a>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>fermi_level</strong> (<em>float</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>temperature</strong> (<em>float</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>k</strong> (<em>ArrayLike</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>spin_degeneracy</strong> (<em>int</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>eta_lead</strong> (<em>float</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a> (dense Green’s
+functions).</p></li>
+<li><p><strong>obc</strong> (<em>str</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a>.</p></li>
+<li><p><strong>potential_response</strong> (<em>str</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a>.</p></li>
+<li><p><strong>background</strong> (<em>ArrayLike</em><em> | </em><em>None</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a>.</p></li>
+<li><p><strong>energies</strong> (<em>ArrayLike</em>) – As <a class="reference internal" href="#opennemo.simulations.dynamic_admittance.DynamicAdmittance" title="opennemo.simulations.dynamic_admittance.DynamicAdmittance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicAdmittance</span></code></a>, and also the
+SCBA’s grid: uniform, with ħω a whole number of its steps, its top ħω beyond where the
+occupations vanish (the AC pairs leave it out) and, with an inelastic phonon, its first
+energy ħω below the lowest band bottom.</p></li>
 <li><p><strong>mechanisms</strong> (<em>Sequence</em><em>[</em><em>Any</em><em>]</em>) – The scattering: <a class="reference internal" href="18_06_scattering.html#opennemo.solvers.mechanisms.ElasticPhonon" title="opennemo.solvers.mechanisms.ElasticPhonon"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElasticPhonon</span></code></a> and
 <a class="reference internal" href="18_06_scattering.html#opennemo.solvers.mechanisms.OpticalPhonon" title="opennemo.solvers.mechanisms.OpticalPhonon"><code class="xref py py-class docutils literal notranslate"><span class="pre">OpticalPhonon</span></code></a> in their local forms (an empty list is
 the ballistic device).</p></li>
@@ -12660,15 +12651,6 @@ that periodic grid is graded at the ends of the SCBA’s own bands as well as at
 notes).</p></li>
 <li><p><strong>phonon_grid</strong> (<em>str</em><em> | </em><em>None</em>) – <a class="reference internal" href="#opennemo.simulations.dissipative_admittance.resolve_phonon_grid" title="opennemo.simulations.dissipative_admittance.resolve_phonon_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_phonon_grid()</span></code></a> (None: <code class="docutils literal notranslate"><span class="pre">OPENNEMO_ADMITTANCE_PHONON_GRID</span></code>, else <code class="docutils literal notranslate"><span class="pre">&quot;periodic&quot;</span></code>): what an
 inelastic phonon’s pairs take where <code class="docutils literal notranslate"><span class="pre">quadrature</span></code> grades a band edge (module notes).</p></li>
-<li><p><strong>hamiltonian</strong> (<em>Any</em>)</p></li>
-<li><p><strong>electrostatics</strong> (<a class="reference internal" href="#opennemo.simulations.dynamic_admittance.Electrostatics" title="opennemo.simulations.dynamic_admittance.Electrostatics"><em>Electrostatics</em></a>)</p></li>
-<li><p><strong>energies</strong> (<em>ArrayLike</em>)</p></li>
-<li><p><strong>fermi_level</strong> (<em>float</em>)</p></li>
-<li><p><strong>temperature</strong> (<em>float</em>)</p></li>
-<li><p><strong>k</strong> (<em>ArrayLike</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>spin_degeneracy</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>eta_lead</strong> (<em>float</em>)</p></li>
-<li><p><strong>obc</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>

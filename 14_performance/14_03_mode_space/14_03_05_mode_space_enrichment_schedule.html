@@ -50,6 +50,20 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -1126,7 +1140,7 @@ blocks (auto, 11,520 orbitals)
 <section id="how-it-scales">
 <h2>5. How it scales<a class="headerlink" href="#how-it-scales" title="Link to this heading">#</a></h2>
 <p>The lead cells of the 10 × 10 nm wire’s chain, measured on 3 threads of a Mac (<code class="docutils literal notranslate"><span class="pre">wire_10nm.py</span></code>’s basis
-step, in <span class="xref myst">the benchmark’s folder</span>;
+step, in the benchmark’s folder;
 CPU seconds by part, which do not depend on what else ran on the machine):</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

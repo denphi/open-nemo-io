@@ -50,6 +50,20 @@
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -899,7 +913,7 @@ resonance widths of the two devices (3.0 and 780 µeV) and the SCB-dressed width
 (2.7 meV). open-nemo’s model is <code class="docutils literal notranslate"><span class="pre">opennemo.solvers.roughness.RoughnessTransport</span></code>: SCB by default,
 MSS with <code class="docutils literal notranslate"><span class="pre">events=N</span></code>.</p>
 <p><strong>Against what.</strong> The paper’s text values and Fig. 7, read off the figure (±50 A/cm², about
-±0.15 % per value) in <a class="reference internal" href="#"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">lake1997_multiband_negf/data/lake1997_paper_values.json</span></code></span></a>.
+±0.15 % per value) in <code class="docutils literal notranslate"><span class="pre">lake1997_multiband_negf/data/lake1997_paper_values.json</span></code>.
 The scouting note <code class="docutils literal notranslate"><span class="pre">docs/papers/lake1997_multiband_negf.md</span></code> has the read-offs and the plan. The SCB
 I–V of the AlAs device (Fig. 6a) is benchmarked in
 <a class="reference internal" href="../../15_02_nemo1d/15_02_05_interface_roughness_scb.html"><span class="std std-doc">interface-roughness SCB</span></a>, whose device, constants and
@@ -1507,7 +1521,7 @@ inside the range the two strengths span.</p></li>
 <li><p><strong>Open.</strong> No single strength gives both the 2.7 meV dressed width and Fig. 7’s deviations.
 The candidates are listed above. Figs. 6b–d: at the peak the slow convergence (N = 25 to 4000) follows the paper’s at equal distance below each peak, but N = 1 is below N = 2 there; the valley (N = 1 8–16 % below SCB, N ≥ 2 within 2 %) is reproduced on 100 transverse k (above).</p></li>
 <li><p>The tests are in <code class="docutils literal notranslate"><span class="pre">tests/test_lake1997_multiband_negf.py</span></code>. Provenance, md5 sums and every
-command are in the folder’s <span class="xref myst">README</span>.</p></li>
+command are in the folder’s README.</p></li>
 </ul>
 </section>
 </section>

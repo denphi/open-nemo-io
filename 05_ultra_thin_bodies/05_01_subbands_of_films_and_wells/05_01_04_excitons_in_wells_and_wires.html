@@ -50,6 +50,20 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -1711,7 +1725,7 @@ where Σ &lt; 0. Here the interface grading matters: in a 2 nm well, w = 0.2–0
 through the charge within w/2 of it (−1.4 % for the 2 nm film in vacuum). The shifts are first
 order in Σ: Σ is not added to the subband Hamiltonian.</p>
 <p><strong>Leaky dielectric wells: the three-layer images, the pair’s self-energy and the barrier’s mass.</strong>
-Kumagai and Takagahara (Phys. Rev. B 40, 12359 (1989); <span class="xref myst">note</span>)
+Kumagai and Takagahara (Phys. Rev. B 40, 12359 (1989); note)
 computed GaAs wells between Al₀.₃Ga₀.₇As, AlAs, ZnSe and the insulators CaF₂ and NaCl with the same
 variational exciton. Three things matter once the envelopes reach a barrier of another ε and mass:</p>
 <ul class="simple">
@@ -1852,7 +1866,7 @@ paper’s, by 6 % (Al₀.₃Ga₀.₇As) to 27 % (ZnSe). The paper’s own curve
 matter of the options: its Fig. 12 without a dielectric contrast (same leak, same masses) agrees
 with open-nemo within 2.4 %, and its excess grows with the contrast and with the leak and depends
 on its phenomenological interface parameter (5 % in the binding, against &lt; 0.1 % for open-nemo’s
-interface width). The <span class="xref myst">note</span> has the
+interface width). The note has the
 comparison.</p>
 <p>The options move the binding by much less than that. The barrier’s in-plane masses add 0.6–2.4 meV
 (the “well m∥” column has the well’s masses everywhere), and the paper’s Fig. 12 needs them.
@@ -1867,7 +1881,7 @@ L ≥ 0.5 a*, rms 2.3 %). The paper’s Fig. 14 transition energies leave Σ_e +
 (they are E_g + E_e1 + E_h1 − E_b within 10 meV, and 16–23 meV below that sum plus Σ for ZnSe), so
 this paper does not check the self-polarization shift itself; the next one prints it.</p>
 <p><strong>A stack of dielectric layers, and Σ inside the subband Hamiltonian.</strong> Pereira et al.
-(Braz. J. Phys. 36, 347 (2006); <span class="xref myst">note</span>)
+(Braz. J. Phys. 36, 347 (2006); note)
 computed Si wells between thin SrTiO₃ (ε 300) or SiO₂ (ε 2.1) layers, inside TiO₂ (ε 100) or
 SrTiO₃: five dielectric layers. Their image potential (their Eq. (5), from Poisson’s equation) is
 added to the band offsets and the subbands are solved again. Their Fig. 3 gives the e1–hh1
@@ -2045,7 +2059,7 @@ subband solve instead of two, and the earlier behaviour. An attractive Σ deep e
 state at the interface is where <code class="docutils literal notranslate"><span class="pre">in_potential</span></code> is needed: first order keeps the envelope of the
 offsets.</p>
 <p><strong>Free-standing Si films: the self-polarization against tight-binding GW.</strong> Delerue, Allan and
-Lannoo (Phys. Rev. Lett. 90, 076803 (2003); <span class="xref myst">note</span>)
+Lannoo (Phys. Rev. Lett. 90, 076803 (2003); note)
 computed the self-energy correction to the gap of H-passivated Si (001) films of 3–21 atomic planes
 by tight-binding GW. Its dependence on the width is the macroscopic surface self-polarization δΣ_s,
 the electron’s and the hole’s image self-energies to first order in Σ (their Eqs. (5)–(6)). Their

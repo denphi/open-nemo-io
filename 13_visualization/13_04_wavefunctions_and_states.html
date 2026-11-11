@@ -50,6 +50,20 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -907,7 +921,7 @@ a GaAs well.</p></li>
 <code class="docutils literal notranslate"><span class="pre">viz.state_surface_traces</span></code> for 3-D states, <code class="docutils literal notranslate"><span class="pre">viz.atomic_plane</span></code> for atoms in one lattice plane,
 <code class="docutils literal notranslate"><span class="pre">viz.cross_section</span></code> for a wire’s finite-element modes, <code class="docutils literal notranslate"><span class="pre">viz.levels</span></code> and <code class="docutils literal notranslate"><span class="pre">viz.states_on_profile</span></code>
 for 1-D pictures, and <code class="docutils literal notranslate"><span class="pre">viz.spin_texture</span></code> for spins on a ring of k points. How the nested surfaces
-are built is in <a class="reference internal" href="#13_02_design.md"><span class="xref myst">the chapter’s design</span></a> (“States as nested surfaces”); single
+are built is in the design notes (“States as nested surfaces”); single
 iso-surfaces of a Si nanocrystal’s HOMO and LUMO, and the resampling behind them, are in
 <a class="reference internal" href="13_01_devices_and_results_in_3d.html"><span class="std std-doc">devices and results in 3-D</span></a> and
 <a class="reference internal" href="13_02_scene_and_style_options.html"><span class="std std-doc">scene and style options</span></a>.</p>

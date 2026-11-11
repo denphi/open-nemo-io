@@ -50,6 +50,20 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -1384,7 +1398,7 @@ the interface columns solved for), RGF with densities, QTBM’s block Thomas eli
 unit columns of the coupling’s rows in place of D⁻¹U), the NEGF with orbital-diagonal scattering
 self-energies (diag G^n as row sums, G and G^n kept on K_q), the NEGF with non-local pairs (the
 supports widened by the pairs across each interface, whose couplings b, c, p, r are per energy there, and
-each slab’s G and G^n on its pairs formed as one block on the pairs’ orbitals P_q; TODO N64) and the
+each slab’s G and G^n on its pairs formed as one block on the pairs’ orbitals P_q; closed N64) and the
 domains’ embedded RGF (<code class="docutils literal notranslate"><span class="pre">DomainTransport(device=,</span> <span class="pre">interface_sweep=)</span></code>). The support blocks move with three index kernels of the
 backend (<code class="docutils literal notranslate"><span class="pre">gather</span></code>, <code class="docutils literal notranslate"><span class="pre">scatter_add</span></code>, and <code class="docutils literal notranslate"><span class="pre">diag_dot</span></code> for the diagonal of a Dyson update without forming
 it); every product stays one strided-batched GEMM over the batch’s energies, now with an inner
@@ -1393,9 +1407,15 @@ dimension |R| instead of n.</p>
 by GEMMs with one dimension of 70–80 and gathers. On one H100 (H100 prompt 64, the job
 <code class="docutils literal notranslate"><span class="pre">15_benchmarks/15_10_performance/15_10_04_gpu_backend/bigbets_gpu.sbatch</span></code>, Si wires of 160–640 orbitals a
 slab) they were 1.05–1.31× the whole-block kernels for RGF, 1.02–1.12× for QTBM and 1.73–2.37× for the
-NEGF (1.06–2.06× on an MI210), so <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the CPU’s rule for those; the domains’ embedded RGF and the
-NEGF with pairs are not timed on a GPU, and there <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps the whole-block kernels. The host-backend
-times below count the arithmetic, not a GPU’s balance.</p>
+NEGF (1.06–2.06× on an MI210). With non-local pairs (H100 prompt 92, job 18325987,
+<code class="docutils literal notranslate"><span class="pre">15_benchmarks/15_10_performance/15_10_04_gpu_backend/pairs_interface_sweep.py</span></code>: section 5’s two pair sets on
+the 2 × 2 wire and a 3 × 3 one of 720 orbitals a slab, 16–256 energies) they were 1.05–1.13× with atom site
+blocks and 2.05–2.31× with Fröhlich pairs across slabs, 1.2e-9 at most from the whole blocks (at an energy
+where the CPU kernels’ two sweeps differ by 3.9e-10). The site blocks gain little on a GPU: their P_q blocks
+cover every orbital of a slab, so the pair products stay full-size and only the coupling products shrink,
+while the host backend, which pays for the arithmetic, gains 1.8–2.0× on the same calls. <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the
+CPU’s rule for all of these; only the domains’ embedded RGF is not timed on a GPU, and there <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps
+the whole-block kernels. The host-backend times below count the arithmetic, not a GPU’s balance.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e16</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">ec</span> <span class="o">+</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">ec</span> <span class="o">+</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
@@ -1716,7 +1736,7 @@ orbitals with supports of 2–3 0.94–0.98×, and with one-orbital supports 1.0
 <h2>9. Slabs of at most 8 orbitals<a class="headerlink" href="#slabs-of-at-most-8-orbitals" title="Link to this heading">#</a></h2>
 <p>The NEGF kernel runs slabs of up to 8 orbitals (<code class="docutils literal notranslate"><span class="pre">kSmallBlock</span></code>) through workspace kernels that allocate
 nothing per step: on whole blocks (review of 2026-10-16, P16) or, with the algebra of section 2, on the
-interface supports (TODO N64). Every block of the restricted one has a fixed size (8 × 8 at most) and lives
+interface supports (closed N64). Every block of the restricted one has a fixed size (8 × 8 at most) and lives
 in a per-thread workspace with its index lists, and its products are plain loops over the supports: at
 these sizes a GEMM call, a gathered copy or an allocated block costs more than the few dozen
 multiply-adds it holds. Devices with such slabs whose couplings cover at most half of a slab exist: p_z

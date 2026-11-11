@@ -50,6 +50,20 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -1227,7 +1241,7 @@ and the set has neither a law nor a relaxed geometry, so the default stays witho
 </ul>
 <p>So the set’s curvature response is not fixed by its fit to flat graphite. A relaxed tube with a
 Hamiltonian whose curvature response is computed, a DFT/Wannier tube (TODO P35), would settle it
-(<span class="xref myst">note</span>). Armchair tubes stay metallic in the
+(note). Armchair tubes stay metallic in the
 set, as the isolated (8,8) does on gold; the 80–107 meV pseudogaps Ouyang et al. see on armchair
 tubes in bundles come from the neighbouring tubes, which the single-tube model does not hold.</p>
 <p><strong>Cutting lines.</strong> Around the circumference the wave vector is quantized, k·C = 2πq, so the tube’s

@@ -50,6 +50,20 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -1867,6 +1881,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.labels"><code class="docutils literal notranslate"><span class="pre">WireStates.labels</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.valley_weights"><code class="docutils literal notranslate"><span class="pre">WireStates.valley_weights</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.axis_shares"><code class="docutils literal notranslate"><span class="pre">WireStates.axis_shares</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.ellipsoid_projections"><code class="docutils literal notranslate"><span class="pre">WireStates.ellipsoid_projections</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.attrs"><code class="docutils literal notranslate"><span class="pre">WireStates.attrs</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.num_k"><code class="docutils literal notranslate"><span class="pre">WireStates.num_k</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.num_bands"><code class="docutils literal notranslate"><span class="pre">WireStates.num_bands</span></code></a></li>
@@ -2472,7 +2487,8 @@ and always without a visible GPU; the batched NEGF was 2.0–8.4× the CPU on an
 MI210 at 256 energies, the SCBA 1.6–3.4× (GPU prompts 29 and 31). Non-local (pair)
 self-energies run batched too with <code class="docutils literal notranslate"><span class="pre">&quot;gpu&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;emulated&quot;</span></code> (TODO G9: the whole-block
 sweeps, with the pairs across an interface in its per-energy couplings, or with
-<code class="docutils literal notranslate"><span class="pre">interface_sweep=&quot;restricted&quot;</span></code> the interface-restricted ones, TODO N64; the CPU kernel’s
+<code class="docutils literal notranslate"><span class="pre">interface_sweep=&quot;restricted&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> where the supports cover at most half a
+slab, the interface-restricted ones, closed N64; the CPU kernel’s
 results to round-off), and <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> takes the GPU for them from 720 orbitals in the
 largest slab and 280 energies (<code class="docutils literal notranslate"><span class="pre">AUTO_THRESHOLDS_PAIRS</span></code>: BondPhonon’s SCBA 1.22× the CPU
 there on an H100, 0.73–0.92× on smaller slabs or fewer energies; H100 prompt 64). A result’s
@@ -2760,10 +2776,11 @@ products on the interface orbitals of the slab couplings, <code class="docutils 
 of the pairs across each interface); <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> the restricted one where the supports cover
 at most half of a slab; on slabs of at most 8 orbitals both are allocation-free workspace
 kernels, and <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> takes the restricted one where the supports cover at most 0.7 of a
-slab (1.6–2.6× the whole-block one on p_z ribbons and mode-space tubes, TODO N64). On the
+slab (1.6–2.6× the whole-block one on p_z ribbons and mode-space tubes, closed N64). On the
 batched backends (<code class="docutils literal notranslate"><span class="pre">device=&quot;gpu&quot;</span></code>/<code class="docutils literal notranslate"><span class="pre">&quot;emulated&quot;</span></code>) <code class="docutils literal notranslate"><span class="pre">&quot;restricted&quot;</span></code> runs the same algebra
-with and without pairs, and <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> the CPU’s rule without pairs but the whole blocks
-with them (the batched pair path is not timed on a GPU; TODO N64). <code class="docutils literal notranslate"><span class="pre">None</span></code> takes
+with and without pairs, and <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> the CPU’s rule for both (with pairs on one H100
+1.05–1.13× the whole blocks with atom site blocks, 2.05–2.31× with Fröhlich pairs across
+slabs; H100 prompt 92, closed N64). <code class="docutils literal notranslate"><span class="pre">None</span></code> takes
 <code class="docutils literal notranslate"><span class="pre">OPENNEMO_INTERFACE_SWEEP</span></code>, else <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (<a class="reference internal" href="18_04_transport.html#opennemo.solvers.transport.Transport" title="opennemo.solvers.transport.Transport"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transport</span></code></a>
 has the measurements).</p></li>
 <li><p><strong>pair_storage</strong> (<em>str</em><em> | </em><em>None</em>) – How the non-local (pair) self-energies and the kernel’s G on the pairs are kept (TODO N27):
@@ -13093,11 +13110,11 @@ at 0.2 eV. No single Kane α holds across that switch: the table follows it
 <dl class="py function">
 <dt class="sig sig-object py" id="opennemo.solvers.energy_dependent_mass.momentum_resolved_current">
 <span class="sig-prename descclassname"><span class="pre">opennemo.solvers.energy_dependent_mass.</span></span><span class="sig-name descname"><span class="pre">momentum_resolved_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_right</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_low</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.energy_dependent_mass.momentum_resolved_current" title="Link to this definition">#</a></dt>
-<dd><p>Current density (A/cm²) with the transverse momentum resolved:
-J = 2 (q/h) ∫ d²k∥/(2π)² ∫ dE T(E, k∥) [f_L(E) − f_R(E)]</p>
-<blockquote>
-<div><p>= (q/h) (m_ref/πħ²) Σ_j w_j ∫ dE T(E, ε_j) [f_L(E) − f_R(E)],</p>
-</div></blockquote>
+<dd><p>Current density (A/cm²) with the transverse momentum resolved:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>J = 2 (q/h) ∫ d²k∥/(2π)² ∫ dE T(E, k∥) [f_L(E) − f_R(E)]
+  = (q/h) (m_ref/πħ²) Σ_j w_j ∫ dE T(E, ε_j) [f_L(E) − f_R(E)],
+</pre></div>
+</div>
 <p>with ε = ħ²k∥²/2m_ref (m_ref the emitter’s band-edge mass) on <a class="reference internal" href="#opennemo.solvers.energy_dependent_mass.transverse_nodes" title="opennemo.solvers.energy_dependent_mass.transverse_nodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">transverse_nodes()</span></code></a> and, at
 each node, the adaptive energy integral (<code class="docutils literal notranslate"><span class="pre">n0</span></code> starting points, per-interval <code class="docutils literal notranslate"><span class="pre">tol</span></code>) over
 [<code class="docutils literal notranslate"><span class="pre">emin</span></code> + the lowest transverse energy of the node, <code class="docutils literal notranslate"><span class="pre">emax</span></code>]. <code class="docutils literal notranslate"><span class="pre">seeds(eps,</span> <span class="pre">lo,</span> <span class="pre">hi)</span></code> gives each
@@ -16137,7 +16154,7 @@ volume per atom (a³/8): the continuum ∫|F_n|²|F_m|² d²R with |ψ|² ≈ p_
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;orbital&quot;</span></code>: G = (L/V_at) Σ_i |c_i|² |c′_i|², the weight a local self-energy
 Σ_ii = D G_ii (open-nemo’s local phonon NEGF) gives a transition;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;amplitude&quot;</span></code>: Buin’s coherent overlap, S(q) = Σ_a ρ_a e^{iq·r_a} with the transition density
-ρ_a = Σ_{α∈a} c′<a href="#id1"><span class="problematic" id="id2">*</span></a>_α c_α (orbitals orthonormal and point-like), integrated over the transverse
+ρ_a = Σ_{α∈a} c′_α* c_α (orbitals orthonormal and point-like), integrated over the transverse
 wave vector inside the Debye sphere: G = (2π)⁻² ∫_{|Q|&lt;Q_max} |S(q_z, Q)|² d²Q, Q_max² =
 q_D² − q_z², q_z = k′ − k (no Umklapp, as Buin; <code class="docutils literal notranslate"><span class="pre">umklapp=True</span></code> adds q_z + G). Cheap for the
 small wires it is meant for (O(atoms) per pair and Q point);</p></li>
@@ -16156,7 +16173,8 @@ checks the single-atom limit; the Buin benchmark README compares the forms on re
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;valley&quot;</span></code> (Neophytou Sec. II.D, default): every conduction state gets the bulk ellipsoid(s)
 it comes from. The axis comes from its t2 weight (p_α and the d orbital transforming like it, in
 the crystal frame), the sign from where that ellipsoid folds onto the wire’s k axis: the fold the
-state’s branch falls towards (<a class="reference internal" href="#opennemo.simulations.wire_mobility.wire_states" title="opennemo.simulations.wire_mobility.wire_states"><code class="xref py py-func docutils literal notranslate"><span class="pre">wire_states()</span></code></a>’ <code class="docutils literal notranslate"><span class="pre">ellipsoid_sign</span></code>). Ellipsoids
+state’s branch falls towards (<a class="reference internal" href="#opennemo.simulations.wire_mobility.wire_states" title="opennemo.simulations.wire_mobility.wire_states"><code class="xref py py-func docutils literal notranslate"><span class="pre">wire_states()</span></code></a>’ <code class="docutils literal notranslate"><span class="pre">ellipsoid_sign</span></code>; <code class="docutils literal notranslate"><span class="pre">projection</span></code> shares the state
+between the two signs by its weight on each ellipsoid’s cell of the bulk zone). Ellipsoids
 that fold onto the same k and mix (the ±z pair at Γ of a [110] wire, the four Δ4 at Γ of [100],
 three per pocket in [111]) share the state: its own t2 share on each (<code class="docutils literal notranslate"><span class="pre">ellipsoid_weights</span></code>), 1/M
 on each of the pocket’s M ellipsoids when it mixes them evenly.
@@ -16442,7 +16460,7 @@ initial state), <code class="docutils literal notranslate"><span class="pre">vel
 
 <dl class="py class">
 <dt class="sig sig-object py" id="opennemo.simulations.wire_mobility.WireStates">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">opennemo.simulations.wire_mobility.</span></span><span class="sig-name descname"><span class="pre">WireStates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">area</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume_per_atom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spin_degeneracy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">carriers='electrons'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_prob=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orbital_prob=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_of_orbital=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valley_weights=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis_shares=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.simulations.wire_mobility.WireStates" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">opennemo.simulations.wire_mobility.</span></span><span class="sig-name descname"><span class="pre">WireStates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">area</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume_per_atom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spin_degeneracy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">carriers='electrons'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_prob=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orbital_prob=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_of_orbital=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valley_weights=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis_shares=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ellipsoid_projections=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.simulations.wire_mobility.WireStates" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Subband states of a wire on a uniform k grid, in carrier energies (holes: −E).</p>
 <p>Shapes: <code class="docutils literal notranslate"><span class="pre">k</span></code> (N_k,) nm⁻¹ on the offset grid k_j = (−π + (j + ½) 2π/N_k)/L; <code class="docutils literal notranslate"><span class="pre">energies</span></code> and
@@ -16454,7 +16472,9 @@ spin); <code class="docutils literal notranslate"><span class="pre">orbital_prob
 ellipsoid of each conduction state, 2α + s (α = 0, 1, 2 for x, y, z; s = 0 for +, 1 for −), −1
 when unlabelled (holes, or no t2 weight above the share threshold). <code class="docutils literal notranslate"><span class="pre">valley_weights</span></code>
 (N_k, N_b, 6): the state’s weight on each ellipsoid, and <code class="docutils literal notranslate"><span class="pre">axis_shares</span></code> the t2 shares they are
-made from (<a class="reference internal" href="#opennemo.simulations.wire_mobility.label_states" title="opennemo.simulations.wire_mobility.label_states"><code class="xref py py-func docutils literal notranslate"><span class="pre">label_states()</span></code></a> makes labels and weights again from them).</p>
+made from (<a class="reference internal" href="#opennemo.simulations.wire_mobility.label_states" title="opennemo.simulations.wire_mobility.label_states"><code class="xref py py-func docutils literal notranslate"><span class="pre">label_states()</span></code></a> makes labels and weights again from them). <code class="docutils literal notranslate"><span class="pre">ellipsoid_projections</span></code>
+(N_k, N_b, 6): the state’s weight on each ellipsoid’s cell of the bulk Brillouin zone
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">_EllipsoidCells</span></code>), made only for <code class="docutils literal notranslate"><span class="pre">ellipsoid_sign=&quot;projection&quot;</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -16475,6 +16495,7 @@ made from (<a class="reference internal" href="#opennemo.simulations.wire_mobili
 <li><p><strong>labels</strong> (<em>NDArray</em><em>[</em><em>int64</em><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>valley_weights</strong> (<em>NDArray</em><em>[</em><em>float64</em><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>axis_shares</strong> (<em>NDArray</em><em>[</em><em>float64</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>ellipsoid_projections</strong> (<em>NDArray</em><em>[</em><em>float64</em><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>attrs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
 </ul>
 </dd>
@@ -16562,6 +16583,11 @@ made from (<a class="reference internal" href="#opennemo.simulations.wire_mobili
 <dl class="py attribute">
 <dt class="sig sig-object py" id="opennemo.simulations.wire_mobility.WireStates.axis_shares">
 <span class="sig-name descname"><span class="pre">axis_shares</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#opennemo.simulations.wire_mobility.WireStates.axis_shares" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="opennemo.simulations.wire_mobility.WireStates.ellipsoid_projections">
+<span class="sig-name descname"><span class="pre">ellipsoid_projections</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#opennemo.simulations.wire_mobility.WireStates.ellipsoid_projections" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -16863,7 +16889,9 @@ level holds, or <code class="docutils literal notranslate"><span class="pre">equ
 else its default) is which of an axis’ two ellipsoids a state belongs to when the two fold onto
 different k: <code class="docutils literal notranslate"><span class="pre">branch</span></code>, the fold its branch falls towards (the sign of dE/dk), or <code class="docutils literal notranslate"><span class="pre">nearer_fold</span></code>
 (the rule until 2026-11-10). They differ above the energy where the branches of the two folds
-cross (<code class="xref py py-func docutils literal notranslate"><span class="pre">_label_states()</span></code>).</p>
+cross (<code class="xref py py-func docutils literal notranslate"><span class="pre">_label_states()</span></code>). <code class="docutils literal notranslate"><span class="pre">projection</span></code> shares the state between the two by its weight on each
+one’s cell of the bulk Brillouin zone (<code class="xref py py-class docutils literal notranslate"><span class="pre">_EllipsoidCells</span></code>; it keeps <code class="docutils literal notranslate"><span class="pre">ellipsoid_projections</span></code>,
+from which <a class="reference internal" href="#opennemo.simulations.wire_mobility.label_states" title="opennemo.simulations.wire_mobility.label_states"><code class="xref py py-func docutils literal notranslate"><span class="pre">label_states()</span></code></a> can make any of the three).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -18810,6 +18838,7 @@ around the atom where the bond has it (atom j at the bond’s image).</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.labels"><code class="docutils literal notranslate"><span class="pre">WireStates.labels</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.valley_weights"><code class="docutils literal notranslate"><span class="pre">WireStates.valley_weights</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.axis_shares"><code class="docutils literal notranslate"><span class="pre">WireStates.axis_shares</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.ellipsoid_projections"><code class="docutils literal notranslate"><span class="pre">WireStates.ellipsoid_projections</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.attrs"><code class="docutils literal notranslate"><span class="pre">WireStates.attrs</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.num_k"><code class="docutils literal notranslate"><span class="pre">WireStates.num_k</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.simulations.wire_mobility.WireStates.num_bands"><code class="docutils literal notranslate"><span class="pre">WireStates.num_bands</span></code></a></li>

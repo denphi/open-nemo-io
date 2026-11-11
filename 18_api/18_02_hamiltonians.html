@@ -50,6 +50,20 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -5821,13 +5835,14 @@ M(k⊥) = ½ Σ_n Σ_i |f(ε_n(k_i)) − f(ε_n(k_{i+1}))| over <code class="doc
 (default 2 <code class="docutils literal notranslate"><span class="pre">nk</span></code>) and M/A = ⟨M(k⊥)⟩ |a₃| / V, with a₃ the lattice vector along the direction
 and V the cell’s volume. No velocity enters and no point has to fall inside the thermal shell.
 The directions must be lattice directions.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code>: the sum of (−∂f/∂E) |v · n̂| with Hellmann–Feynman velocities on an <code class="docutils literal notranslate"><span class="pre">nk``³</span> <span class="pre">mesh</span>
-<span class="pre">(the</span> <span class="pre">count</span> <span class="pre">before</span> <span class="pre">the</span> <span class="pre">option).</span> <span class="pre">At</span> <span class="pre">300</span> <span class="pre">K</span> <span class="pre">the</span> <span class="pre">thermal</span> <span class="pre">shell</span> <span class="pre">is</span> <span class="pre">0.04</span> <span class="pre">nm⁻¹</span> <span class="pre">thick</span> <span class="pre">and</span> <span class="pre">the</span> <span class="pre">mesh</span>
-<span class="pre">step</span> <span class="pre">at</span> <span class="pre">``nk</span></code> = 96 is 0.18 nm⁻¹, so few points sample it: Cu’s [111] count is 5.1, −3.8, 1.8,
-−1.0 and 0.5 % from the crossing count at <code class="docutils literal notranslate"><span class="pre">nk</span></code> = 48, 64, 96, 128 and 160.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code>: the sum of (−∂f/∂E) |v · n̂| with Hellmann–Feynman velocities on an
+<code class="docutils literal notranslate"><span class="pre">nk</span></code> × <code class="docutils literal notranslate"><span class="pre">nk</span></code> × <code class="docutils literal notranslate"><span class="pre">nk</span></code> mesh (the count before the option). At 300 K the thermal shell is
+0.04 nm⁻¹ thick and the mesh step at <code class="docutils literal notranslate"><span class="pre">nk</span></code> = 96 is 0.18 nm⁻¹, so few points sample it: Cu’s
+[111] count is 5.1, −3.8, 1.8, −1.0 and 0.5 % from the crossing count at <code class="docutils literal notranslate"><span class="pre">nk</span></code> = 48, 64, 96,
+128 and 160.</p></li>
 </ul>
-<p>Either way the Fermi level is the electron count’s on the <a href="#id1"><span class="problematic" id="id2">``</span></a>nk``³ midpoint mesh of the
-primitive cell, so the two counts return the same one.</p>
+<p>Either way the Fermi level is the electron count’s on the <code class="docutils literal notranslate"><span class="pre">nk</span></code> × <code class="docutils literal notranslate"><span class="pre">nk</span></code> × <code class="docutils literal notranslate"><span class="pre">nk</span></code> midpoint
+mesh of the primitive cell, so the two counts return the same one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -7901,7 +7916,7 @@ not depend on that and are kept (B₇v/B₈v⁺ = 0.95 and B₈v⁻/B₈v⁺ = 0
 <li><p>“kp14_derived”: all nine Al/Ga/In–P/As/Sb binaries, the ratios of Winkler’s Table C.9 with Jancu
 et al.’s 14-band energies (PRB 72, 193201), scaled so that this 8-band model with
 <code class="docutils literal notranslate"><span class="pre">material(name,</span> <span class="pre">temperature=0)</span></code> gives their Table II k·p Dresselhaus coefficient to 0.1 %
-(<code class="docutils literal notranslate"><span class="pre">docs/papers/jancu2005_14band.md</span></code>). Signed as derived: GaP and InP are negative;</p></li>
+(<code class="docutils literal notranslate"><span class="pre">docs/papers/jancu2005_14band.md</span></code>). Signed as derived: GaP and InP are negative.</p></li>
 </ul>
 <p>“kp14_derived” is the default for every material: the closer to the measured γ_c where both sources
 have the material and a measurement exists.</p>
@@ -11163,15 +11178,13 @@ exact derivatives, and its regularization chosen by cross-validation.</p>
 <p><strong>The model.</strong> Orthogonal sp3d5s* (or sp3s*) orbitals on every atom, nearest-neighbour bonds (the
 first shell of each species pair, within <code class="docutils literal notranslate"><span class="pre">bond_tolerance</span></code> of its reference length d₀). For a bond
 of length d between atoms i and j, with x = d/d₀ − 1 its relative bond strain:</p>
-<ul>
-<li><p>every independent two-centre integral V_τ (ss σ, sp σ, …, dd δ: 14 for a homopolar sp3d5s* pair)
-is V_τ = Σ_f W_τf φ_f(bond), with the bond features φ:
-- radial functions R_n(t) of t = x / <code class="docutils literal notranslate"><span class="pre">radial_range</span></code>: Chebyshev polynomials T_n(t)</p>
-<blockquote>
-<div><p>(<code class="docutils literal notranslate"><span class="pre">radial=&quot;chebyshev&quot;</span></code>) or Gaussians on an even grid of centres in [−1, 1]
-(<code class="docutils literal notranslate"><span class="pre">radial=&quot;gaussian&quot;</span></code>), n &lt; <code class="docutils literal notranslate"><span class="pre">radial_order</span></code>;</p>
-</div></blockquote>
 <ul class="simple">
+<li><p>every independent two-centre integral V_τ (ss σ, sp σ, …, dd δ: 14 for a homopolar sp3d5s* pair)
+is V_τ = Σ_f W_τf φ_f(bond), with the bond features φ:</p>
+<ul>
+<li><p>radial functions R_n(t) of t = x / <code class="docutils literal notranslate"><span class="pre">radial_range</span></code>: Chebyshev polynomials T_n(t)
+(<code class="docutils literal notranslate"><span class="pre">radial=&quot;chebyshev&quot;</span></code>) or Gaussians on an even grid of centres in [−1, 1]
+(<code class="docutils literal notranslate"><span class="pre">radial=&quot;gaussian&quot;</span></code>), n &lt; <code class="docutils literal notranslate"><span class="pre">radial_order</span></code>;</p></li>
 <li><p>with <code class="docutils literal notranslate"><span class="pre">environment=True</span></code>, two invariants of the bond’s surroundings, symmetric in i and j and
 zero in the ideal tetrahedral crystal: the angle invariant
 c_ij = ½ [Σ_{k≠j} (cos θ_jik + 1/3) + Σ_{l≠i} (cos θ_ilj + 1/3)] (the bond angles at both

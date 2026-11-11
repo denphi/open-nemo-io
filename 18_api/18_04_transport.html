@@ -50,6 +50,20 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector("#pst-primary-sidebar");
+  if (!sidebar) return;
+  document.querySelectorAll("button.primary-toggle:not(.pst-navbar-icon)").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.matchMedia("(min-width: 992px)").matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sidebar.classList.toggle("pst-sidebar-hidden");
+    }, true);
+  });
+});
+</script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -1768,7 +1782,7 @@ cyclic reduction solves each eliminated slab for its couplings’ nonzero column
 the reduced couplings on rows R_i and columns C_{i+1}), <code class="docutils literal notranslate"><span class="pre">&quot;full&quot;</span></code> on whole slab blocks; they
 agree to round-off. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> takes <code class="docutils literal notranslate"><span class="pre">&quot;restricted&quot;</span></code> where the couplings’ supports cover at
 most half of a slab (passivated atomistic wires: about a quarter; cyclic reduction also from
-slabs of 8 orbitals, or one-orbital supports, TODO N64), else <code class="docutils literal notranslate"><span class="pre">&quot;full&quot;</span></code> (mode-space devices,
+slabs of 8 orbitals, or one-orbital supports, closed N64), else <code class="docutils literal notranslate"><span class="pre">&quot;full&quot;</span></code> (mode-space devices,
 whose reduced couplings are dense). <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) takes <code class="docutils literal notranslate"><span class="pre">OPENNEMO_INTERFACE_SWEEP</span></code>, else
 <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>. Transmission alone is always interface-only.</p></li>
 <li><p><strong>lead_cache</strong> (<em>str</em><em> | </em><em>Any</em><em> | </em><em>None</em>) – Lead self-energies kept across this solver’s calls in the C++ kernel (review 2026-10-16,
