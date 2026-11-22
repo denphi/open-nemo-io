@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Spin and magnetic fields" href="../12_spin_and_magnetic_fields/index.html" />
+    <link rel="next" title="Band unfolding and valley weights of disordered supercells" href="11_07_band_unfolding_and_valley_weights.html" />
     <link rel="prev" title="Random discrete dopants: device-to-device variability of a nanowire transistor" href="11_05_random_dopants.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -349,6 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_02_gaa_nanowire_fet.html">Gate-all-around Si nanowire FET, step by step (effective-mass mode space)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_05_wire_valleys_and_current_spectrum.html">A wire’s own valleys and its current spectrum</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -357,6 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_03_wire_tb_model_and_orbital_basis.html">Which tight-binding model for a nanowire? sp3s* against sp3d5s*, with and without spin–orbit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_04_p_type_si_nanowire.html">p-type Si nanowires: valence subbands, spin–orbit and hole transport</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_05_passivation_and_imported_structures.html">Passivation and imported (relaxed) structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_06_delta_doped_si_p_wires.html">δ-doped Si:P wires</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/index.html">Self-consistent atomistic wire FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -384,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_04_strained_inas_gaas_dot.html">Self-assembled InAs/GaAs quantum dots: strain and confinement</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_05_kp_dots_and_wires.html">k·p dots and wires: the 8-band model on 2-D and 3-D grids</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_06_two_electrons_in_a_dot.html">Two electrons in a dot: configuration interaction on tight-binding states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../07_quantum_dots/07_01_dot_levels_and_strain/07_01_07_axisymmetric_dots.html">Rotationally symmetric dots in (r, z)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../07_quantum_dots/07_02_donors_in_silicon/index.html">Donors in silicon</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,6 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l2"><a class="reference internal" href="11_04_alloy_scattering_born.html">Alloy scattering in the Born approximation: the potential, the rate and the self-energy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="11_05_random_dopants.html">Random discrete dopants: device-to-device variability of a nanowire transistor</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Statistical roughness and impurity self-energies in films and wires</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_07_band_unfolding_and_valley_weights.html">Band unfolding and valley weights of disordered supercells</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../12_spin_and_magnetic_fields/index.html">Spin and magnetic fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -583,11 +587,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_02_usman2009_dot.html">NEMO 3-D itself, side by side: an InAs dot under an InGaAs capping layer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_03_dot_strain_profiles.html">InAs/GaAs dot strain against NEMO 3-D’s published profiles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_04_part2_piezo_p_levels.html">NEMO 3-D’s piezoelectric chain: its sign, Part II’s P levels and Fig. 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_03_nemo3d/15_03_05_lazarenkova2004_dot_stack.html">Lazarenkova et al. 2004’s quantum-dot crystal: Fig. 2 and Table III’s QDC row</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_04_omen/index.html">OMEN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_04_omen/15_04_01_nanowires.html">Benchmark: atomistic nanowires against OMEN</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_04_omen/15_04_02_device_series.html">Benchmark: nanowire size, length and gate type against OMEN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../15_benchmarks/15_04_omen/15_04_03_wire_leads.html">Flat leads in self-consistent sp3d5s* Si nanowire FETs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../15_benchmarks/15_05_nanohub_tools/index.html">nanoHUB tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -659,11 +665,12 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_02_kharche2007_miscut_valley_splitting.html">Valley splitting in flat and 2° miscut Si wells: open-nemo against Kharche et al. 2007</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_03_mehrotra2011_sige_alloy_scattering.html">Mehrotra 2011 and Boykin 2007: atomistic alloy scattering in SiGe and the Si₄Ge₄ superlattice</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_04_ochoa2024_p_donor_arrays.html">Ochoa 2024: phosphorus-donor arrays in silicon (open-nemo pending)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100): open-nemo against Takagi et al. 1994</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100), (110) and (111): open-nemo against Takagi et al. 1994</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_06_nardelli2026_edtb.html"># Si_n/Ge_8 valley splitting: Boykin’s sp3d5s* against Buongiorno Nardelli’s EDTB (2026)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_07_lee2011_sip_delta_layers.html"># Si:P δ-doped layers: Lee et al. 2011 (NEMO 3-D)</a></li>
 
 
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_08_fischetti2001_coupled_remote_phonons.html">Fischetti 2001 coupled remote phonons: open-nemo against Figs. 2, 3 and 7–9</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/index.html">Silicon nanowires</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -704,6 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_04_nam_koshino2017_tbg_relaxation.html">Relaxed twisted bilayer graphene: open-nemo against Nam and Koshino 2017 (erratum 2020) and Koshino and Nam 2020</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_07_ma2014_mos2_dielectric_mobility.html">Charged impurities and remote phonons in monolayer MoS₂ between dielectrics: open-nemo against Ma and Jena 2014</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -712,6 +720,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_03_hayakawa2021_inplane_mtj.html">Hayakawa 2021: nanosecond relaxation of in-plane low-barrier magnets</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_04_stochastic_mtj_measurements.html">Measured stochastic MTJs: Kobayashi 2021, Kanai 2021, Borders 2019, and the in-plane p-bits</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_05_datta_educational_spin_models.html">The Datta group’s educational spin models: polarized contacts, compact conductances, torque and precession</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_06_datta2017_lessons_spin_figures.html">Datta, <em>Lessons from Nanoelectronics</em> B (2017): the spin figures of chapters 23–24</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../15_benchmarks/15_08_literature/15_08_09_molecular_junctions/index.html">Molecular junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1686,31 +1695,35 @@ with the Boltzmann −∂f/∂E and divided by the grid’s own sheet density. T
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>roughness_coupling='field': subband 0: no scattering at some energies (give phonons or mechanisms)
-roughness_coupling='hard_walls': Γ₁ = 0.1176 eV/nm (two walls), µ = 273.5 cm²/Vs
-  a_z = 0.50 nm: Γ₁ = 0.1176 eV/nm, µ =  273.5 cm²/Vs
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  a_z = 0.25 nm: Γ₁ = 0.1378 eV/nm, µ =  199.3 cm²/Vs
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>roughness_coupling='hard_walls': Γ₁ = 0.1176 eV/nm (two walls), µ = 273.0 cm²/Vs
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  a_z = 0.05 nm: Γ₁ = 0.1448 eV/nm, µ =  180.5 cm²/Vs
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  a_z = 0.50 nm: Γ₁ = 0.1176 eV/nm, µ =  273.0 cm²/Vs
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  a_z = 0.25 nm: Γ₁ = 0.1378 eV/nm, µ =  199.2 cm²/Vs
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  a_z = 0.05 nm: Γ₁ = 0.1448 eV/nm, µ =  180.4 cm²/Vs
   continuum: √2 × 2E₁/t = 0.1451 eV/nm
 OPENNEMO_ROUGHNESS_COUPLING unset -&gt; field
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hard_walls_t2_az0.5_d0.5: L = 20 nm, 19 iterations, 4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hard_walls_t2_az0.5_d0.5: L = 20 nm, 19 iterations, 3 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hard_walls_t2_az0.5_d0.5: L = 30 nm, 28 iterations, 7 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hard_walls_t2_az0.5_d0.5: L = 30 nm, 28 iterations, 6 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>one_subband_t2_az0.25_d0.5: L = 20 nm, 20 iterations, 2 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>one_subband_t2_az0.25_d0.5: L = 20 nm, 20 iterations, 1 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>one_subband_t2_az0.25_d0.5: L = 30 nm, 30 iterations, 3 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>one_subband_t2_az0.25_d0.5: L = 30 nm, 30 iterations, 2 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(18 s; the 0.25 nm film, 2.5 min, from the study's stored run)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(13 s; the 0.25 nm film, 2.5 min, from the study's stored run)
 run                            ħ/τ (k_BT)  KG (cm²/Vs)     SCBA   ratio  white-noise band
 hard_walls_t2_az0.5_d0.5             0.86        273.5    288.9   1.056             1.137
 one_subband_t2_az0.25_d0.5           1.18        199.3    240.2   1.205             1.188
@@ -1720,7 +1733,8 @@ hard_walls_t2_az0.25_d0.5            1.18        199.3    116.0   0.582         
 </div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">field</span></code> coupling finds no roughness in a flat-band film, so the hard-wall element is the one to
-compare with: <code class="docutils literal notranslate"><span class="pre">field</span></code> stays the default because every inversion-layer result used it, and there it is
+compare with (the first lines use the default <code class="docutils literal notranslate"><span class="pre">intersubband=&quot;auto&quot;</span></code>, so the walls also scatter between
+the subbands: 273.0 against the table’s 273.5 within each, below): <code class="docutils literal notranslate"><span class="pre">field</span></code> stays the default because every inversion-layer result used it, and there it is
 Prange and Nee’s element. The three runs (20–30 nm channels, Δ = 0.5 nm, a Gaussian Λ = 1 nm) separate
 the two ways the SCBA leaves the golden rule:</p>
 <ul class="simple">
@@ -1731,7 +1745,7 @@ The excess is the broadening (states spread over ħ/τ put weight at low energy,
 largest), and it goes to zero with ħ/τ.</p></li>
 <li><p><strong>The film’s other subbands.</strong> The film itself is below its lowest subband: 1.06 on a 0.5 nm z grid
 and 0.58 on a 0.25 nm one, while the golden rule’s own element converges with the grid (273, 199 and
-181 cm²/Vs at a_z = 0.5, 0.25 and 0.05 nm, Γ₁ then within 0.2 % of the continuum’s 2E₁/t per wall). The hard-wall potential δV = Δ t_z/a_z sits on the end layer,
+180 cm²/Vs at a_z = 0.5, 0.25 and 0.05 nm, Γ₁ then within 0.2 % of the continuum’s 2E₁/t per wall). The hard-wall potential δV = Δ t_z/a_z sits on the end layer,
 as large as the hopping once Δ ≥ a_z: the golden rule keeps it to first order, the SCBA iterates it
 through every subband, whose amplitude on the end layer grows with its index. In the study the loss
 against the lowest subband falls as Δ² on the 0.5 nm grid (7.5 % at Δ = 0.5 nm, 2.2 % at 0.25 nm),
@@ -1749,8 +1763,9 @@ The dopants’ potential varies across the film, so they also scatter between su
 thickens the second subband comes down to within k_BT of the first. <code class="docutils literal notranslate"><span class="pre">intersubband=</span></code>
 (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_KG_INTERSUBBAND</span></code>) chooses:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">none</span></code> (the default, every earlier result): the Coulomb rate within each subband, exact for one;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">coulomb</span></code>: the impurities between every pair of subbands of a valley set too. At each energy the vector
+<li><p><code class="docutils literal notranslate"><span class="pre">none</span></code> (every result before 2026-10-28): the Coulomb rate within each subband, exact for one;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">coulomb</span></code> (what the default <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes with <code class="docutils literal notranslate"><span class="pre">impurity_planes</span></code> since 2026-11-13, on Kane subbands too):
+the impurities between every pair of subbands of a valley set too. At each energy the vector
 mean free paths λ_j = v_j τ_j of the open subbands solve the elastic multi-subband Boltzmann equation
 exactly, v_j = Σ_l (A_jl λ_j − B_jl λ_l), with A_jl and B_jl the angle integrals of the pair’s
 scattering weight W_jl(q) and of W_jl cos θ (the other rates enter the diagonal).</p></li>
@@ -1758,7 +1773,7 @@ scattering weight W_jl(q) and of W_jl cos θ (the other rates enter the diagonal
 <p>The SCBA runs are the study’s stored ones; only the golden rule is recomputed.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'film'</span><span class="si">:</span><span class="s2">&gt;5s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'E2 - E1'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'KG none'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'coulomb'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'SCBA'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'ratio none'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'coulomb'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'band at hbar/tau_out'</span><span class="si">:</span><span class="s2">&gt;21s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'film'</span><span class="si">:</span><span class="s2">&gt;5s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'E2 - E1'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'KG none'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'coulomb'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'auto'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'SCBA'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'ratio none'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'coulomb'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'band at hbar/tau_out'</span><span class="si">:</span><span class="s2">&gt;21s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
     <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"impurities_t</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_az0.5"</span>
     <span class="n">p_t</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">settings</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
@@ -1769,39 +1784,43 @@ scattering weight W_jl(q) and of W_jl cos θ (the other rates enter the diagonal
     <span class="n">coul_t</span> <span class="o">=</span> <span class="n">mb</span><span class="o">.</span><span class="n">Coulomb2D</span><span class="p">(</span><span class="n">p_t</span><span class="p">[</span><span class="s2">"density"</span><span class="p">]</span> <span class="o">*</span> <span class="n">s_t</span><span class="o">.</span><span class="n">az</span> <span class="o">*</span> <span class="mf">1e-7</span><span class="p">,</span> <span class="n">study</span><span class="o">.</span><span class="n">EPS_SI</span><span class="p">,</span> <span class="n">screening_length</span><span class="o">=</span><span class="n">p_t</span><span class="p">[</span><span class="s2">"ls"</span><span class="p">])</span>
     <span class="n">mu_t</span> <span class="o">=</span> <span class="p">{</span><span class="n">mode</span><span class="p">:</span> <span class="n">mb</span><span class="o">.</span><span class="n">kubo_greenwood_mobility</span><span class="p">(</span><span class="n">sub_t</span><span class="p">,</span> <span class="n">SimpleNamespace</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">z_t</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">s_t</span><span class="o">.</span><span class="n">az</span><span class="p">),</span> <span class="n">dv2</span><span class="p">,</span> <span class="n">s_t</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span>
                                              <span class="n">study</span><span class="o">.</span><span class="n">TEMPERATURE</span><span class="p">,</span> <span class="n">parameter_set</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">coulomb</span><span class="o">=</span><span class="n">coul_t</span><span class="p">,</span> <span class="n">impurity_planes</span><span class="o">=</span><span class="n">z_t</span><span class="p">,</span>
-                                             <span class="n">intersubband</span><span class="o">=</span><span class="n">mode</span><span class="p">)[</span><span class="s2">"mobility"</span><span class="p">]</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"coulomb"</span><span class="p">)}</span>
+                                             <span class="n">intersubband</span><span class="o">=</span><span class="n">mode</span><span class="p">)[</span><span class="s2">"mobility"</span><span class="p">]</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"coulomb"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>  <span class="c1"># None: the default, auto</span>
     <span class="n">scba</span> <span class="o">=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"mobility"</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> nm </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">s_t</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">s_t</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">5.0f</span><span class="si">}</span><span class="s2"> meV </span><span class="si">{</span><span class="n">mu_t</span><span class="p">[</span><span class="s1">'none'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu_t</span><span class="p">[</span><span class="s1">'coulomb'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scba</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> nm </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">s_t</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">s_t</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">5.0f</span><span class="si">}</span><span class="s2"> meV </span><span class="si">{</span><span class="n">mu_t</span><span class="p">[</span><span class="s1">'none'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu_t</span><span class="p">[</span><span class="s1">'coulomb'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu_t</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span><span class="si">:</span><span class="s2">8.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scba</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> "</span>
           <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scba</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mu_t</span><span class="p">[</span><span class="s1">'none'</span><span class="p">]</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scba</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mu_t</span><span class="p">[</span><span class="s1">'coulomb'</span><span class="p">]</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">rec</span><span class="p">[</span><span class="s1">'white_noise_scba_ratio_out'</span><span class="p">]</span><span class="si">:</span><span class="s2">21.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"OPENNEMO_KG_INTERSUBBAND unset -&gt;"</span><span class="p">,</span> <span class="n">mb</span><span class="o">.</span><span class="n">intersubband_mode</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> film  E2 - E1  KG none  coulomb    SCBA ratio none  coulomb  band at hbar/tau_out
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> film  E2 - E1  KG none  coulomb     auto    SCBA ratio none  coulomb  band at hbar/tau_out
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2 nm   235 meV    218.4    218.2   310.7      1.422    1.424                 1.227
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2 nm   235 meV    218.4    218.2    218.2   310.7      1.422    1.424                 1.227
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3 nm   122 meV    237.5    230.7   319.0      1.343    1.383                 1.216
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3 nm   122 meV    237.5    230.7    230.7   319.0      1.343    1.383                 1.216
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4 nm    72 meV    272.5    240.1   327.2      1.201    1.363                 1.195
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   4 nm    72 meV    272.5    240.1    240.1   327.2      1.201    1.363                 1.195
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   6 nm    33 meV    365.4    246.8   330.8      0.905    1.341                 1.156
-OPENNEMO_KG_INTERSUBBAND unset -&gt; none
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   6 nm    33 meV    365.4    246.8    246.8   330.8      0.905    1.341                 1.156
+OPENNEMO_KG_INTERSUBBAND unset -&gt; auto
 </pre></div>
 </div>
 </div>
 </div>
 <p>Between subbands the golden rule falls by 0.1, 3, 12 and 32 % at 2, 3, 4 and 6 nm, and the SCBA’s
 ratio to it is 1.42, 1.38, 1.36 and 1.34: nearly the same at every thickness. The fall to 0.91 was the
-subband-only golden rule, and <code class="docutils literal notranslate"><span class="pre">none</span></code> stays the default because it is every earlier result’s and exact
-for one subband. What stays is 0.17–0.20 above the white-noise band at the out-scattering broadening:
-the dopants scatter forward, so they broaden the states more than their momentum rate says (the
-study’s README, finding 4).</p>
+subband-only golden rule. The default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, is <code class="docutils literal notranslate"><span class="pre">coulomb</span></code> here (the <code class="docutils literal notranslate"><span class="pre">auto</span></code> column): it puts the
+impurity planes between the subbands, and the hard walls’ roughness (below), wherever the inputs define
+their element there. On Takagi et al.’s inversion layers, whose acceptor planes fill the depletion layer,
+the planes between subbands move µ by under 0.4 % and are as close to the data or closer (the chapter-15
+benchmark, <code class="docutils literal notranslate"><span class="pre">data/intersubband_coulomb.json</span></code>); here they take the golden rule to the SCBA’s limit.
+What stays is 0.17–0.20 above the white-noise band at the out-scattering broadening: the dopants
+scatter forward, so they broaden the states more than their momentum rate says (the study’s README,
+finding 4).</p>
 </section>
 <section id="the-hard-wall-on-any-z-grid-hard-wall-vertex-subbands-opennemo-hard-wall-subbands">
 <h3>The hard wall on any z grid: <code class="docutils literal notranslate"><span class="pre">hard_wall_vertex(subbands=)</span></code> (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_HARD_WALL_SUBBANDS</span></code>)<a class="headerlink" href="#the-hard-wall-on-any-z-grid-hard-wall-vertex-subbands-opennemo-hard-wall-subbands" title="Link to this heading">#</a></h3>
@@ -1937,7 +1956,16 @@ the subbands the golden rule has; <code class="docutils literal notranslate"><sp
 <code class="docutils literal notranslate"><span class="pre">OPENNEMO_KG_INTERSUBBAND</span></code>) puts the hard-wall roughness into the elastic multi-subband system above,
 with Prange and Nee’s element between two subbands, (t_z/a_z) ψ_j,w ψ_l,w at each wall; it needs
 <code class="docutils literal notranslate"><span class="pre">roughness_coupling=&quot;hard_walls&quot;</span></code> (the field form’s off-diagonal ⟨ψ_j|∂U/∂z|ψ_l⟩ is not the
-wall’s).</p>
+wall’s). <code class="docutils literal notranslate"><span class="pre">auto</span></code>, the default, is <code class="docutils literal notranslate"><span class="pre">roughness</span></code> wherever that element exists (the hard walls, parabolic
+subbands), <code class="docutils literal notranslate"><span class="pre">coulomb_and_roughness</span></code> beside impurity planes, and leaves the inversion layers’ <code class="docutils literal notranslate"><span class="pre">field</span></code>
+roughness within each subband.</p>
+<p>Which golden rule the SCBA goes to is asked of a 4 nm film whose three lowest subbands are open
+(E₂ − E₁ = 72, E₃ − E₁ = 180 meV, Λ = 1 nm). The NEGF runs of the study (channels to 600 nm,
+an 80 nm supercell across) and the same SCBA in k space on the three subbands, <code class="docutils literal notranslate"><span class="pre">study.subband_scba_conduction</span></code>:
+parabolic subbands, Σ(E, k) = s(E, k) P with P = Σ_w u_w u_wᵀ of the two walls’ vertices (u_w the
+subbands’ amplitudes on the wall’s end site), the Hermitian part left out as in the runs, and Středa’s
+σ with the ladder vertex. <code class="docutils literal notranslate"><span class="pre">study.transverse_grid_conduction</span></code> is the same on the runs’ own lattice
+bands and k_y.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the roughness between subbands in the golden rule: intersubband="roughness" (hard walls)</span>
@@ -1956,6 +1984,36 @@ wall’s).</p>
       <span class="sa">f</span><span class="s2">"SCBA </span><span class="si">{</span><span class="n">r4</span><span class="p">[</span><span class="s1">'pairs'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">'mobility'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">r4</span><span class="p">[</span><span class="s1">'pairs'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">'ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> of the latter, "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r4</span><span class="p">[</span><span class="s1">'pairs'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">'mobility'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r4</span><span class="p">[</span><span class="s1">'kubo_greenwood_within_subbands'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> of the former); "</span>
       <span class="sa">f</span><span class="s2">"the white-noise band at ħ/τ = </span><span class="si">{</span><span class="n">r4</span><span class="p">[</span><span class="s1">'hbar_over_tau_eV'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">KB_T</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> k_BT: </span><span class="si">{</span><span class="n">r4</span><span class="p">[</span><span class="s1">'white_noise_scba_ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># the SCBA of the three open subbands against the golden rule, Δ = 2 → 0.1 nm: the NEGF runs and the</span>
+<span class="c1"># k-space SCBA (stored by film_scba_mobility.py --subband-model; one point recomputed below)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">data8</span> <span class="o">/</span> <span class="s2">"open_subbands_model.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">s4</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">film</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">)</span>
+<span class="n">sub4</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">subbands</span><span class="o">=</span><span class="n">s4</span><span class="o">.</span><span class="n">ez</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">subband_valley</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span> <span class="n">wavefunctions</span><span class="o">=</span><span class="n">s4</span><span class="o">.</span><span class="n">psi</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">potential</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">s4</span><span class="o">.</span><span class="n">nz</span><span class="p">))</span>
+<span class="n">z4</span> <span class="o">=</span> <span class="n">SimpleNamespace</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">s4</span><span class="o">.</span><span class="n">nz</span><span class="p">)</span> <span class="o">*</span> <span class="n">s4</span><span class="o">.</span><span class="n">az</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">s4</span><span class="o">.</span><span class="n">az</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Δ (nm)'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'KG none'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'roughness'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'auto'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2">   k-space SCBA / roughness, / none   NEGF / roughness"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"2"</span><span class="p">,</span> <span class="s2">"1.4"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0.7"</span><span class="p">,</span> <span class="s2">"0.5"</span><span class="p">,</span> <span class="s2">"0.35"</span><span class="p">,</span> <span class="s2">"0.25"</span><span class="p">,</span> <span class="s2">"0.1"</span><span class="p">):</span>
+    <span class="n">sr4</span> <span class="o">=</span> <span class="n">mb</span><span class="o">.</span><span class="n">SurfaceRoughness2D</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">correlation</span><span class="o">=</span><span class="s2">"gaussian"</span><span class="p">,</span> <span class="n">screening_wavevector</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">kw4</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">parameter_set</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">roughness</span><span class="o">=</span><span class="n">sr4</span><span class="p">,</span> <span class="n">roughness_coupling</span><span class="o">=</span><span class="s2">"hard_walls"</span><span class="p">)</span>
+    <span class="n">mu4</span> <span class="o">=</span> <span class="p">{</span><span class="n">mode</span><span class="p">:</span> <span class="n">mb</span><span class="o">.</span><span class="n">kubo_greenwood_mobility</span><span class="p">(</span><span class="n">sub4</span><span class="p">,</span> <span class="n">z4</span><span class="p">,</span> <span class="n">dv2</span><span class="p">,</span> <span class="n">s4</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">intersubband</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kw4</span><span class="p">)[</span><span class="s2">"mobility"</span><span class="p">]</span>
+           <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"roughness"</span><span class="p">)}</span>
+    <span class="n">mu4</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">]</span> <span class="o">=</span> <span class="n">mb</span><span class="o">.</span><span class="n">kubo_greenwood_mobility</span><span class="p">(</span><span class="n">sub4</span><span class="p">,</span> <span class="n">z4</span><span class="p">,</span> <span class="n">dv2</span><span class="p">,</span> <span class="n">s4</span><span class="o">.</span><span class="n">ez</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span> <span class="o">**</span><span class="n">kw4</span><span class="p">)[</span><span class="s2">"mobility"</span><span class="p">]</span>  <span class="c1"># the default</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="n">run4</span> <span class="o">=</span> <span class="n">data8</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"hard_walls_open_t4_az0.5_d</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_lam1.json"</span>  <span class="c1"># the NEGF run's own ratio, where there is one</span>
+    <span class="n">negf</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">run4</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s1">'pairs'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">'ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">run4</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu4</span><span class="p">[</span><span class="s1">'none'</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu4</span><span class="p">[</span><span class="s1">'roughness'</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu4</span><span class="p">[</span><span class="s1">'auto'</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2">   "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">20.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'ratio'</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mu4</span><span class="p">[</span><span class="s1">'roughness'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mu4</span><span class="p">[</span><span class="s1">'none'</span><span class="p">]</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">negf</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">r7</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s2">"0.7"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Δ = 0.7 nm on the runs' energies: k-space SCBA </span><span class="si">{</span><span class="n">r7</span><span class="p">[</span><span class="s1">'ratio_model_run_energies'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">; on the runs' transverse grid "</span>
+      <span class="sa">f</span><span class="s2">"(80 nm supercell) </span><span class="si">{</span><span class="n">r7</span><span class="p">[</span><span class="s1">'ratio_transverse_80'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, the NEGF on the same integral </span><span class="si">{</span><span class="n">r7</span><span class="p">[</span><span class="s1">'ratio_negf'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">; on a 320 nm supercell "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r7</span><span class="p">[</span><span class="s1">'ratio_transverse_320'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># one energy recomputed: 2 meV below E₂, where subband 2's tail already takes subband 1's electrons</span>
+<span class="n">p7</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">settings</span><span class="p">(</span><span class="s2">"hard_walls_open_t4_az0.5_d0.7_lam1"</span><span class="p">))</span>
+<span class="n">e7</span> <span class="o">=</span> <span class="n">r7</span><span class="p">[</span><span class="s2">"run_energies"</span><span class="p">][</span><span class="mi">10</span><span class="p">]</span>
+<span class="n">pt</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">subband_scba_conduction</span><span class="p">(</span><span class="n">s4</span><span class="p">,</span> <span class="n">p7</span><span class="p">,</span> <span class="n">e7</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">gold7</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">golden_rule_conduction</span><span class="p">(</span><span class="n">s4</span><span class="p">,</span> <span class="n">p7</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"E − E₁ = </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e7</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> meV: M λ/W </span><span class="si">{</span><span class="n">pt</span><span class="p">[</span><span class="s1">'conduction'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> (stored </span><span class="si">{</span><span class="n">r7</span><span class="p">[</span><span class="s1">'model'</span><span class="p">][</span><span class="mi">10</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">; NEGF </span><span class="si">{</span><span class="n">r7</span><span class="p">[</span><span class="s1">'negf'</span><span class="p">][</span><span class="mi">10</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">), "</span>
+      <span class="sa">f</span><span class="s2">"golden rule </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">gold7</span><span class="p">(</span><span class="n">e7</span><span class="p">))</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">; −Im Σ_jj = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pt</span><span class="p">[</span><span class="s1">'widths'</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> meV"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1974,18 +2032,57 @@ wall’s).</p>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   6 nm    34 meV 103471.3   44681.7
 4 nm film, Δ = 2 nm, Λ = 1 nm, open subbands [  0.  72. 180.] meV: KG within subbands 753.9, between 579.3 cm²/Vs; SCBA 357.2 (0.617 of the latter, 0.474 of the former); the white-noise band at ħ/τ = 0.41 k_BT: 1.065
+Δ (nm)   KG none roughness      auto   k-space SCBA / roughness, / none   NEGF / roughness
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  2.00     753.9     579.3     579.3                  0.650   0.500             0.617
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  1.40    1538.6    1182.2    1182.2                  0.731   0.561             0.712
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  1.00    3015.6    2317.2    2317.2                  0.827   0.635             0.841
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  0.70    6154.3    4728.9    4728.9                  0.900   0.691             0.953
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  0.50   12062.5    9268.7    9268.7                  0.942   0.724                  
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  0.35   24617.4   18915.7   18915.7                  0.968   0.744                  
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  0.25   48250.0   37074.7   37074.7                  0.982   0.755                  
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  0.10  301562.5  231716.9  231716.9                  0.997   0.766                  
+Δ = 0.7 nm on the runs' energies: k-space SCBA 0.894; on the runs' transverse grid (80 nm supercell) 0.954, the NEGF on the same integral 0.951; on a 320 nm supercell 0.888
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>E − E₁ = 70.2 meV: M λ/W 32.43 (stored 32.43; NEGF 33.86), golden rule 79.65; −Im Σ_jj = [1.14 4.22 7.21] meV
 </pre></div>
 </div>
 </div>
 </div>
 <p>The intersubband roughness matters once the second subband is within a few k_BT: under 0.1 % at
-2 nm, 4.6 % at 3 nm, 21 % at 4 nm and 57 % at 6 nm (Δ = 0.5 nm, Λ = 1 nm). <code class="docutils literal notranslate"><span class="pre">none</span></code> stays the default
-(every earlier result, exact for one subband, and the Coulomb half of the option is the dopant films’),
-and the SCBA does not yet decide between the two: on the 4 nm film at Δ = 2 nm (chosen for short
-channels) the SCBA on its three open subbands is 0.62 of the intersubband golden rule, far below the
-band, because Prange–Nee’s Γ_mm ∝ m² broadens the third subband about 81 times the lowest, beyond its
-spacing. Both golden rules scale as 1/Δ², so the SCBA at smaller Δ (channels of 0.1–0.6 µm, a cluster
-run) has to approach one of them.</p>
+2 nm, 4.6 % at 3 nm, 21 % at 4 nm and 57 % at 6 nm (Δ = 0.5 nm, Λ = 1 nm). On the 4 nm film the SCBA
+goes to the golden rule with the roughness between subbands: 0.65 → 0.997 of it from Δ = 2 to 0.1 nm,
+while against the subband-only one it stays at or below 0.77. So <code class="docutils literal notranslate"><span class="pre">auto</span></code> (that is <code class="docutils literal notranslate"><span class="pre">roughness</span></code> here) is
+the default: it is the SCBA’s golden-rule limit, while the <code class="docutils literal notranslate"><span class="pre">none</span></code> golden rule is 30 % above it at
+every Δ.</p>
+<p>The SCBA approaches it slowly, 1 − µ/µ_GR ≈ Δ²[0.17 + 0.08 ln(1 nm/Δ)], and not as the white-noise
+band says (1.008 at 0.7 nm): each subband has its own broadening, −Im Σ_jj ∝ Γ_jj ∝ j² (printed above
+at 70 meV), and the SCBA gives it a Lorentzian tail below the subband’s edge where the golden
+rule has no states. Subband 1 scatters into subband 2’s tail at 3.4 times its own rate already below
+E₂ (M λ is 0.41 of the golden rule’s 2 meV below the edge), and as µ ∝ 1/rate is convex this loss is
+larger than the gain from the softened step above the edge. The tails shrink as Δ², their reach only
+logarithmically.</p>
+<p>The NEGF’s 0.953 at 0.7 nm is closer to 1 than the converged SCBA (0.90) because of its transverse
+grid: the 80 nm supercell’s k_y channels open 9–14 meV apart near k_BT, twenty times the lowest
+subband’s broadening (0.5 meV), and the k-space SCBA on exactly that grid reproduces the run (0.954),
+while on a 320 nm supercell it gives 0.888, the continuum’s value on the same energies. A run below
+ħ/τ ≈ 0.1 k_BT needs a supercell whose channel spacing near k_BT is below the broadening.</p>
 </section>
 </section>
 </section>
@@ -2030,11 +2127,11 @@ run) has to approach one of them.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../12_spin_and_magnetic_fields/index.html"
+       href="11_07_band_unfolding_and_valley_weights.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Spin and magnetic fields</p>
+        <p class="prev-next-title">Band unfolding and valley weights of disordered supercells</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -349,6 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_02_gaa_nanowire_fet.html">Gate-all-around Si nanowire FET, step by step (effective-mass mode space)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_05_wire_valleys_and_current_spectrum.html">A wire’s own valleys and its current spectrum</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -357,6 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_03_wire_tb_model_and_orbital_basis.html">Which tight-binding model for a nanowire? sp3s* against sp3d5s*, with and without spin–orbit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_04_p_type_si_nanowire.html">p-type Si nanowires: valence subbands, spin–orbit and hole transport</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_05_passivation_and_imported_structures.html">Passivation and imported (relaxed) structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_06_delta_doped_si_p_wires.html">δ-doped Si:P wires</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/index.html">Self-consistent atomistic wire FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -384,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_04_strained_inas_gaas_dot.html">Self-assembled InAs/GaAs quantum dots: strain and confinement</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_05_kp_dots_and_wires.html">k·p dots and wires: the 8-band model on 2-D and 3-D grids</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_06_two_electrons_in_a_dot.html">Two electrons in a dot: configuration interaction on tight-binding states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_07_axisymmetric_dots.html">Rotationally symmetric dots in (r, z)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../07_quantum_dots/07_02_donors_in_silicon/index.html">Donors in silicon</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -464,6 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_04_alloy_scattering_born.html">Alloy scattering in the Born approximation: the potential, the rate and the self-energy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_05_random_dopants.html">Random discrete dopants: device-to-device variability of a nanowire transistor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_06_statistical_disorder.html">Statistical roughness and impurity self-energies in films and wires</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_07_band_unfolding_and_valley_weights.html">Band unfolding and valley weights of disordered supercells</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Spin and magnetic fields</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -583,11 +587,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_02_usman2009_dot.html">NEMO 3-D itself, side by side: an InAs dot under an InGaAs capping layer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_03_dot_strain_profiles.html">InAs/GaAs dot strain against NEMO 3-D’s published profiles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_04_part2_piezo_p_levels.html">NEMO 3-D’s piezoelectric chain: its sign, Part II’s P levels and Fig. 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_05_lazarenkova2004_dot_stack.html">Lazarenkova et al. 2004’s quantum-dot crystal: Fig. 2 and Table III’s QDC row</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../15_benchmarks/15_04_omen/index.html">OMEN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_01_nanowires.html">Benchmark: atomistic nanowires against OMEN</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_02_device_series.html">Benchmark: nanowire size, length and gate type against OMEN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_03_wire_leads.html">Flat leads in self-consistent sp3d5s* Si nanowire FETs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../15_benchmarks/15_05_nanohub_tools/index.html">nanoHUB tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -659,11 +665,12 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_02_kharche2007_miscut_valley_splitting.html">Valley splitting in flat and 2° miscut Si wells: open-nemo against Kharche et al. 2007</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_03_mehrotra2011_sige_alloy_scattering.html">Mehrotra 2011 and Boykin 2007: atomistic alloy scattering in SiGe and the Si₄Ge₄ superlattice</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_04_ochoa2024_p_donor_arrays.html">Ochoa 2024: phosphorus-donor arrays in silicon (open-nemo pending)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100): open-nemo against Takagi et al. 1994</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100), (110) and (111): open-nemo against Takagi et al. 1994</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_06_nardelli2026_edtb.html"># Si_n/Ge_8 valley splitting: Boykin’s sp3d5s* against Buongiorno Nardelli’s EDTB (2026)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_07_lee2011_sip_delta_layers.html"># Si:P δ-doped layers: Lee et al. 2011 (NEMO 3-D)</a></li>
 
 
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_08_fischetti2001_coupled_remote_phonons.html">Fischetti 2001 coupled remote phonons: open-nemo against Figs. 2, 3 and 7–9</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/index.html">Silicon nanowires</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -704,6 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_04_nam_koshino2017_tbg_relaxation.html">Relaxed twisted bilayer graphene: open-nemo against Nam and Koshino 2017 (erratum 2020) and Koshino and Nam 2020</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_07_ma2014_mos2_dielectric_mobility.html">Charged impurities and remote phonons in monolayer MoS₂ between dielectrics: open-nemo against Ma and Jena 2014</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -712,6 +720,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_03_hayakawa2021_inplane_mtj.html">Hayakawa 2021: nanosecond relaxation of in-plane low-barrier magnets</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_04_stochastic_mtj_measurements.html">Measured stochastic MTJs: Kobayashi 2021, Kanai 2021, Borders 2019, and the in-plane p-bits</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_05_datta_educational_spin_models.html">The Datta group’s educational spin models: polarized contacts, compact conductances, torque and precession</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_06_datta2017_lessons_spin_figures.html">Datta, <em>Lessons from Nanoelectronics</em> B (2017): the spin figures of chapters 23–24</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_09_molecular_junctions/index.html">Molecular junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -888,6 +897,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-spinorbit-channel-from-ballistic-to-diffusive-hong-sayed-and-datta-2016">A spin–orbit channel from ballistic to diffusive (Hong, Sayed and Datta 2016)</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-magnetic-contact-s-level-shift">5. A magnetic contact’s level shift</a></li>
 </ul>
             </nav>
         </div>
@@ -1444,6 +1454,72 @@ decay length and amplitude alike, from ħv and the probe broadenings alone.</p><
 </ul>
 </section>
 </section>
+<section id="a-magnetic-contact-s-level-shift">
+<h2>5. A magnetic contact’s level shift<a class="headerlink" href="#a-magnetic-contact-s-level-shift" title="Link to this heading">#</a></h2>
+<p>A probe terminal couples its sites to a reservoir through Σ = (Δ − iη)(1 + P n̂·σ). Its anti-Hermitian
+part, the broadening Γ = 2η(1 + P n̂·σ), lets electrons in and out. Its Hermitian part Δ(1 + P n̂·σ) is a
+level shift that does not: a potential Δ and an exchange field ΔP n̂·σ on the contact’s sites, which turn
+the spins passing under it without absorbing them. A wide-band reservoir has Δ = 0, and so does the
+Büttiker probe of every circuit above (<code class="docutils literal notranslate"><span class="pre">level_shift=0</span></code>, the default). A real contact does not: a
+semi-infinite chain of hopping t attached with a fraction c of its surface self-energy has
+Σ = c t e^{ika}, so Δ = c t cos ka and η = c|t| sin ka. That is how S. Datta’s <em>Lessons from
+Nanoelectronics</em> B (2017) writes its magnetic contacts (Figs. 23.9 and 23.10, c = 0.1). Below, a magnet
+(P = 0.7 ẑ) on site 5 of a 20-site chain is held at 1 V and a half-metallic probe (P = 1) on site 12 floats
+while it is turned in the x–z plane, at E = −1 eV (ka = π/3), with the contacts’ level shift and without.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ka</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">mu</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">t</span><span class="p">))</span>            <span class="c1"># E = 2t cos ka on the chain: ka = pi/3 at -1 eV</span>
+<span class="n">frac</span> <span class="o">=</span> <span class="mf">0.1</span>                              <span class="c1"># the contact: a tenth of a semi-infinite chain's surface Sigma</span>
+<span class="n">shift</span><span class="p">,</span> <span class="n">eta_c</span> <span class="o">=</span> <span class="n">frac</span> <span class="o">*</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">ka</span><span class="p">),</span> <span class="n">frac</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">ka</span><span class="p">)</span>   <span class="c1"># Sigma = frac t e^{ika} = shift - i eta_c</span>
+<span class="n">h20</span> <span class="o">=</span> <span class="n">chain</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">one_energy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">mu</span> <span class="o">-</span> <span class="mf">1e-7</span><span class="p">,</span> <span class="n">mu</span> <span class="o">+</span> <span class="mf">1e-7</span><span class="p">])</span>   <span class="c1"># with kT = 8.6 neV: the transmission at mu alone</span>
+<span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">37</span><span class="p">)</span>
+<span class="n">readings</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="n">shift</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">th</span> <span class="ow">in</span> <span class="n">angles</span><span class="p">:</span>
+        <span class="n">inj</span> <span class="o">=</span> <span class="n">scir</span><span class="o">.</span><span class="n">ProbeTerminal</span><span class="p">([</span><span class="mi">5</span><span class="p">],</span> <span class="n">eta_c</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">level_shift</span><span class="o">=</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">prb</span> <span class="o">=</span> <span class="n">scir</span><span class="o">.</span><span class="n">ProbeTerminal</span><span class="p">([</span><span class="mi">12</span><span class="p">],</span> <span class="n">eta_c</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)),</span> <span class="n">level_shift</span><span class="o">=</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">scir</span><span class="o">.</span><span class="n">spin_conductance</span><span class="p">(</span><span class="n">h20</span><span class="p">,</span> <span class="n">one_energy</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="mf">1e-4</span><span class="p">,</span> <span class="n">probes</span><span class="o">=</span><span class="p">[</span><span class="n">inj</span><span class="p">,</span> <span class="n">prb</span><span class="p">])</span>
+        <span class="n">volts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">scir</span><span class="o">.</span><span class="n">solve_circuit</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">3</span><span class="p">:</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)})</span>
+        <span class="n">v</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">volts</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">readings</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">angles</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">readings</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">OPEN_NEMO</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"open-nemo, level_shift = </span><span class="si">{</span><span class="n">shift</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> eV (the chain's Re Σ)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">angles</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">readings</span><span class="p">[</span><span class="mf">0.0</span><span class="p">],</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">CONTEXT</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"open-nemo, level_shift = 0 (wide-band contact)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"probe angle θ / π"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"probe voltage (V, magnet at 1 V)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">((</span><span class="n">shift</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"level_shift = </span><span class="si">{</span><span class="n">shift</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> eV"</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="s2">"level_shift = 0      "</span><span class="p">)):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">readings</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: parallel </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, antiparallel </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="mi">18</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, swing </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="mi">18</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"at 90 deg </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> vs 270 deg </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="mi">27</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"largest difference between the two: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">readings</span><span class="p">[</span><span class="n">shift</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">readings</span><span class="p">[</span><span class="mf">0.0</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> V"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>level_shift = -0.0500 eV: parallel 0.11448, antiparallel 0.05947, swing 0.05501, at 90 deg 0.08703 vs 270 deg 0.08703
+level_shift = 0      : parallel 0.11341, antiparallel 0.05971, swing 0.05370, at 90 deg 0.08699 vs 270 deg 0.08699
+largest difference between the two: 1.07e-03 V
+</pre></div>
+</div>
+<img alt="../../_images/686ac8bcc80836b4107c7f8fee8644d2e627924ed9d41de83406f3d2bcc8bb07.png" src="../../_images/686ac8bcc80836b4107c7f8fee8644d2e627924ed9d41de83406f3d2bcc8bb07.png" />
+</div>
+</div>
+<p>The probe reads the injected spin potential as µ + P·µ_S, nearly a cosine of the angle between the two
+magnets, in both cases. The level shift moves the readings by up to the difference printed: its exchange
+field ΔP n̂·σ turns the spins it does not absorb, and its potential Δ reflects part of the wave, so the
+spin potential under the probe is not the one the bare broadenings give. For the contacts of
+<em>Lessons</em> B the shift is what reproduces the printed figure: its Fig. 23.9 to within one pixel
+(1.4 × 10⁻⁴), where Γ alone is 1.2 × 10⁻³ off (<a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_06_datta2017_lessons_spin_figures.html"><span class="std std-doc">benchmark 15_08_08_06</span></a>).</p>
+<p><strong>Why the default is 0.</strong> A probe terminal is a reservoir, not a lead: the spin-potential Büttiker probes
+of sections 2 and 4 stand for scattering inside the channel, and the non-local valve’s contacts for
+tunnel junctions whose level shift the circuit does not know. For those, Γ alone is the model (and it
+leaves every earlier result of this notebook unchanged); a Δ would be a guess. When a contact <em>is</em> a
+known lead, its Re Σ at the energy is the level shift to pass, as above: <code class="docutils literal notranslate"><span class="pre">tests/test_spincircuit.py</span></code>
+checks that it acts exactly as the potential Δ plus the exchange field ΔP n̂ on the contact’s site.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1520,6 +1596,7 @@ decay length and amplitude alike, from ħv and the probe broadenings alone.</p><
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-spinorbit-channel-from-ballistic-to-diffusive-hong-sayed-and-datta-2016">A spin–orbit channel from ballistic to diffusive (Hong, Sayed and Datta 2016)</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-magnetic-contact-s-level-shift">5. A magnetic contact’s level shift</a></li>
 </ul>
   </nav></div>
 

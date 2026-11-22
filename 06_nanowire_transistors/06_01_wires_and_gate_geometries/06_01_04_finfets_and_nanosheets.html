@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Atomistic wire band structures" href="../06_02_atomistic_wire_bands/index.html" />
+    <link rel="next" title="A wire’s own valleys and its current spectrum" href="06_01_05_wire_valleys_and_current_spectrum.html" />
     <link rel="prev" title="Nanowire FETs: gate geometry, diameter and gate length" href="06_01_03_gate_geometry_and_scaling.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -347,6 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="06_01_02_gaa_nanowire_fet.html">Gate-all-around Si nanowire FET, step by step (effective-mass mode space)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">FinFETs and nanosheets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06_01_05_wire_valleys_and_current_spectrum.html">A wire’s own valleys and its current spectrum</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -355,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../06_02_atomistic_wire_bands/06_02_03_wire_tb_model_and_orbital_basis.html">Which tight-binding model for a nanowire? sp3s* against sp3d5s*, with and without spin–orbit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_02_atomistic_wire_bands/06_02_04_p_type_si_nanowire.html">p-type Si nanowires: valence subbands, spin–orbit and hole transport</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_02_atomistic_wire_bands/06_02_05_passivation_and_imported_structures.html">Passivation and imported (relaxed) structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_02_atomistic_wire_bands/06_02_06_delta_doped_si_p_wires.html">δ-doped Si:P wires</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_03_self_consistent_atomistic_fets/index.html">Self-consistent atomistic wire FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -382,6 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_04_strained_inas_gaas_dot.html">Self-assembled InAs/GaAs quantum dots: strain and confinement</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_05_kp_dots_and_wires.html">k·p dots and wires: the 8-band model on 2-D and 3-D grids</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_06_two_electrons_in_a_dot.html">Two electrons in a dot: configuration interaction on tight-binding states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_07_axisymmetric_dots.html">Rotationally symmetric dots in (r, z)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../07_quantum_dots/07_02_donors_in_silicon/index.html">Donors in silicon</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -462,6 +465,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_04_alloy_scattering_born.html">Alloy scattering in the Born approximation: the potential, the rate and the self-energy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_05_random_dopants.html">Random discrete dopants: device-to-device variability of a nanowire transistor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_06_statistical_disorder.html">Statistical roughness and impurity self-energies in films and wires</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_07_band_unfolding_and_valley_weights.html">Band unfolding and valley weights of disordered supercells</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../12_spin_and_magnetic_fields/index.html">Spin and magnetic fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -581,11 +585,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_02_usman2009_dot.html">NEMO 3-D itself, side by side: an InAs dot under an InGaAs capping layer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_03_dot_strain_profiles.html">InAs/GaAs dot strain against NEMO 3-D’s published profiles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_04_part2_piezo_p_levels.html">NEMO 3-D’s piezoelectric chain: its sign, Part II’s P levels and Fig. 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_05_lazarenkova2004_dot_stack.html">Lazarenkova et al. 2004’s quantum-dot crystal: Fig. 2 and Table III’s QDC row</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../15_benchmarks/15_04_omen/index.html">OMEN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_01_nanowires.html">Benchmark: atomistic nanowires against OMEN</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_02_device_series.html">Benchmark: nanowire size, length and gate type against OMEN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_03_wire_leads.html">Flat leads in self-consistent sp3d5s* Si nanowire FETs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../15_benchmarks/15_05_nanohub_tools/index.html">nanoHUB tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -657,11 +663,12 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_02_kharche2007_miscut_valley_splitting.html">Valley splitting in flat and 2° miscut Si wells: open-nemo against Kharche et al. 2007</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_03_mehrotra2011_sige_alloy_scattering.html">Mehrotra 2011 and Boykin 2007: atomistic alloy scattering in SiGe and the Si₄Ge₄ superlattice</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_04_ochoa2024_p_donor_arrays.html">Ochoa 2024: phosphorus-donor arrays in silicon (open-nemo pending)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100): open-nemo against Takagi et al. 1994</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100), (110) and (111): open-nemo against Takagi et al. 1994</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_06_nardelli2026_edtb.html"># Si_n/Ge_8 valley splitting: Boykin’s sp3d5s* against Buongiorno Nardelli’s EDTB (2026)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_07_lee2011_sip_delta_layers.html"># Si:P δ-doped layers: Lee et al. 2011 (NEMO 3-D)</a></li>
 
 
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_08_fischetti2001_coupled_remote_phonons.html">Fischetti 2001 coupled remote phonons: open-nemo against Figs. 2, 3 and 7–9</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/index.html">Silicon nanowires</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -702,6 +709,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_04_nam_koshino2017_tbg_relaxation.html">Relaxed twisted bilayer graphene: open-nemo against Nam and Koshino 2017 (erratum 2020) and Koshino and Nam 2020</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_07_ma2014_mos2_dielectric_mobility.html">Charged impurities and remote phonons in monolayer MoS₂ between dielectrics: open-nemo against Ma and Jena 2014</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -710,6 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_03_hayakawa2021_inplane_mtj.html">Hayakawa 2021: nanosecond relaxation of in-plane low-barrier magnets</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_04_stochastic_mtj_measurements.html">Measured stochastic MTJs: Kobayashi 2021, Kanai 2021, Borders 2019, and the in-plane p-bits</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_05_datta_educational_spin_models.html">The Datta group’s educational spin models: polarized contacts, compact conductances, torque and precession</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_06_datta2017_lessons_spin_figures.html">Datta, <em>Lessons from Nanoelectronics</em> B (2017): the spin figures of chapters 23–24</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_09_molecular_junctions/index.html">Molecular junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1080,13 +1089,13 @@ keeps, with the pairs it kept (their places in the list, from 0).</p>
                       pairs 0, 1, 2 (meV)     share   pairs     share   pairs     share   pairs     share   pairs
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire [100]       415.8  415.8  609.1   100.0%   (0, 1)   100.0%   (0, 1)    50.0%     (0,)    50.0%     (0,)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire [100]       412.7  412.7  604.8   100.0%   (0, 1)   100.0%   (0, 1)    50.0%     (0,)    50.0%     (0,)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire [110]       538.5  538.5  415.8     1.7%   (0, 1)    99.1%   (0, 2)     0.9%     (0,)    98.3%     (2,)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire [110]       534.9  534.9  412.7     1.7%   (0, 1)    99.1%   (0, 2)     0.9%     (0,)    98.3%     (2,)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire [111]       505.5  505.5  505.5    66.7%   (0, 1)    66.7%   (0, 1)    33.3%     (0,)    33.3%     (0,)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire [111]       502.1  502.1  502.1    66.7%   (0, 1)    66.7%   (0, 1)    33.3%     (0,)    33.3%     (0,)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4 × 8 nm fin [110]     86.7   86.7   95.5    63.9%   (0, 1)    63.9%   (0, 1)    32.0%     (0,)    32.0%     (0,)
@@ -1098,7 +1107,7 @@ keeps, with the pairs it kept (their places in the list, from 0).</p>
 </div>
 </div>
 <p>Two pairs by axis are right only on the [100] wire, where the list’s order happens to be the
-energy order. On the [110] wire they are the upper two, 123 meV above the ground pair that is
+energy order. On the [110] wire they are the upper two, 122 meV above the ground pair that is
 left out, and hold 1.7 % of the current; by energy two pairs hold 99.1 %, and the ground pair
 alone 98.3 %. No rule helps the [111] wire (two of three equivalent pairs, 66.7 %) or the [110]
 fin, whose three pairs lie within 9 meV (63.9 %); in the same fin along [100] two pairs hold
@@ -1162,12 +1171,12 @@ that barrier, and the swing S = dV_G/d log₁₀ I_D rises above the 60 mV/dec t
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/ea3a91f1c53dea5f00758790edcac694a36989f461e8649cfcf84cb876fc23f4.png" src="../../_images/ea3a91f1c53dea5f00758790edcac694a36989f461e8649cfcf84cb876fc23f4.png" />
+<img alt="../../_images/a59c9c412d8cc5cb36a44d71a413f7c0f84c2d9ea6d34b11951077999a444696.png" src="../../_images/a59c9c412d8cc5cb36a44d71a413f7c0f84c2d9ea6d34b11951077999a444696.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gate          S (mV/dec)   I_off at -0.2 V (A)   I_on at 0.5 V (μA)
-all_around          75.9             9.437e-10                31.62
-tri_gate            77.4             1.216e-09                30.98
-double              81.6             2.289e-09                28.67
-tri-gate with two pairs by axis: S = 75.6 mV/dec, I_off = 7.973e-10 A, I_on = 23.28 μA; three pairs carry 1.52× its current at -0.2 V, 1.33× at 0.5 V
+all_around          76.7             1.174e-09                31.83
+tri_gate            78.3             1.522e-09                31.19
+double              82.9             2.924e-09                28.94
+tri-gate with two pairs by axis: S = 76.2 mV/dec, I_off = 9.803e-10 A, I_on = 23.49 μA; three pairs carry 1.55× its current at -0.2 V, 1.33× at 0.5 V
 </pre></div>
 </div>
 </div>
@@ -1178,9 +1187,9 @@ raises the swing and the off-current. That is why a FinFET’s fin has to be nar
 gate length: the sidewall gates must control the middle of the fin.</p>
 <p><strong>The [001] pair.</strong> On this fin it starts 10 meV above the fourfold group (155 against 145 meV)
 and its second subband follows at 187 meV, against 278 meV. Without it (dotted) the tri-gate fin
-gives 75.6 mV/dec, 8.0 × 10⁻¹⁰ A at −0.2 V and 23.3 μA at 0.5 V: with the third pair the fin
-carries a third more current in the on-state (1.33×) and half more below threshold (1.52×), and
-its swing is 1.8 mV/dec higher (that pair’s transport mass is m_t = 0.19 m₀, the group’s 0.585 m₀).</p>
+gives 76.2 mV/dec, 9.8 × 10⁻¹⁰ A at −0.2 V and 23.5 μA at 0.5 V: with the third pair the fin
+carries a third more current in the on-state (1.33×) and half more below threshold (1.55×), and
+its swing is 2.1 mV/dec higher (that pair’s transport mass is m_t = 0.19 m₀, the group’s 0.585 m₀).</p>
 </section>
 <section id="nanosheets-current-per-width">
 <h2>5. Nanosheets: current per width<a class="headerlink" href="#nanosheets-current-per-width" title="Link to this heading">#</a></h2>
@@ -1213,16 +1222,16 @@ slope of the sweep.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/0d866688d48a156525e2a66966b530f165c51be4953c5c5ec244c9615baf8fde.png" src="../../_images/0d866688d48a156525e2a66966b530f165c51be4953c5c5ec244c9615baf8fde.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>W =    4 nm: steepest S =  71.9 mV/dec, I/W at -0.4 V = 0.000988, at 0.4 V =  6728.3 μA/μm
-W =    8 nm: steepest S =  83.8 mV/dec, I/W at -0.4 V = 0.0392, at 0.4 V =  5786.4 μA/μm
-W =   12 nm: steepest S =  90.9 mV/dec, I/W at -0.4 V = 0.131, at 0.4 V =  5467.7 μA/μm
+<img alt="../../_images/ea0eb5574777d0cbc9bf6e6bbebe1046065965f90d6ff218b688fdc0016e063e.png" src="../../_images/ea0eb5574777d0cbc9bf6e6bbebe1046065965f90d6ff218b688fdc0016e063e.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>W =    4 nm: steepest S =  72.6 mV/dec, I/W at -0.4 V = 0.00133, at 0.4 V =  6811.1 μA/μm
+W =    8 nm: steepest S =  85.5 mV/dec, I/W at -0.4 V = 0.0578, at 0.4 V =  5888.9 μA/μm
+W =   12 nm: steepest S =  93.3 mV/dec, I/W at -0.4 V = 0.199, at 0.4 V =  5575.4 μA/μm
 </pre></div>
 </div>
 </div>
 </div>
 <p>The narrow sheet is close to a square wire, and its side gates help. Its steepest swing is near
-72 mV/dec, against about 84 at 8 nm and 91 at 12 nm (where the sweep has not yet reached the
+73 mV/dec, against about 86 at 8 nm and 93 at 12 nm (where the sweep has not yet reached the
 bottom of the subthreshold region). Its off-current per width is also the lowest. In the
 on-state it carries the most current per width too: the gate’s perimeter 2(W + T) per unit
 width W is largest for the narrow sheet, so it induces more charge per width. As the sheet
@@ -1231,7 +1240,7 @@ thickness. This is the trade-off of nanosheet design: wide sheets give drive cur
 footprint, narrow ones give electrostatic control.</p>
 <p>These sheets keep the three valley pairs. The third one, along the wire, has the heavy m_l as its
 transport mass: it takes part of the charge the gate induces and moves it slowly. With the two
-lowest pairs only (<code class="docutils literal notranslate"><span class="pre">valleys=2</span></code>) the same sheets carry 7248, 6287 and 5964 μA/μm at 0.4 V, 8–9 %
+lowest pairs only (<code class="docutils literal notranslate"><span class="pre">valleys=2</span></code>) the same sheets carry 7358, 6415 and 6100 μA/μm at 0.4 V, 8–9 %
 more than with all three, and their swings differ by 0.1–0.3 mV/dec.</p>
 <p><strong>What the model leaves out.</strong> These are ballistic effective-mass devices:</p>
 <ul class="simple">
@@ -1286,11 +1295,11 @@ coupling between them;</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="../06_02_atomistic_wire_bands/index.html"
+       href="06_01_05_wire_valleys_and_current_spectrum.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Atomistic wire band structures</p>
+        <p class="prev-next-title">A wire’s own valleys and its current spectrum</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

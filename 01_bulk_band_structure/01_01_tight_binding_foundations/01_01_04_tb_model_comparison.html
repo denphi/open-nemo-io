@@ -74,6 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '01_bulk_band_structure/01_01_tight_binding_foundations/01_01_04_tb_model_comparison';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
@@ -347,6 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_02_gaa_nanowire_fet.html">Gate-all-around Si nanowire FET, step by step (effective-mass mode space)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_05_wire_valleys_and_current_spectrum.html">A wire’s own valleys and its current spectrum</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -355,6 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_03_wire_tb_model_and_orbital_basis.html">Which tight-binding model for a nanowire? sp3s* against sp3d5s*, with and without spin–orbit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_04_p_type_si_nanowire.html">p-type Si nanowires: valence subbands, spin–orbit and hole transport</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_05_passivation_and_imported_structures.html">Passivation and imported (relaxed) structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_nanowire_transistors/06_02_atomistic_wire_bands/06_02_06_delta_doped_si_p_wires.html">δ-doped Si:P wires</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_nanowire_transistors/06_03_self_consistent_atomistic_fets/index.html">Self-consistent atomistic wire FETs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -382,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_04_strained_inas_gaas_dot.html">Self-assembled InAs/GaAs quantum dots: strain and confinement</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_05_kp_dots_and_wires.html">k·p dots and wires: the 8-band model on 2-D and 3-D grids</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_06_two_electrons_in_a_dot.html">Two electrons in a dot: configuration interaction on tight-binding states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../07_quantum_dots/07_01_dot_levels_and_strain/07_01_07_axisymmetric_dots.html">Rotationally symmetric dots in (r, z)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../07_quantum_dots/07_02_donors_in_silicon/index.html">Donors in silicon</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -462,6 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_04_alloy_scattering_born.html">Alloy scattering in the Born approximation: the potential, the rate and the self-energy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_05_random_dopants.html">Random discrete dopants: device-to-device variability of a nanowire transistor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_06_statistical_disorder.html">Statistical roughness and impurity self-energies in films and wires</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../11_disorder_and_variability/11_07_band_unfolding_and_valley_weights.html">Band unfolding and valley weights of disordered supercells</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../12_spin_and_magnetic_fields/index.html">Spin and magnetic fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -581,11 +587,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_02_usman2009_dot.html">NEMO 3-D itself, side by side: an InAs dot under an InGaAs capping layer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_03_dot_strain_profiles.html">InAs/GaAs dot strain against NEMO 3-D’s published profiles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_04_part2_piezo_p_levels.html">NEMO 3-D’s piezoelectric chain: its sign, Part II’s P levels and Fig. 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_03_nemo3d/15_03_05_lazarenkova2004_dot_stack.html">Lazarenkova et al. 2004’s quantum-dot crystal: Fig. 2 and Table III’s QDC row</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../15_benchmarks/15_04_omen/index.html">OMEN</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_01_nanowires.html">Benchmark: atomistic nanowires against OMEN</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_02_device_series.html">Benchmark: nanowire size, length and gate type against OMEN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../15_benchmarks/15_04_omen/15_04_03_wire_leads.html">Flat leads in self-consistent sp3d5s* Si nanowire FETs</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../15_benchmarks/15_05_nanohub_tools/index.html">nanoHUB tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -657,11 +665,12 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_02_kharche2007_miscut_valley_splitting.html">Valley splitting in flat and 2° miscut Si wells: open-nemo against Kharche et al. 2007</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_03_mehrotra2011_sige_alloy_scattering.html">Mehrotra 2011 and Boykin 2007: atomistic alloy scattering in SiGe and the Si₄Ge₄ superlattice</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_04_ochoa2024_p_donor_arrays.html">Ochoa 2024: phosphorus-donor arrays in silicon (open-nemo pending)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100): open-nemo against Takagi et al. 1994</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_05_takagi1994_universal_mobility.html">The universal inversion-layer mobility of Si (100), (110) and (111): open-nemo against Takagi et al. 1994</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_06_nardelli2026_edtb.html"># Si_n/Ge_8 valley splitting: Boykin’s sp3d5s* against Buongiorno Nardelli’s EDTB (2026)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_07_lee2011_sip_delta_layers.html"># Si:P δ-doped layers: Lee et al. 2011 (NEMO 3-D)</a></li>
 
 
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/15_08_04_08_fischetti2001_coupled_remote_phonons.html">Fischetti 2001 coupled remote phonons: open-nemo against Figs. 2, 3 and 7–9</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_05_silicon_nanowires/index.html">Silicon nanowires</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -702,6 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_04_nam_koshino2017_tbg_relaxation.html">Relaxed twisted bilayer graphene: open-nemo against Nam and Koshino 2017 (erratum 2020) and Koshino and Nam 2020</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_07_ma2014_mos2_dielectric_mobility.html">Charged impurities and remote phonons in monolayer MoS₂ between dielectrics: open-nemo against Ma and Jena 2014</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -710,6 +720,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_03_hayakawa2021_inplane_mtj.html">Hayakawa 2021: nanosecond relaxation of in-plane low-barrier magnets</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_04_stochastic_mtj_measurements.html">Measured stochastic MTJs: Kobayashi 2021, Kanai 2021, Borders 2019, and the in-plane p-bits</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_05_datta_educational_spin_models.html">The Datta group’s educational spin models: polarized contacts, compact conductances, torque and precession</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/15_08_08_06_datta2017_lessons_spin_figures.html">Datta, <em>Lessons from Nanoelectronics</em> B (2017): the spin figures of chapters 23–24</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_09_molecular_junctions/index.html">Molecular junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -892,6 +903,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-which-atoms-are-neighbours-the-shells-of-a-strained-metal">8b. Which atoms are neighbours: the shells of a strained metal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-the-on-site-block-of-the-metal-atom-bonded-to-the-semiconductor">8c. The on-site block of the metal atom bonded to the semiconductor</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-counting-a-metal-s-conducting-modes">8d. Counting a metal’s conducting modes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e-a-111-contact-which-metal-atoms-are-interface-atoms">8e. A (111) contact: which metal atoms are interface atoms</a></li>
 </ul>
 </li>
 </ul>
@@ -1276,6 +1288,49 @@ every Si device. The plot shows the band near the Δ minimum along [100], transp
 </div>
 <p>Across the valley, sp3d5s* follows the experimental 0.19 m₀ parabola, while both sp3s* sets are
 five to nine times too heavy. Along the valley, all models are within 45 %.</p>
+<p><strong>Second neighbours instead of d orbitals.</strong> The sp3s* model’s limit is its nearest-neighbour
+couplings, not its five orbitals. Klimeck, Bowen, Boykin, Salazar-Lazaro, Cwik and Stoica (Superlattices
+Microstruct. 27, 77 (2000)) fitted Si with a genetic algorithm twice. With nearest neighbours only, no set
+gave the electron and the hole masses together; the hole-weighted set is the “sp3s* (Klimeck)” row
+above. With the twelve second neighbours of each atom (three-center integrals,
+<code class="docutils literal notranslate"><span class="pre">opennemo.models.second_neighbor</span></code>), one set fits them all: <code class="docutils literal notranslate"><span class="pre">klimeck2000_si_sp3s</span></code>’s <code class="docutils literal notranslate"><span class="pre">Si</span></code>. Below, its Si
+row in the units of the table above, next to the nearest-neighbour sets of the same paper.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SECOND</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sp3s*+SO, 2NN"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"klimeck2000_si_sp3s"</span><span class="p">,</span> <span class="s2">"Si"</span><span class="p">),</span>
+          <span class="s2">"sp3s*+SO, NN (holes)"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"klimeck2000_si_sp3s"</span><span class="p">,</span> <span class="s2">"Si_nearest_neighbor_holes"</span><span class="p">),</span>
+          <span class="s2">"sp3s*+SO, NN (electrons)"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"klimeck2000_si_sp3s"</span><span class="p">,</span> <span class="s2">"Si_nearest_neighbor_electrons"</span><span class="p">)}</span>
+<span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Eg(Δ min)"</span><span class="p">,</span> <span class="s2">"Δso"</span><span class="p">,</span> <span class="s2">"ml(Δ)"</span><span class="p">,</span> <span class="s2">"mt(Δ)"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Si'</span><span class="si">:</span><span class="s2">26s</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Δ min (2π/a)'</span><span class="si">:</span><span class="s2">&gt;14s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'reference'</span><span class="si">:</span><span class="s2">26s</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">REFERENCE</span><span class="p">[</span><span class="s1">'Si'</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;11.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">0.85</span><span class="si">:</span><span class="s2">&gt;14.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">pfile</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">in</span> <span class="n">SECOND</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">properties</span><span class="p">(</span><span class="n">pfile</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">mat</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">hamiltonian</span><span class="p">(</span><span class="n">pfile</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">mat</span><span class="o">.</span><span class="n">lattice_constant</span>
+    <span class="n">x0</span> <span class="o">=</span> <span class="n">minimize_scalar</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">band</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">t</span> <span class="o">*</span> <span class="n">g</span><span class="p">]),</span> <span class="mi">4</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"bounded"</span><span class="p">,</span>
+                         <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"xatol"</span><span class="p">:</span> <span class="mf">1e-9</span><span class="p">})</span><span class="o">.</span><span class="n">x</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">26s</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;11.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x0</span><span class="si">:</span><span class="s2">&gt;14.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si                          Eg(Δ min)        Δso      ml(Δ)      mt(Δ)  Δ min (2π/a)
+reference                       1.170      0.044      0.916      0.190         0.850
+sp3s*+SO, 2NN                   1.129      0.045      0.915      0.191         0.758
+sp3s*+SO, NN (holes)            1.118      0.045      0.531      1.056         0.643
+sp3s*+SO, NN (electrons)        1.133      0.045      0.904      0.297         0.597
+</pre></div>
+</div>
+</div>
+</div>
+<p>With second neighbours the five-orbital model reaches the measured Δ masses: m_l 0.915 and m_t 0.191
+against 0.916 and 0.190, closer than sp3d5s* (0.891, 0.201). The valley sits at 0.758 of Γ–X, the
+paper’s target of 0.75, not the 0.85 of experiment. The nearest-neighbour fits of the same paper show
+the trade-off. Weighted to the holes, the set keeps a transverse mass of 1.06. Weighted to the
+electrons, it lightens m_t to 0.297 only by pulling the valley in to 0.597 and raising V_xy to 23 eV,
+which makes its hole masses about 0.03 <span class="math notranslate nohighlight">\(m_0\)</span> (<code class="docutils literal notranslate"><span class="pre">tests/test_second_neighbor_sp3s.py</span></code>). The second-neighbour
+model is the cheaper fix for bulk Si: the Bloch H(k) stays 20 × 20 instead of 40 × 40. Its couplings
+have no strain law, though, so strained devices still need sp3d5s*.</p>
 <p><strong>Validation.</strong> The three <code class="docutils literal notranslate"><span class="pre">nemo5_*</span></code> parameter files give the reference bulk bands for all 28
 (material, model) cases to 6 × 10⁻⁹ eV: <code class="docutils literal notranslate"><span class="pre">15_benchmarks/nemo5/tb_parameter_sets</span></code>.</p>
 </section>
@@ -1337,7 +1392,9 @@ alloys, the nitrides and 2-D materials (a warning says why).</p>
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si        0      1.1695      1.1656      1.1240   -0.1219      -0.0455        (indirect)
-Ge        0      0.7446      0.7355      0.6643   -0.1596      -0.0803        (indirect)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ge        0      0.7446      0.7355      0.6643   -0.1596      -0.0803        (indirect)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AlAs      0      2.2229      2.2161      2.1470   -0.2142      -0.0759        (indirect)
@@ -1417,12 +1474,14 @@ Hamiltonian, nothing extra.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           off   varshni  measured   n_i too small by (off)  build (s)
-GaAs    1.5190    1.4224     1.424                      6.3      0.091
+GaAs    1.5190    1.4224     1.424                      6.3      0.101
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si      1.1695    1.1240     1.120                      2.6      0.019
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si      1.1695    1.1240     1.120                      2.6      0.023
 with off, the build warns: the tight-binding parameters of Si (jancu1998_sp3d5s) are a 0 K fit: its gap is the 0 K one (1.170 eV by the Varshni law of thurmond1975_varshni), but the device is at 300 K, where it is 1.125 eV (45 meV smaller)
-OPENNEMO_TB_TEMPERATURE_SHIFT=varshni against the keyword: largest difference at Γ 0.0e+00 eV; Γ gap 1.4224 eV
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>OPENNEMO_TB_TEMPERATURE_SHIFT=varshni against the keyword: largest difference at Γ 0.0e+00 eV; Γ gap 1.4224 eV
 </pre></div>
 </div>
 </div>
@@ -1589,7 +1648,9 @@ replaces λ by a pair of the cation’s integrals that also puts L on its law (4
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>       m_e 0 K  varshni    fixed k·p (300 K)       λ  m_lh 0 K → fixed   L shift varshni / fixed / law (meV)
 GaAs    0.0669   0.0627   0.0669      0.0670  0.9688   0.0860 → 0.0860             -47 /  -81 / -108
 InAs    0.0235   0.0203   0.0235      0.0260  0.9282   0.0289 → 0.0286             -30 /  -73 /  -63
-InSb    0.0119   0.0090   0.0119      0.0135  0.8693   0.0131 → 0.0128             -29 /  -87 /    0
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>InSb    0.0119   0.0090   0.0119      0.0135  0.8693   0.0131 → 0.0128             -29 /  -87 /    0
 </pre></div>
 </div>
 </div>
@@ -1658,26 +1719,22 @@ integral (Ge has one species, so its rows act on both atoms).</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>GaAs (jancu1998_sp3d5s): per 10 meV of on-site energy or per 1 % of an integral
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>lever                       ΔΓ      ΔX      ΔL (meV)      m_Γ   m_l(X)   m_t(X)   m_l(L)   m_t(L) (%)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>s, s* on-site (both)    +10.00   +0.54   +4.88          +0.66    -0.32    -0.00    +0.02    +0.16
+lever                       ΔΓ      ΔX      ΔL (meV)      m_Γ   m_l(X)   m_t(X)   m_l(L)   m_t(L) (%)
+s, s* on-site (both)    +10.00   +0.54   +4.88          +0.66    -0.32    -0.00    +0.02    +0.16
 As e_g on-site           -0.00   +3.25   +0.00          -0.00    +1.38    +0.04    +0.00    -0.00
 Ga e_g on-site           -0.00   +0.00   +0.00          -0.00    -0.74    -0.00    -0.00    -0.00
 As s–p σ                 +0.00  +13.22  +18.50          -0.57    +4.90    +0.01    +1.35    +0.32
 As s–d σ                 +0.00   -8.56   -7.97          -0.40    -3.31    -0.08    -0.71    -0.35
 Ga s–p σ                 +0.00   +0.00  +24.51          -1.03    -7.73    -0.01    +1.58    +0.14
-Ga s–d σ                 +0.00   +0.00  -15.75          -0.29    +8.26    +0.01    -1.54    -0.56
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ga s–d σ                 +0.00   +0.00  -15.75          -0.29    +8.26    +0.01    -1.54    -0.56
 
 Ge (jancu1998_sp3d5s): per 10 meV of on-site energy or per 1 % of an integral
 lever                       ΔΓ      ΔX      ΔL (meV)      m_Γ   m_l(X)   m_t(X)   m_l(L)   m_t(L) (%)
 s, s* on-site (both)    +10.00   +1.18   +5.06          +1.08    +0.00    +0.01    +0.03    +0.24
 e_g on-site              +0.00   +2.52   +0.00          -0.00    +0.04    +0.02    +0.00    -0.00
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>all s–p σ                +0.00  +22.95  +46.59          -1.58    +0.35    +0.24    +3.04    +1.36
+all s–p σ                +0.00  +22.95  +46.59          -1.58    +0.35    +0.24    +3.04    +1.36
 all s–d σ                +0.00  -16.04  -25.67          -0.88    -0.47    -0.28    -2.20    -1.47
 </pre></div>
 </div>
@@ -1794,28 +1851,31 @@ laws                        -97    -82   -108 |
 varshni, minimum            -97     -5    -47 |   -6.30   +3.24   -0.20   -1.53                     0.00
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>varshni, all_valleys        -97    -82   -108 |   -6.30   +3.24   -5.31   -3.12                     0.09
-fixed, gamma_minimum        -97      8    -81 |   +0.00   +9.75   -0.76   -0.32           G_m       0.00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>varshni, all_valleys        -97    -82   -108 |   -6.30   +3.24   -5.31   -3.12                     0.10
+fixed, gamma_minimum        -97      8    -81 |   -0.00   +9.75   -0.76   -0.32           G_m       0.00
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fixed, every_minimum        -97    -82   -108 |   -0.00   -0.00   -1.63   +0.07      G_m,X_ml       0.26
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fixed, every_minimum        -97    -82   -108 |   -0.00   -0.00   -1.63   +0.07      G_m,X_ml       0.30
 
 Si, jancu1998_sp3d5s, 0 → 300 K   edge shifts (meV) | mass changes (%)
                               Γ      X      L |    X_mt    X_ml    L_mt          held  build (s)
 laws                          —    -45    -62 |
-varshni, minimum             -0    -45    -73 |   -0.38   -0.64   -2.55                     0.00
+varshni, minimum              0    -45    -73 |   -0.38   -0.64   -2.55                     0.00
 varshni, all_valleys         -0    -45    -62 |   -0.38   -0.64   -2.55                     0.02
-fixed, gamma_minimum         -0    -45    -73 |   -0.38   -0.64   -2.55                     0.00 (warned)
-fixed, every_minimum         -0    -45    -62 |   -0.00   +0.00   +0.53     X_mt,X_ml       0.14
+fixed, gamma_minimum          0    -45    -73 |   -0.38   -0.64   -2.55                     0.00 (warned)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ge, jancu1998_sp3d5s, 0 → 300 K   edge shifts (meV) | mass changes (%)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fixed, every_minimum         -0    -45    -62 |   -0.00   -0.00   +0.53     X_mt,X_ml       0.17
+
+Ge, jancu1998_sp3d5s, 0 → 300 K   edge shifts (meV) | mass changes (%)
                               Γ      X      L |    L_mt    L_ml     G_m          held  build (s)
 laws                          —      —    -80 |
 varshni, minimum           -160    -19    -80 |   -3.87   -0.53  -17.19                     0.00
 varshni, all_valleys       -160    -19    -80 |   -3.87   -0.53  -17.19                     0.02
 fixed, gamma_minimum       -160    -19    -80 |   -3.87   -0.53  -17.19                     0.00 (warned)
-fixed, every_minimum        -82    -13    -80 |   +0.00   -0.00   -0.02     L_mt,L_ml       0.12
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fixed, every_minimum        -82    -13    -80 |   +0.00   -0.00   -0.02     L_mt,L_ml       0.14
 
 OPENNEMO_TB_TEMPERATURE_VALLEYS=minimum against the keyword: largest difference 0.0e+00 eV
 OPENNEMO_TB_MASS_HOLD=gamma_minimum, Ge: mass held False (mass_hold='gamma_minimum' holds Γ minima only)
@@ -1884,9 +1944,7 @@ a heterostructure come from sets with different energy zeros. Gaps and masses do
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>       as fitted  vurgaftman2001_kpenvironment_tb   (valence-band maximum, eV)
 AlAs       3.605             -1.330    4.975
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>InAs       2.903             -0.590    5.549
+InAs       2.903             -0.590    5.549
 GaSb       3.912             -0.030    5.722
 GaSb − InAs valence offset: as fitted +1.009, Vurgaftman +0.560, Tan 2016 +0.174 eV
 GaSb − AlAs valence offset: as fitted +0.307, Vurgaftman +1.300, Tan 2016 +0.748 eV
@@ -2039,16 +2097,19 @@ Ge           printed      58    -4    21     0     L: 0.732 (measured 0.660)
 Ge              zero       0     0     0     0     L: 0.711 (measured 0.660)
 GaAs         printed       0     0     0     0     Γ: 1.410 (measured 1.422)
 GaAs            zero    -105    16   -42     1     Γ: 1.305 (measured 1.422)
-AlAs         printed      -1     1     0     0     X: 2.036 (measured 2.164)
-AlAs            zero     228   -40   120     0     X: 1.995 (measured 2.164)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AlAs         printed      -1     1     0     0     X: 2.036 (measured 2.164)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AlAs            zero     228   -40   120     0     X: 1.995 (measured 2.164)
 InAs         printed      -1     1     0     0     Γ: 0.346 (measured 0.354)
 InAs            zero      67   -13    28    -1     Γ: 0.414 (measured 0.354)
 InP          printed     -32     6   -14     0     Γ: 1.350 (measured 1.353)
 InP             zero     102   -22    46     0     Γ: 1.484 (measured 1.353)
 InP    band-edge fit       0     0     0     0     Γ: 1.382 (measured 1.353)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si, δd = 0: EnvironmentTB(delta_d='zero') against the two-centre material at Γ: 3.6e-14 eV; OPENNEMO_ENVIRONMENT_TB_DELTA_D=zero against the keyword: 0.0e+00 eV
+
+Si, δd = 0: EnvironmentTB(delta_d='zero') against the two-centre material at Γ: 3.6e-14 eV; OPENNEMO_ENVIRONMENT_TB_DELTA_D=zero against the keyword: 0.0e+00 eV
 </pre></div>
 </div>
 </div>
@@ -2154,10 +2215,10 @@ besides the alignment).</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>56 atoms; SCC DFTB: E_F 0.547 of the gap below E_C
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  branch_point: Cu shifted by +3.526 eV (E_B − E_V = 0.466 eV); E_F = +0.580 eV, 0.48 of the gap below E_C (62.5 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  branch_point: Cu shifted by +3.526 eV (E_B − E_V = 0.466 eV); E_F = +0.580 eV, 0.48 of the gap below E_C (5.9 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  none        : Cu shifted by +0.000 eV (E_B − E_V = 0.466 eV); E_F = -2.450 eV, 3.12 of the gap below E_C (39.7 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  none        : Cu shifted by +0.000 eV (E_B − E_V = 0.466 eV); E_F = -2.450 eV, 3.12 of the gap below E_C (4.2 s)
 OPENNEMO_SETB_ALIGNMENT=none: none
 </pre></div>
 </div>
@@ -2259,9 +2320,7 @@ scales alike, but its second limit lies only 2 % under the third shell.</p></li>
                       warning: MetalSETB (2NN, shells='shortest_bond'): 32 pairs lie within 2 % of the shell limit of 1.6971 nearest-neighbour dista …
   hydrostatic -10 %: 18 and 18 neighbours
   hydrostatic  +0 %: 18 and 18 neighbours
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  hydrostatic +10 %: 18 and 18 neighbours
+  hydrostatic +10 %: 18 and 18 neighbours
 OPENNEMO_SETB_SHELLS=shortest_bond: shortest_bond
 </pre></div>
 </div>
@@ -2364,28 +2423,28 @@ centre of the surface zone, DFTB’s largest channel.</p>
 set interface_onsite      s–p_z p_z–d_z² warns  E_F below E_C  Si charge  T(Γ̄), 0.95 nm   time
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN no_odd_terms          +0.00    +0.00    no           0.50      +0.03        9.40e-01   7.5s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN no_odd_terms          +0.00    +0.00    no           0.50      +0.03        9.40e-01   1.1s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN even_terms            +1.35    -0.07    no           0.52      +0.04        9.91e-01   7.3s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN even_terms            +1.35    -0.07    no           0.52      +0.04        9.91e-01   1.2s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN metal_law             +0.71    -2.41    no           0.43      -0.10        1.31e-01   7.5s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN metal_law             +0.71    -2.41    no           0.43      -0.10        1.31e-01   1.1s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN metal_neighbours      +1.35    -0.07    no           0.54      -0.02        9.93e-01   7.4s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2NN metal_neighbours      +1.35    -0.07    no           0.54      -0.02        9.93e-01   1.0s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN no_odd_terms          +0.00    +0.00    no           0.59      +0.05        3.85e-01   9.3s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN no_odd_terms          +0.00    +0.00    no           0.59      +0.05        3.85e-01   1.1s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN even_terms           -30.39   -13.79   yes           0.65      -0.19        6.05e-05   9.2s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN even_terms           -30.39   -13.79   yes           0.65      -0.19        6.05e-05   1.0s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN metal_law          +1416.06    -4.63   yes           0.61      -0.76        2.29e-09  10.0s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN metal_law          +1416.06    -4.63   yes           0.61      -0.76        2.29e-09   1.0s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN metal_neighbours     -30.39   -13.79   yes           0.63      -0.14        6.36e-05   9.8s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1NN metal_neighbours     -30.39   -13.79   yes           0.63      -0.14        6.36e-05   1.2s
 SCC DFTB+ 25.1 (matsci)                                 0.547      +0.11        1.88e-01
 OPENNEMO_SETB_INTERFACE_ONSITE=metal_law: metal_law
 </pre></div>
@@ -2460,28 +2519,28 @@ count before the option. Only the few points inside the shell contribute.</p></l
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bulk Cu (2NN set), modes per nm² along [100], [110], [111]; Part II's TB (Fig. 3): ≈ 14.4, 14.9, 14.4–14.6
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  24: [14.05, 14.62, 14.02]  E_F -3.0606 eV  (12.1 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  24: [14.05, 14.62, 14.02]  E_F -3.0606 eV  (0.8 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  32: [13.96, 14.46, 14.02]  E_F -3.0697 eV  (27.9 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  32: [13.96, 14.46, 14.02]  E_F -3.0697 eV  (1.9 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  48: [13.81, 14.61, 13.98]  E_F -3.0752 eV  (87.5 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  48: [13.81, 14.61, 13.98]  E_F -3.0752 eV  (6.1 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  64: [13.82, 14.58, 13.99]  E_F -3.0747 eV  (172.0 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  crossings nk =  64: [13.82, 14.58, 13.99]  E_F -3.0747 eV  (15.4 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  32: [15.74, 17.51, 17.87]  E_F -3.0697 eV  (10.1 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  32: [15.74, 17.51, 17.87]  E_F -3.0697 eV  (0.9 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  48: [13.75, 14.88, 14.7]  E_F -3.0752 eV  (37.8 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  48: [13.75, 14.88, 14.7]  E_F -3.0752 eV  (3.0 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  64: [13.96, 14.5, 13.46]  E_F -3.0747 eV  (80.9 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  64: [13.96, 14.5, 13.46]  E_F -3.0747 eV  (7.3 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  96: [13.84, 14.7, 14.25]  E_F -3.0747 eV  (355.2 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  velocity  nk =  96: [13.84, 14.7, 14.25]  E_F -3.0747 eV  (24.5 s)
   crossings nk =  24: largest difference from crossings at nk = 64: 1.6 %
   crossings nk =  32: largest difference from crossings at nk = 64: 1.0 %
   crossings nk =  48: largest difference from crossings at nk = 64: 0.2 %
@@ -2508,6 +2567,138 @@ eigenvectors, the sum nk³ with eigenvectors and velocities, so at the same nk t
 fewer modes than Part II’s TB along [100], [110] and [111], known to about 0.3 %; the velocity
 sum on the former default mesh, 96³, put up to 1.8 % of mesh error into the same comparison.
 (The times above were taken on a machine shared with other runs; their ratios are what counts.)</p>
+</section>
+<section id="e-a-111-contact-which-metal-atoms-are-interface-atoms">
+<h3>8e. A (111) contact: which metal atoms are interface atoms<a class="headerlink" href="#e-a-111-contact-which-metal-atoms-are-interface-atoms" title="Link to this heading">#</a></h3>
+<p>On Si(001) the Cu of section 8 can be stretched onto Si’s 1×1 cell, so every Cu atom of the first
+layer sits over two Si atoms and is bonded. A close-packed metal on Si(111) cannot: Ag’s (111)
+spacing is 0.2885 nm and Si’s (111) 1×1 cell 0.3840 nm, a ratio of 4/3 to 0.17 %. The two match in
+a coincidence cell, 4 × 4 Ag atoms on 3 × 3 Si, the smallest cell in which they do.
+<code class="docutils literal notranslate"><span class="pre">setb.metal_semiconductor_111(contact,</span> <span class="pre">metal,</span> <span class="pre">metal_layers,</span> <span class="pre">bilayers,</span> <span class="pre">interface_distance)</span></code> builds
+such a superlattice: unreconstructed Si(111) bilayers whose faces carry one dangling bond per 1×1
+cell, the metal’s first layer <code class="docutils literal notranslate"><span class="pre">interface_distance</span></code> beyond each face with one atom on top of a face
+atom (Guinea, Sánchez-Dehesa and Flores, J. Phys. C 16, 6499 (1983) join Ag to Si(111) this way,
+at 0.269 nm), and the smallest coincidence within 1 % unless one is given (Ag, Au, Al 4:3, Cu 3:2).</p>
+<p>Only one Ag atom in 16 is then on top of a Si; the others of the first layer lie further from the
+face, and <code class="docutils literal notranslate"><span class="pre">MetalSemiconductor</span></code>’s bond limit (1.2 times the shortest metal–semiconductor distance)
+leaves the farthest unbonded. Every first-layer atom misses the three neighbours of the layer below,
+so each is a low-coordination site without inversion symmetry, bonded or not. Ag has only the 1NN
+set, whose odd intra-atomic integrals (I_spσ = 27.6 eV with p = 99, I_pdσ = 100 eV with p = 100)
+no fitting target constrains: on a bare Ag(111) atom they put 67.5 eV between s and p_z.
+<code class="docutils literal notranslate"><span class="pre">interface_onsite=&quot;no_odd_terms&quot;</span></code> (section 8c) drops the odd sum on the interface atoms;
+<code class="docutils literal notranslate"><span class="pre">MetalSemiconductor(interface_atoms=)</span></code> (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SETB_INTERFACE_ATOMS</span></code>) says which they are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;incomplete_shell&quot;</span></code> (the default): every metal atom bonded to the semiconductor or with fewer
+than the fcc lattice’s 12 first-shell metal neighbours, i.e. the whole first metal layer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;bonded&quot;</span></code>: the bonded ones only, the rule before the option.</p></li>
+</ul>
+<p>Where every first-layer atom is bonded, as on Cu/Si(001), the two give the same Hamiltonian. The
+cell below builds Ag/Si(111) with 4 Si bilayers and 4 Ag layers at Guinea’s 0.269 nm, aligns Ag’s
+bulk Fermi level at Si’s branch point, and gives the largest on-site mixing of the first layer’s
+bonded and unbonded atoms and the n-type barrier E_C − E_F of the superlattice (3 × 3 in-plane
+mesh).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">setb</span>
+
+<span class="n">si_b</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">structures</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"boykin2004_sp3d5s"</span><span class="p">)[</span><span class="s2">"Si"</span><span class="p">]</span>
+<span class="n">ag</span> <span class="o">=</span> <span class="n">setb</span><span class="o">.</span><span class="n">MetalSETB</span><span class="p">(</span><span class="s2">"1NN"</span><span class="p">)</span>                  <span class="c1"># Ag has only the 1NN set (Table II)</span>
+<span class="n">AG_SI</span> <span class="o">=</span> <span class="mf">0.269</span>                               <span class="c1"># nm: Guinea et al.'s on-top Ag–Si distance</span>
+<span class="n">KT</span> <span class="o">=</span> <span class="mf">8.617333262e-5</span> <span class="o">*</span> <span class="mf">300.0</span>                 <span class="c1"># eV</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fermi_level</span><span class="p">(</span><span class="n">levels</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">electrons</span><span class="p">):</span>
+    <span class="c1"># μ with 2 Σ_k w_k Σ_n f(ε_nk − μ) = electrons (two spins), 300 K</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="n">mu</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">weights</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">levels</span> <span class="o">-</span> <span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">KT</span><span class="p">))),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="o">-</span> <span class="n">electrons</span>
+
+    <span class="k">return</span> <span class="n">brentq</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">levels</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">levels</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span>
+
+
+<span class="n">aligned</span> <span class="o">=</span> <span class="n">setb</span><span class="o">.</span><span class="n">MetalSemiconductor</span><span class="p">(</span><span class="n">ag</span><span class="p">,</span> <span class="n">si_b</span><span class="p">)</span>
+<span class="n">edges</span><span class="p">,</span> <span class="n">shift_bp</span> <span class="o">=</span> <span class="n">aligned</span><span class="o">.</span><span class="n">branch_point</span><span class="p">(),</span> <span class="n">aligned</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="s2">"Ag"</span><span class="p">)</span>  <span class="c1"># Ag's bulk E_F at Si's branch point</span>
+<span class="n">ev</span><span class="p">,</span> <span class="n">ec</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="s2">"valence_edge"</span><span class="p">],</span> <span class="n">edges</span><span class="p">[</span><span class="s2">"conduction_edge"</span><span class="p">]</span>
+<span class="n">sl</span> <span class="o">=</span> <span class="n">setb</span><span class="o">.</span><span class="n">metal_semiconductor_111</span><span class="p">(</span><span class="n">aligned</span><span class="p">,</span> <span class="s2">"Ag"</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">AG_SI</span><span class="p">)</span>  <span class="c1"># 4 Si bilayers, 4 Ag layers, 4 × 4 Ag on 3 × 3 Si</span>
+<span class="n">species</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sl</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>
+<span class="n">pos</span><span class="p">,</span> <span class="n">per</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sl</span><span class="o">.</span><span class="n">positions</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sl</span><span class="o">.</span><span class="n">periods</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">species</span> <span class="o">==</span> <span class="s2">"Ag"</span><span class="p">)[:</span><span class="mi">16</span><span class="p">]</span>                    <span class="c1"># the first Ag layer, over the top Si face</span>
+<span class="n">si</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">species</span> <span class="o">==</span> <span class="s2">"Si"</span><span class="p">)</span>
+<span class="n">images</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span> <span class="o">@</span> <span class="n">per</span>
+<span class="n">nearest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">si</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">images</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">pos</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">first</span><span class="p">])</span>
+<span class="n">d</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">nearest</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">species</span><span class="p">)</span><span class="si">}</span><span class="s2"> atoms; the first Ag layer's distance to the nearest Si: "</span>
+      <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">" nm; bond limit </span><span class="si">{</span><span class="mf">1.2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nearest</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+
+<span class="c1"># the in-plane mesh: Γ-centred 3 × 3, reduced by time reversal (H(−k) = H(k)*)</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">per</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="n">pts</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">min</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">((</span><span class="o">-</span><span class="n">a</span><span class="p">)</span> <span class="o">%</span> <span class="mi">3</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="o">%</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="n">pts</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">pts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">ks</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">rec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">rec</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pts</span><span class="p">]</span>
+<span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">/</span> <span class="mf">9.0</span>
+<span class="n">electrons</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="mi">11</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="s2">"Ag"</span> <span class="k">else</span> <span class="mi">4</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">species</span><span class="p">))</span>
+<span class="n">start</span> <span class="o">=</span><span class="mi">10</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">species</span><span class="p">[:</span> <span class="n">first</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">==</span> <span class="s2">"Si"</span><span class="p">))</span>           <span class="c1"># 10 orbitals per Si atom before the first Ag</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'interface_atoms'</span><span class="si">:</span><span class="s2">17s</span><span class="si">}{</span><span class="s1">'warns'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}{</span><span class="s1">'mixing, bonded / unbonded (eV)'</span><span class="si">:</span><span class="s2">&gt;32s</span><span class="si">}{</span><span class="s1">'E_C − E_F (eV)'</span><span class="si">:</span><span class="s2">&gt;16s</span><span class="si">}{</span><span class="s1">'time'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">atoms</span> <span class="ow">in</span> <span class="n">setb</span><span class="o">.</span><span class="n">INTERFACE_ATOMS</span><span class="p">:</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">contact</span> <span class="o">=</span> <span class="n">setb</span><span class="o">.</span><span class="n">MetalSemiconductor</span><span class="p">(</span><span class="n">ag</span><span class="p">,</span> <span class="n">si_b</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="n">shift_bp</span><span class="p">,</span> <span class="n">interface_atoms</span><span class="o">=</span><span class="n">atoms</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">contact</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">sl</span><span class="p">)</span>
+    <span class="n">on</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">matrices</span><span class="p">[[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">images</span><span class="p">)]</span><span class="o">.</span><span class="n">index</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))]</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">real</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">on</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">i</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">9</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">i</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">9</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)])</span>
+    <span class="n">mixing</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">blocks</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">]))</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">bonded</span> <span class="o">=</span> <span class="n">nearest</span> <span class="o">&lt;</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">nearest</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">dense</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">])</span>
+    <span class="n">fermi</span> <span class="o">=</span> <span class="n">fermi_level</span><span class="p">(</span><span class="n">levels</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">electrons</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">atoms</span><span class="si">:</span><span class="s2">17s</span><span class="si">}{</span><span class="s1">'yes'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">caught</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'no'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}{</span><span class="n">mixing</span><span class="p">[</span><span class="n">bonded</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">20.2f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">mixing</span><span class="p">[</span><span class="o">~</span><span class="n">bonded</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">fermi</span><span class="si">:</span><span class="s2">16.3f</span><span class="si">}{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+
+<span class="n">old</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"OPENNEMO_SETB_INTERFACE_ATOMS"</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SETB_INTERFACE_ATOMS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"bonded"</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"OPENNEMO_SETB_INTERFACE_ATOMS=bonded:"</span><span class="p">,</span> <span class="n">setb</span><span class="o">.</span><span class="n">MetalSemiconductor</span><span class="p">(</span><span class="n">ag</span><span class="p">,</span> <span class="n">si_b</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">interface_atoms</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">old</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SETB_INTERFACE_ATOMS"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SETB_INTERFACE_ATOMS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">old</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>136 atoms; the first Ag layer's distance to the nearest Si: 1 at 0.2690, 6 at 0.2856, 6 at 0.3162, 3 at 0.3305 nm; bond limit 0.3228 nm
+interface_atoms   warns  mixing, bonded / unbonded (eV)  E_C − E_F (eV)   time
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>incomplete_shell     no                0.48 /    0.76           0.867   1.3s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bonded              yes                0.48 /  110.84           0.944   1.4s
+OPENNEMO_SETB_INTERFACE_ATOMS=bonded: bonded
+</pre></div>
+</div>
+</div>
+</div>
+<p>At 0.269 nm the first Ag layer holds one atom on top of a Si (0.269 nm), six at 0.2856 nm, six at
+0.3162 nm and three at 0.3305 nm, beyond the bond limit of 0.3228 nm. With <code class="docutils literal notranslate"><span class="pre">&quot;bonded&quot;</span></code> those three
+keep the odd sum of a bare Ag(111) atom, 110.8 eV of p–d mixing, and the library warns; with
+<code class="docutils literal notranslate"><span class="pre">&quot;incomplete_shell&quot;</span></code> no element of the layer exceeds 0.76 eV. The bonded atoms are treated
+alike by both. The mixing moves the barrier: at the branch-point alignment E_C − E_F is
+0.87 eV with the default and 0.94 eV with <code class="docutils literal notranslate"><span class="pre">&quot;bonded&quot;</span></code> in this small cell. The
+benchmark (<code class="docutils literal notranslate"><span class="pre">15_benchmarks/literature/hegde2014_setb_metals</span></code>, 6 bilayers and 6 Ag layers, four
+alignments including Guinea’s own neutrality conditions) finds every alignment 0.10–0.13 eV nearer
+Guinea’s 0.66 eV barrier with the default (0.81 against 0.94 eV at the branch point, measured 0.79
+eV): the default is the rule that keeps only what the 1NN set’s fit determined, on every atom of
+the layer, and it is the closer one. On Cu/Si(001) (section 8c), whose first Cu layer is bonded
+throughout, the two values give the same Hamiltonian.</p>
 </section>
 </section>
 </section>
@@ -2592,6 +2783,7 @@ sum on the former default mesh, 96³, put up to 1.8 % of mesh error into the sam
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-which-atoms-are-neighbours-the-shells-of-a-strained-metal">8b. Which atoms are neighbours: the shells of a strained metal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-the-on-site-block-of-the-metal-atom-bonded-to-the-semiconductor">8c. The on-site block of the metal atom bonded to the semiconductor</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-counting-a-metal-s-conducting-modes">8d. Counting a metal’s conducting modes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e-a-111-contact-which-metal-atoms-are-interface-atoms">8e. A (111) contact: which metal atoms are interface atoms</a></li>
 </ul>
 </li>
 </ul>
