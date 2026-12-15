@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <link rel="icon" href="../../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Magnetic tunnel junctions" href="../15_08_08_magnetic_tunnel_junctions/index.html" />
+    <link rel="next" title="TMD bilayer band offsets: open-nemo against Faria Junior and Fabian 2023 (MoSe₂/WSe₂ at K) and Wang et al. 2017 (3R MoS₂)" href="15_08_07_08_faria_junior2023_tmd_bilayer_offsets.html" />
     <link rel="prev" title="# Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013" href="15_08_07_06_jin2014_li2013_tmd_mobility.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -314,6 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_01_esaki_tunnel_diode.html">An Esaki tunnel diode, step by step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_02_schottky_contacts.html">Schottky contacts and contact resistance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_03_superconducting_contacts.html">Superconducting contacts and Andreev reflection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_04_damped_alloy_contacts.html">Damped and disordered contacts</a></li>
 </ul>
 </details></li>
 </ul>
@@ -337,6 +338,11 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_01_utb_mosfet.html">An ultra-thin-body Si MOSFET: ballistic transport with transverse k</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_02_gate_oxide_tunnelling.html">Tunnelling through an ultrathin gate oxide: an atomistic oxide region</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_03_gate_leakage_tunnelling_mass.html">Gate leakage in the effective-mass model: an energy-dependent tunnelling mass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_04_double_gate_film_mosfet.html">A double-gate MOSFET in the effective-mass mode space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_05_semiclassical_and_quantum_ballistic.html">Semiclassical and quantum ballistic transport in a double gate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_06_schottky_barrier_film_mosfet.html">A Schottky-barrier double-gate MOSFET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_07_spin_mosfet.html">A spin MOSFET: ferromagnetic source and drain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_08_film_probes_nonparabolicity_and_junctions.html">The film MOSFET: Büttiker probes, Kane’s band, graded junctions and III–V oxides</a></li>
 </ul>
 </details></li>
 </ul>
@@ -348,6 +354,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_05_wire_valleys_and_current_spectrum.html">A wire’s own valleys and its current spectrum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_06_graded_junctions_and_gate_overlap.html">Graded junctions and gate overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../06_nanowire_transistors/06_01_wires_and_gate_geometries/06_01_07_wire_phonon_scattering.html">Phonon scattering in a gate-all-around wire</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../06_nanowire_transistors/06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -434,6 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_01_si_mobility_bulk_limit.html">Phonon-limited mobility in the bulk limit: NEGF against Boltzmann</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_02_mos2_phonon_limited_mobility.html">Phonon-limited mobility of monolayer MoS₂</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_03_mobility_beyond_one_valley.html">Mobility beyond one isotropic valley</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../10_scattering/10_02_mobility/10_02_04_mobility_laws_and_calibrated_probes.html">Mobility laws and probes set by a mobility</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/index.html">Non-local and atomistic self-energies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -656,6 +665,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_02_lake1997_multiband_negf.html">Lake et al. 1997: multiple sequential scattering against SCB in two RTDs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_03_bowen1997_rtd.html">Bowen et al. 1997: a measured InGaAs/InAlAs RTD, single band against sp3s*</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_04_bastard1982_greene1984_miller1985_qw_excitons.html">Quantum-well excitons and their Stark shift: open-nemo against Bastard 1982, Greene 1984 and Miller 1985</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_05_durnev2014_14band_well.html">Durnev, Glazov and Ivchenko 2014: a 100 Å GaAs/AlGaAs well in the 14-band k·p model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_06_pfeffer2006_gstar_wells.html">Pfeffer and Zawadzki 2006: the electron g* of GaAs/GaAlAs wells in the 14-band k·p model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_03_heterostructures_and_rtds/15_08_03_07_huebner2011_110_g_tensor.html">Hübner et al. 2011: the in-plane g tensor of (110) GaAs/AlGaAs wells in the 14-band k·p model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_04_silicon_donors_valleys_and_mobility/index.html">Silicon: donors, valleys and mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -710,6 +722,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
 <li class="toctree-l4"><a class="reference internal" href="15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
 <li class="toctree-l4 current active"><a class="current reference internal" href="#">Charged impurities and remote phonons in monolayer MoS₂ between dielectrics: open-nemo against Ma and Jena 2014</a></li>
+<li class="toctree-l4"><a class="reference internal" href="15_08_07_08_faria_junior2023_tmd_bilayer_offsets.html">TMD bilayer band offsets: open-nemo against Faria Junior and Fabian 2023 (MoSe₂/WSe₂ at K) and Wang et al. 2017 (3R MoS₂)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -727,6 +740,10 @@ document.addEventListener("DOMContentLoaded", () => {
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_10_iii_v_nanowire_transistors/index.html">III–V nanowire transistors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../15_08_10_iii_v_nanowire_transistors/15_08_10_01_pala2013_inas_wire_traps.html">Pala and Esseni 2013: interface traps in InAs nanowire tunnel FETs (open-nemo pending)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../15_08_11_two_dimensional_mobility/index.html">2-D sheet mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../15_08_11_two_dimensional_mobility/15_08_11_01_qiao2014_phosphorene_mobility.html">Phosphorene’s acoustic-phonon mobility: open-nemo against Qiao et al. 2014</a></li>
 </ul>
 </details></li>
 </ul>
@@ -891,6 +908,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sio2-mos2-hfo2-against-temperature-fig-6-a">2. SiO₂/MoS₂/HfO₂ against temperature (Fig. 6(a))</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eight-dielectric-environments-figs-5-and-6-b">3. Eight dielectric environments (Figs. 5 and 6(b))</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mos2-on-hfo2-under-vacuum-not-in-the-paper">4. MoS₂ on HfO₂ under vacuum (not in the paper)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pena-et-al-s-transfer-curve-on-7-5-nm-hfo2-todo-p6">5. Peña et al.’s transfer curve on 7.5 nm HfO₂ (TODO P6)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 </ul>
             </nav>
@@ -938,7 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>recomputed in 22.3 s; matches data/mobility.json
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>recomputed in 113.9 s; matches data/mobility.json
 </pre></div>
 </div>
 </div>
@@ -992,7 +1010,7 @@ thomas_fermi          open-nemo / figure 0.14-2.69
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='ε_e', ylabel='Coulomb momentum relaxation rate at k_F (1/ps)'&gt;
 </pre></div>
 </div>
-<img alt="../../../_images/e61717184138f2d3a8ec3710ff669b5d2498cc20ebcc1559221760d923bced17.png" src="../../../_images/e61717184138f2d3a8ec3710ff669b5d2498cc20ebcc1559221760d923bced17.png" />
+<img alt="../../../_images/a6f5cacd1f328888cd66ff672661b8e55cdfbd1d3085a0dcadff0dac22bc4dcd.png" src="../../../_images/a6f5cacd1f328888cd66ff672661b8e55cdfbd1d3085a0dcadff0dac22bc4dcd.png" />
 </div>
 </div>
 <p>At 10¹¹ and 10¹² cm⁻² the rate is the figure’s within 0–6 %, at 10¹³ 12–15 % high at every ε_e, a constant factor (the paper’s mass or thickness is not printed; 0.48 and 0.6 nm are its references’). The Thomas–Fermi form misses the ε_e dependence entirely: the mismatch makes the screening weaker in a high-κ environment, and the images make the bare potential weaker too, and only the two together give the figure’s slope.</p>
@@ -1067,8 +1085,8 @@ mu_SO (1e13), open-nemo / figure at 100, 125, 150, 200, 250, 300 K
   coupled HfO2 modes + bare SiO2 modes, out_scattering      0.60  0.61  0.62  0.66  0.74  0.83
 </pre></div>
 </div>
-<img alt="../../../_images/2658158b7ea83caad27e1d872a83f8185d6ca750375950d45a1c20e106d2b4d3.png" src="../../../_images/2658158b7ea83caad27e1d872a83f8185d6ca750375950d45a1c20e106d2b4d3.png" />
-<img alt="../../../_images/2658158b7ea83caad27e1d872a83f8185d6ca750375950d45a1c20e106d2b4d3.png" src="../../../_images/2658158b7ea83caad27e1d872a83f8185d6ca750375950d45a1c20e106d2b4d3.png" />
+<img alt="../../../_images/3b3f18784e8cb3bd970ca3351a00a84a180c50c328757f0f6414ae9e4231c44a.png" src="../../../_images/3b3f18784e8cb3bd970ca3351a00a84a180c50c328757f0f6414ae9e4231c44a.png" />
+<img alt="../../../_images/3b3f18784e8cb3bd970ca3351a00a84a180c50c328757f0f6414ae9e4231c44a.png" src="../../../_images/3b3f18784e8cb3bd970ca3351a00a84a180c50c328757f0f6414ae9e4231c44a.png" />
 </div>
 </div>
 <ul class="simple">
@@ -1133,7 +1151,7 @@ mu_imp_and_so_300K / fig5_total_300K: 0.89-1.02
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='ε_e', ylabel='µ (cm²/Vs), N_I = n_s = 10¹³ cm⁻²'&gt;
 </pre></div>
 </div>
-<img alt="../../../_images/258e261bfd9cfbcfc8f98097496261b3b5c52a11d0252cf6bba08848749d35de.png" src="../../../_images/258e261bfd9cfbcfc8f98097496261b3b5c52a11d0252cf6bba08848749d35de.png" />
+<img alt="../../../_images/3c604d8a405bf5d4017c31b0fe1898e9b35a4e58c834d7ece45ee6c952e51ce1.png" src="../../../_images/3c604d8a405bf5d4017c31b0fe1898e9b35a4e58c834d7ece45ee6c952e51ce1.png" />
 </div>
 </div>
 <ul class="simple">
@@ -1160,7 +1178,79 @@ mu_imp_and_so_300K / fig5_total_300K: 0.89-1.02
 </div>
 </div>
 </div>
-<p>The two models differ by 40 % here (77.6 against 55.3 cm²/Vs), where on SiO₂/MoS₂/HfO₂ they agreed within 4 %: under vacuum the sheet’s own polarizability (α = 8.3 nm) and the 2-D plasma weaken the coupled modes more than the paper’s static ε_2d with ε_e = (1 + 23)/2 does. Which is closer to experiment is open; Peña et al.’s transfer curves would decide it (TODO P6).</p>
+<p>The two models differ by 40 % here (77.6 against 55.3 cm²/Vs), where on SiO₂/MoS₂/HfO₂ they agreed within 4 %: under vacuum the sheet’s own polarizability (α = 8.3 nm) and the 2-D plasma weaken the coupled modes more than the paper’s static ε_2d with ε_e = (1 + 23)/2 does. Which is closer to experiment is open: Peña et al.’s measured transfer curve on this stack does not decide it (§5).</p>
+</section>
+<section id="pena-et-al-s-transfer-curve-on-7-5-nm-hfo2-todo-p6">
+<h2>5. Peña et al.’s transfer curve on 7.5 nm HfO₂ (TODO P6)<a class="headerlink" href="#pena-et-al-s-transfer-curve-on-7-5-nm-hfo2-todo-p6" title="Link to this heading">#</a></h2>
+<p>A measurement on the stack of §4: MoS₂’s I_D(V_GS) at V_DS = 1 V of one 50 nm × 50 nm ribbon on a Pt gate under 7.5 nm HfO₂ (Peña et al., Nat. Nanotechnol. 21, 803 (2026), Fig. 4c; <code class="docutils literal notranslate"><span class="pre">docs/papers/pena2026_stack_b_transfer.json</span></code>, read to ±0.03 V and ±3 %, the width ±10 %). <code class="docutils literal notranslate"><span class="pre">transfer.py</span></code> solves it with <code class="docutils literal notranslate"><span class="pre">compact.VelocitySaturatedSheetFET</span></code>, the charge-sheet drift–diffusion of the channel with v = µF/(1 + µF/v_sat): µ(n) from Kaasbjerg’s phonons and the coupled SO modes of §4 under the Landau cut (<code class="docutils literal notranslate"><span class="pre">sheet_response=&quot;drude&quot;</span></code>, the default) or the RPA, v_sat 3.4 × 10⁶ cm/s (Li et al. 2013), C_ox from the printed EOT (1.5 nm). V_0 and the swing are fitted on 0.1–1 µA/µm only; R_c is bracketed by stack A’s TLM (0–560 Ω·µm). Then the on-state is compared, and the unprinted inputs that could absorb the response are bounded: the R_c that gives I_D at 5 V, and the charge per volt (an effective EOT) fitted with R_c on the 78 points above 10 µA/µm. The stored run is read here (<code class="docutils literal notranslate"><span class="pre">data/pena2026_transfer.json</span></code>, 4 minutes); one of its points is recomputed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">tr</span> <span class="o">=</span> <span class="n">bench</span><span class="p">(</span><span class="s2">"ma2014_mos2_dielectric_mobility/transfer"</span><span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="n">vg</span><span class="p">,</span> <span class="n">i_meas</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">measured</span><span class="p">()</span>
+<span class="n">on</span> <span class="o">=</span> <span class="n">i_meas</span> <span class="o">&gt;=</span> <span class="n">run</span><span class="p">[</span><span class="s2">"settings"</span><span class="p">][</span><span class="s2">"on_state_above_uA_per_um"</span><span class="p">]</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">run</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">][</span><span class="s2">"subthreshold"</span><span class="p">]</span>
+<span class="n">check</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">curve</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"mobility"</span><span class="p">],</span> <span class="s2">"cut"</span><span class="p">,</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"threshold"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ideality"</span><span class="p">],</span> <span class="n">rc</span><span class="o">=</span><span class="mf">560.0</span><span class="p">),</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">check</span> <span class="o">/</span> <span class="n">run</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">][</span><span class="s2">"printed_stack"</span><span class="p">][</span><span class="s2">"rc_560"</span><span class="p">][</span><span class="s2">"at_check_vg"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"rpa"</span><span class="p">):</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">ps</span><span class="p">,</span> <span class="n">cf</span> <span class="o">=</span> <span class="n">run</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"subthreshold"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"printed_stack"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"charge_fit"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: V_0 </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'threshold'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> V, m </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'ideality'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'swing_mV_per_decade'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> mV/dec), "</span>
+          <span class="sa">f</span><span class="s2">"subthreshold r.m.s. </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'rms_decades'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> decade, V_T(100 nA/um) </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'v_t_100nA_per_um'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> V"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ps</span><span class="p">[</span><span class="s2">"rc_560"</span><span class="p">][</span><span class="s2">"at_check_vg"</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"measured_at_check_vg"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   printed EOT, R_c 560: model/measured </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">; "</span>
+          <span class="sa">f</span><span class="s2">"R_c for I_D(5 V) </span><span class="si">{</span><span class="n">ps</span><span class="p">[</span><span class="s1">'rc_for_I_5V_x1.0'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> Ohm um"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   charge per volt fitted: EOT </span><span class="si">{</span><span class="n">cf</span><span class="p">[</span><span class="s1">'effective_eot_nm'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> nm, R_c </span><span class="si">{</span><span class="n">cf</span><span class="p">[</span><span class="s1">'rc'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> Ohm um, "</span>
+          <span class="sa">f</span><span class="s2">"r.m.s. </span><span class="si">{</span><span class="n">cf</span><span class="p">[</span><span class="s1">'rms_decades'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> decade (max </span><span class="si">{</span><span class="n">cf</span><span class="p">[</span><span class="s1">'max_decades'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"mobility"</span><span class="p">][</span><span class="s2">"density"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(((</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"Landau cut"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"rpa"</span><span class="p">,</span> <span class="s2">"RPA"</span><span class="p">))):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">run</span><span class="p">[</span><span class="s2">"mobility"</span><span class="p">][</span><span class="n">name</span><span class="p">],</span> <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"open-nemo, </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">run</span><span class="p">[</span><span class="s2">"mobility"</span><span class="p">][</span><span class="s2">"intrinsic"</span><span class="p">],</span> <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"context"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"intrinsic phonons alone"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"n (cm⁻²)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"µ (cm²/Vs), 300 K"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">vg</span><span class="p">,</span> <span class="n">i_meas</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"digitized"</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Peña et al. 2026, Fig. 4c"</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(((</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"Landau cut"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"rpa"</span><span class="p">,</span> <span class="s2">"RPA"</span><span class="p">))):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">vg</span><span class="p">,</span> <span class="n">run</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"printed_stack"</span><span class="p">][</span><span class="s2">"rc_560"</span><span class="p">][</span><span class="s2">"current"</span><span class="p">],</span>
+            <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="n">v</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"open-nemo, </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">, printed EOT, R_c 560"</span><span class="p">))</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="n">i_meas</span><span class="p">[</span><span class="n">on</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"charge_fit"</span><span class="p">][</span><span class="s2">"residuals_decades"</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">vg</span><span class="p">[</span><span class="n">on</span><span class="p">],</span> <span class="n">fit</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"open-nemo, </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">, charge per volt and R_c fitted"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e-2</span><span class="p">,</span> <span class="mf">5e3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"V_GS (V)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"I_D (µA/µm), V_DS = 1 V"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cut: V_0 -2.130 V, m 4.57 (272 mV/dec), subthreshold r.m.s. 0.011 decade, V_T(100 nA/um) -2.89 V
+   printed EOT, R_c 560: model/measured 1.92-3.44; R_c for I_D(5 V) 1098 Ohm um
+   charge per volt fitted: EOT 6.00 nm, R_c 1052 Ohm um, r.m.s. 0.040 decade (max 0.132)
+rpa: V_0 -2.078 V, m 4.84 (288 mV/dec), subthreshold r.m.s. 0.011 decade, V_T(100 nA/um) -2.89 V
+   printed EOT, R_c 560: model/measured 1.94-4.29; R_c for I_D(5 V) 1104 Ohm um
+   charge per volt fitted: EOT 7.76 nm, R_c 1123 Ohm um, r.m.s. 0.046 decade (max 0.161)
+</pre></div>
+</div>
+<img alt="../../../_images/4ceeeb1a3d8cb7a036e380341f426ad113641f390e77fd1f6b5fdbb7f121f154.png" src="../../../_images/4ceeeb1a3d8cb7a036e380341f426ad113641f390e77fd1f6b5fdbb7f121f154.png" />
+<img alt="../../../_images/4ceeeb1a3d8cb7a036e380341f426ad113641f390e77fd1f6b5fdbb7f121f154.png" src="../../../_images/4ceeeb1a3d8cb7a036e380341f426ad113641f390e77fd1f6b5fdbb7f121f154.png" />
+</div>
+</div>
+<ul class="simple">
+<li><p><strong>The subthreshold</strong> (0.1–1 µA/µm) is fitted within the reading with either response (r.m.s. 0.011 decade); the responses’ µ differ by 3–27 % there, which moves V_0 by 52 mV.</p></li>
+<li><p><strong>At the printed EOT</strong> the gate puts 8 × 10¹³ cm⁻² in the channel at 5 V, and with R_c 0–560 Ω·µm both responses carry 1.9–8.9 times the measured current. I_D at 5 V needs R_c = 1098 Ω·µm with the cut and 1104 with the RPA: at that density the contacts, not the SO term, set the current, and R_c absorbs the response with 6 Ω·µm.</p></li>
+<li><p><strong>With the charge per volt fitted</strong> (the paper prints no density) the two fit equally: an effective EOT of 6.0 nm and R_c 1052 Ω·µm (cut), 7.8 nm and 1123 Ω·µm (RPA), r.m.s. 0.040 and 0.046 decade, with the same residuals (correlation 0.98), the shape of one R_c and one trap density, not of a response.</p></li>
+</ul>
+<p>So the figure does not choose between the Landau cut and the RPA, and <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHEET_RESPONSE</span></code> keeps <code class="docutils literal notranslate"><span class="pre">drude</span></code>. A mobility at a known density on HfO₂ (a Hall measurement), or this device’s R_c and C–V, would.</p>
 </section>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
@@ -1169,6 +1259,7 @@ mu_imp_and_so_300K / fig5_total_300K: 0.89-1.02
 <li><p>At 10–300 K the paper’s figures follow the long-wavelength polarizability (<code class="docutils literal notranslate"><span class="pre">slab_long_wavelength</span></code>, the default): µ_imp 0.96–0.98, µ_SO 0.85–0.97, Fig. 5 0.89–1.03; the printed Lindhard Π (<code class="docutils literal notranslate"><span class="pre">slab_lindhard</span></code>) 0.54–0.66.</p></li>
 <li><p>The paper’s SO rule (<code class="docutils literal notranslate"><span class="pre">single_oscillator</span></code>) against the residues (<code class="docutils literal notranslate"><span class="pre">residue</span></code>): 0.85–0.97 against 1.02–1.19.</p></li>
 <li><p>The library’s coupled modes: 0.82 of Fig. 6(a)’s µ_SO at 300 K.</p></li>
+<li><p>Peña et al.’s MoS₂ transfer curve on 7.5 nm HfO₂ (§5): the subthreshold fitted within the reading with either sheet response; the on-state 1.9–8.9 times below the printed stack with either, and the unprinted R_c or charge per volt absorbs the response (r.m.s. 0.040 against 0.046 decade, the same residuals): the figure does not choose between the Landau cut and the RPA.</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1177,7 +1268,7 @@ mu_imp_and_so_300K / fig5_total_300K: 0.89-1.02
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>notebook run time: 23.0 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>notebook run time: 116.4 s
 </pre></div>
 </div>
 </div>
@@ -1225,11 +1316,11 @@ mu_imp_and_so_300K / fig5_total_300K: 0.89-1.02
       </div>
     </a>
     <a class="right-next"
-       href="../15_08_08_magnetic_tunnel_junctions/index.html"
+       href="15_08_07_08_faria_junior2023_tmd_bilayer_offsets.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Magnetic tunnel junctions</p>
+        <p class="prev-next-title">TMD bilayer band offsets: open-nemo against Faria Junior and Fabian 2023 (MoSe₂/WSe₂ at K) and Wang et al. 2017 (3R MoS₂)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1255,6 +1346,7 @@ mu_imp_and_so_300K / fig5_total_300K: 0.89-1.02
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sio2-mos2-hfo2-against-temperature-fig-6-a">2. SiO₂/MoS₂/HfO₂ against temperature (Fig. 6(a))</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eight-dielectric-environments-figs-5-and-6-b">3. Eight dielectric environments (Figs. 5 and 6(b))</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mos2-on-hfo2-under-vacuum-not-in-the-paper">4. MoS₂ on HfO₂ under vacuum (not in the paper)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pena-et-al-s-transfer-curve-on-7-5-nm-hfo2-todo-p6">5. Peña et al.’s transfer curve on 7.5 nm HfO₂ (TODO P6)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 </ul>
   </nav></div>

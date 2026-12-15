@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Atomistic wire band structures" href="../06_02_atomistic_wire_bands/index.html" />
+    <link rel="next" title="Graded junctions and gate overlap" href="06_01_06_graded_junctions_and_gate_overlap.html" />
     <link rel="prev" title="FinFETs and nanosheets" href="06_01_04_finfets_and_nanosheets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -314,6 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_01_esaki_tunnel_diode.html">An Esaki tunnel diode, step by step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_02_schottky_contacts.html">Schottky contacts and contact resistance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_03_superconducting_contacts.html">Superconducting contacts and Andreev reflection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../04_resonant_tunneling_diodes/04_03_tunnel_junctions_and_contacts/04_03_04_damped_alloy_contacts.html">Damped and disordered contacts</a></li>
 </ul>
 </details></li>
 </ul>
@@ -337,6 +338,11 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_01_utb_mosfet.html">An ultra-thin-body Si MOSFET: ballistic transport with transverse k</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_02_gate_oxide_tunnelling.html">Tunnelling through an ultrathin gate oxide: an atomistic oxide region</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_03_gate_leakage_tunnelling_mass.html">Gate leakage in the effective-mass model: an energy-dependent tunnelling mass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_04_double_gate_film_mosfet.html">A double-gate MOSFET in the effective-mass mode space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_05_semiclassical_and_quantum_ballistic.html">Semiclassical and quantum ballistic transport in a double gate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_06_schottky_barrier_film_mosfet.html">A Schottky-barrier double-gate MOSFET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_07_spin_mosfet.html">A spin MOSFET: ferromagnetic source and drain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../05_ultra_thin_bodies/05_03_utb_transistors_and_gate_leakage/05_03_08_film_probes_nonparabolicity_and_junctions.html">The film MOSFET: Büttiker probes, Kane’s band, graded junctions and III–V oxides</a></li>
 </ul>
 </details></li>
 </ul>
@@ -348,6 +354,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="06_01_03_gate_geometry_and_scaling.html">Nanowire FETs: gate geometry, diameter and gate length</a></li>
 <li class="toctree-l3"><a class="reference internal" href="06_01_04_finfets_and_nanosheets.html">FinFETs and nanosheets</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">A wire’s own valleys and its current spectrum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06_01_06_graded_junctions_and_gate_overlap.html">Graded junctions and gate overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06_01_07_wire_phonon_scattering.html">Phonon scattering in a gate-all-around wire</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_02_atomistic_wire_bands/index.html">Atomistic wire band structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -434,6 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l3"><a class="reference internal" href="../../10_scattering/10_02_mobility/10_02_01_si_mobility_bulk_limit.html">Phonon-limited mobility in the bulk limit: NEGF against Boltzmann</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../10_scattering/10_02_mobility/10_02_02_mos2_phonon_limited_mobility.html">Phonon-limited mobility of monolayer MoS₂</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../10_scattering/10_02_mobility/10_02_03_mobility_beyond_one_valley.html">Mobility beyond one isotropic valley</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../10_scattering/10_02_mobility/10_02_04_mobility_laws_and_calibrated_probes.html">Mobility laws and probes set by a mobility</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../10_scattering/10_03_nonlocal_and_atomistic_self_energies/index.html">Non-local and atomistic self-energies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -656,6 +665,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_02_lake1997_multiband_negf.html">Lake et al. 1997: multiple sequential scattering against SCB in two RTDs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_03_bowen1997_rtd.html">Bowen et al. 1997: a measured InGaAs/InAlAs RTD, single band against sp3s*</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_04_bastard1982_greene1984_miller1985_qw_excitons.html">Quantum-well excitons and their Stark shift: open-nemo against Bastard 1982, Greene 1984 and Miller 1985</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_05_durnev2014_14band_well.html">Durnev, Glazov and Ivchenko 2014: a 100 Å GaAs/AlGaAs well in the 14-band k·p model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_06_pfeffer2006_gstar_wells.html">Pfeffer and Zawadzki 2006: the electron g* of GaAs/GaAlAs wells in the 14-band k·p model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_03_heterostructures_and_rtds/15_08_03_07_huebner2011_110_g_tensor.html">Hübner et al. 2011: the in-plane g tensor of (110) GaAs/AlGaAs wells in the 14-band k·p model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_04_silicon_donors_valleys_and_mobility/index.html">Silicon: donors, valleys and mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -710,6 +722,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_05_ilatikhameneh2015_tmd_tfet.html"># TMD and phosphorene tunnel FETs: open-nemo against Ilatikhameneh et al. 2015 and Ameen et al. 2016</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_06_jin2014_li2013_tmd_mobility.html"># Phonon-limited mobility of MoS₂, MoSe₂, WS₂ and WSe₂: open-nemo against Jin et al. 2014 and Li et al. 2013</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_07_ma2014_mos2_dielectric_mobility.html">Charged impurities and remote phonons in monolayer MoS₂ between dielectrics: open-nemo against Ma and Jena 2014</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_07_two_dimensional_materials/15_08_07_08_faria_junior2023_tmd_bilayer_offsets.html">TMD bilayer band offsets: open-nemo against Faria Junior and Fabian 2023 (MoSe₂/WSe₂ at K) and Wang et al. 2017 (3R MoS₂)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_08_magnetic_tunnel_junctions/index.html">Magnetic tunnel junctions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -727,6 +740,10 @@ document.addEventListener("DOMContentLoaded", () => {
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_10_iii_v_nanowire_transistors/index.html">III–V nanowire transistors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_10_iii_v_nanowire_transistors/15_08_10_01_pala2013_inas_wire_traps.html">Pala and Esseni 2013: interface traps in InAs nanowire tunnel FETs (open-nemo pending)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_11_two_dimensional_mobility/index.html">2-D sheet mobility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../15_benchmarks/15_08_literature/15_08_11_two_dimensional_mobility/15_08_11_01_qiao2014_phosphorene_mobility.html">Phosphorene’s acoustic-phonon mobility: open-nemo against Qiao et al. 2014</a></li>
 </ul>
 </details></li>
 </ul>
@@ -918,7 +935,8 @@ valley pair and subband, and checks that it sums to the current;</p></li>
 <li><p>adds Büttiker probes (scattering) self-consistently and shows the two ways of getting their Green’s
 functions (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_PROBE_INVERSE</span></code>), and what the probes do to j(E);</p></li>
 <li><p>shows what the loop’s Anderson mixer does after a growth of the update
-(<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_HISTORY_ON_GROWTH</span></code>) at the high-bias points where the source runs short of electrons.</p></li>
+(<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_HISTORY_ON_GROWTH</span></code>) at the high-bias points where the source runs short of electrons,
+and what its Poisson predictor needs far above the neutral source (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_CHARGE_RESPONSE</span></code>).</p></li>
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -930,6 +948,7 @@ functions (<code class="docutils literal notranslate"><span class="pre">OPENNEMO
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.core.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">KB</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.devices</span><span class="w"> </span><span class="kn">import</span> <span class="n">nanowire</span> <span class="k">as</span> <span class="n">nw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.simulations</span><span class="w"> </span><span class="kn">import</span> <span class="n">mode_space_chains</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.simulations.wire_mobility</span><span class="w"> </span><span class="kn">import</span> <span class="n">periodic_wire</span><span class="p">,</span> <span class="n">wire_hamiltonian</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">materials</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">style</span>
@@ -970,15 +989,15 @@ bulk conduction-band minimum of the same tight-binding model, the zero of the ef
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* 2.5 nm [110] wire (3.1 s): bulk conduction minimum 1.1312 eV
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* 2.5 nm [110] wire (2.3 s): bulk conduction minimum 1.1312 eV
   pair 0 (0.19, 0.3182905982905983, 0.585): minima [430.0] meV at k = 0.82 π/L, masses [0.61] m0
   pair 1 (0.3182905982905983, 0.19, 0.585): minima [434.5] meV at k = 0.81 π/L, masses [0.63] m0
   pair 2 (0.19, 0.98, 0.19): minima [274.4, 307.6] meV at k = 0.00 π/L, masses [0.145, 0.18] m0
 GateAllAroundWire arguments: {'transport_masses': (0.6095, 0.6302, 0.1628), 'subband_edges': (0.43, 0.4345, 0.291), 'valley_splitting': (0.0, 0.0, 0.0332)}
+bulk masses     : lowest subbands of each pair (meV) [[378.3, 875.6, 1050.6], [378.3, 875.6, 1050.6], [287.5, 522.2, 849.9]]; transport masses [0.585, 0.585, 0.19]
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bulk masses     : lowest subbands of each pair (meV) [[378.3, 875.6, 1050.6], [378.3, 875.6, 1050.6], [287.5, 522.2, 849.9]]; transport masses [0.585, 0.585, 0.19]
-sp3d5s* valleys : lowest subbands of each pair (meV) [[430.0, 927.3, 1102.2], [434.5, 931.8, 1106.8], [274.4, 307.6, 509.1, 542.3]]; transport masses [0.6095029831896543, 0.6301595289115901, 0.16276486644527233]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* valleys : lowest subbands of each pair (meV) [[430.0, 927.3, 1102.2], [434.5, 931.8, 1106.8], [274.4, 307.6, 509.1, 542.3]]; transport masses [0.6095029831896501, 0.6301595289116311, 0.16276486644527077]
 </pre></div>
 </div>
 </div>
@@ -1027,10 +1046,10 @@ effective-mass wire’s from <code class="docutils literal notranslate"><span cl
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* wire: neutral E_F − E_1 = +108.8 meV (E_1 = 274.4 meV)
+bulk masses (default) : neutral E_F − E_1 = +57.8 meV (E_1 = 287.5 meV)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bulk masses (default) : neutral E_F − E_1 = +57.8 meV (E_1 = 287.5 meV)
-sp3d5s* valleys       : neutral E_F − E_1 = +108.8 meV (E_1 = 274.4 meV)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* valleys       : neutral E_F − E_1 = +108.8 meV (E_1 = 274.4 meV)
 </pre></div>
 </div>
 </div>
@@ -1069,14 +1088,14 @@ shared between the two grid energies around them, so the spectrum’s sum is the
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.3 V (5 s, 6 iterations): I = 1.292772e-06 A; Σ j de = 1.292772e-06 A (relative difference 1.1e-15)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.3 V (4 s, 6 iterations): I = 1.292164e-06 A; Σ j de = 1.292164e-06 A (relative difference 1.3e-15)
 pair 0: share of the current per subband [0.45, 0.0, 0.0] %
 pair 1: share of the current per subband [0.38, 0.0, 0.0] %
 pair 2: share of the current per subband [73.87, 25.28, 0.01, 0.0, 0.0, 0.0] %
 barrier top 14 meV above E_F; 17 % of the current below it
 </pre></div>
 </div>
-<img alt="../../_images/4abb916b90d7cdf2a60ffa099d352e34f0b7874c2384d51772bc90257ec02575.png" src="../../_images/4abb916b90d7cdf2a60ffa099d352e34f0b7874c2384d51772bc90257ec02575.png" />
+<img alt="../../_images/61f7f23237d2824ec451f9ea3aa6b2b5dcc7b6e06fc2e09d5e6c2e7eabdad36d.png" src="../../_images/61f7f23237d2824ec451f9ea3aa6b2b5dcc7b6e06fc2e09d5e6c2e7eabdad36d.png" />
 </div>
 </div>
 </section>
@@ -1098,7 +1117,7 @@ each, η = 10 meV), where the dense inverse still takes seconds.</p>
 <span class="n">probe</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">how</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tridiagonal"</span><span class="p">,</span> <span class="s2">"dense"</span><span class="p">):</span>
     <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-    <span class="n">probe</span><span class="p">[</span><span class="n">how</span><span class="p">]</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">buttiker_mode_space</span><span class="p">(</span><span class="n">profiles</span><span class="p">,</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">short</span><span class="o">.</span><span class="n">masses</span><span class="p">],</span> <span class="n">short</span><span class="o">.</span><span class="n">dz</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">,</span>
+    <span class="n">probe</span><span class="p">[</span><span class="n">how</span><span class="p">]</span> <span class="o">=</span> <span class="n">mode_space_chains</span><span class="o">.</span><span class="n">buttiker_mode_space</span><span class="p">(</span><span class="n">profiles</span><span class="p">,</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">short</span><span class="o">.</span><span class="n">masses</span><span class="p">],</span> <span class="n">short</span><span class="o">.</span><span class="n">dz</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">,</span>
                                         <span class="n">degeneracies</span><span class="o">=</span><span class="n">degs</span><span class="p">,</span> <span class="n">inverse</span><span class="o">=</span><span class="n">how</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inverse=</span><span class="si">{</span><span class="n">how</span><span class="si">!r:</span><span class="s2">14s</span><span class="si">}</span><span class="s2">: I = </span><span class="si">{</span><span class="n">probe</span><span class="p">[</span><span class="n">how</span><span class="p">][</span><span class="s1">'current'</span><span class="p">]</span><span class="si">:</span><span class="s2">.10e</span><span class="si">}</span><span class="s2"> A, probes converged </span><span class="si">{</span><span class="n">probe</span><span class="p">[</span><span class="n">how</span><span class="p">][</span><span class="s1">'converged'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
           <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
@@ -1108,11 +1127,11 @@ each, η = 10 meV), where the dense inverse still takes seconds.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='tridiagonal' : I = 1.4258955852e-06 A, probes converged True, 2.4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='tridiagonal' : I = 1.4256403044e-06 A, probes converged True, 1.8 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='dense'       : I = 1.4258955852e-06 A, probes converged True, 30.2 s
-relative difference 0.0e+00; largest probe-level difference 5.6e-17 eV
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='dense'       : I = 1.4256403044e-06 A, probes converged True, 22.9 s
+relative difference 8.9e-16; largest probe-level difference 1.1e-16 eV
 </pre></div>
 </div>
 </div>
@@ -1141,11 +1160,11 @@ energy to the probes.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probes self-consistent (25 s, 9 iterations): I = 7.0906e-07 A (ballistic 1.4941e-06 A); Σ j_source de = 7.0906e-07, Σ j_drain de = 7.0906e-07 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probes self-consistent (19 s, 7 iterations): I = 7.1103e-07 A (ballistic 1.4938e-06 A); Σ j_source de = 7.1103e-07, Σ j_drain de = 7.1103e-07 A
 mean energy of the current: out of the source +48 meV, into the drain -30 meV
 </pre></div>
 </div>
-<img alt="../../_images/c8455734b2bcb4b6fcf6f2c3e3bb2ef0394d1408d0521f52101ebb67cb1275bd.png" src="../../_images/c8455734b2bcb4b6fcf6f2c3e3bb2ef0394d1408d0521f52101ebb67cb1275bd.png" />
+<img alt="../../_images/8210e0eab480ad54008c09c4c5e899d4e58b321c154fb3d8585dd489bc5640ba.png" src="../../_images/8210e0eab480ad54008c09c4c5e899d4e58b321c154fb3d8585dd489bc5640ba.png" />
 </div>
 </div>
 </section>
@@ -1167,6 +1186,30 @@ where the first updates are hundreds of mV and the update grows at 50–110 mV.<
 wire alone at V_G = V_D = 0.6 V, the top of the sweep. <code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_LONE_RETRY</span></code> says what becomes of
 it: <code class="docutils literal notranslate"><span class="pre">gate_continuation</span></code> (default) solves it again alone 0.1 V lower (0.2, 0.3 V where that fails too)
 and steps up to it as a sweep does; <code class="docutils literal notranslate"><span class="pre">none</span></code> reports it unconverged.</p>
+<p>A gate far above the neutral source is a fourth case, where the loop’s Poisson predictor answers with the wrong
+sign. The predictor guesses each node’s electrons after a potential change from the spectral functions of the
+modes at that node (<code class="docutils literal notranslate"><span class="pre">predictor=&quot;ldos&quot;</span></code>): a deeper well holds more electrons. On the 2 nm Si disk of
+<code class="docutils literal notranslate"><span class="pre">FETGeometry.to_ema</span></code> (8 nm extensions at 2e20 cm⁻³, an intrinsic 10 nm channel, 1 nm of oxide) 0.3–0.4 V above
+its neutral source, the source extension’s shallow well next to the gate holds a quasi-bound state just above
+the source’s lead edge. That state reaches the channel through the dip at the gate’s edge and is filled from
+the drain, so the extension’s ballistic electrons fall as the well deepens, mostly away from the nodes that
+moved. <code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_CHARGE_RESPONSE</span></code> sets the predictor: <code class="docutils literal notranslate"><span class="pre">nonlocal_on_retry</span></code> (default) keeps the local one and
+gives a point that no local start (nor the lone retry) converges one more start with each mode’s ballistic
+slab-to-slab response χ_jt = ∂n_j/∂u_t added (from the NEGF chain, δG = G δH G); <code class="docutils literal notranslate"><span class="pre">local</span></code> is the local one alone
+(before 2026-12-04); <code class="docutils literal notranslate"><span class="pre">nonlocal</span></code> adds χ at every iteration.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">to_ema</span></code>’s own three valley pairs and three modes the source extension also holds levels bound under its
+walls, which <code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_EXTENSION_BOUND_STATES=nearer_contact</span></code> fills from the source: χ then adds each level’s
+∂n/∂u, its shift ⟨ψ|∂H/∂u|ψ⟩ times its occupation’s slope and the change of its |ψ|² and of its share. How a
+level’s charge sets in at its wall W (the lower of the source’s lead edge and the bump at the gate’s edge) is
+<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_EXTENSION_BOUND_FADE</span></code>: <code class="docutils literal notranslate"><span class="pre">none</span></code> fills the whole level from the wall down; <code class="docutils literal notranslate"><span class="pre">thermal</span></code> fills the
+share 1 − e^{−(W − E)/kT} of it, leaving a level less than kT under its wall to the continuum above the wall, which
+the ballistic chain fills; <code class="docutils literal notranslate"><span class="pre">thermal_barrier</span></code> fades over kT only under the bump, whose continuum is the drain’s, and
+under the source’s lead edge, above which the source’s own continuum lies, only smooths the level’s onset over
+kT/100; <code class="docutils literal notranslate"><span class="pre">thermal_barrier_lead_share</span></code> gives the level, in place of that kT/100, its lead share: the share of the
+chain’s end node that its own contact fills, continued below the lead’s edge, so no width is chosen. Left unset,
+the fade is <code class="docutils literal notranslate"><span class="pre">none</span></code> in every start but the nonlocal retry of the default loop, which takes
+<code class="docutils literal notranslate"><span class="pre">thermal_barrier_lead_share</span></code>. The disk alone at 0.4 V with <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal</span></code> and <code class="docutils literal notranslate"><span class="pre">thermal_barrier</span></code>, then the [111]
+sweep above to 0.4 V with each.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">v111</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">tight_binding_wire_valleys</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span>
@@ -1176,7 +1219,8 @@ and steps up to it as a sweep does; <code class="docutils literal notranslate"><
 <span class="n">runs</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">how</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
     <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-    <span class="n">runs</span><span class="p">[</span><span class="n">how</span><span class="p">]</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">vg</span><span class="p">,</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">history_on_growth</span><span class="o">=</span><span class="n">how</span><span class="p">)</span>
+    <span class="c1"># charge_response="local": the mixer's own effect (the default gives a point that fails a nonlocal start)</span>
+    <span class="n">runs</span><span class="p">[</span><span class="n">how</span><span class="p">]</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">vg</span><span class="p">,</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">history_on_growth</span><span class="o">=</span><span class="n">how</span><span class="p">,</span> <span class="n">charge_response</span><span class="o">=</span><span class="s2">"local"</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="n">how</span><span class="p">][</span><span class="s2">"converged"</span><span class="p">])</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"history_on_growth=</span><span class="si">{</span><span class="n">how</span><span class="si">!r:</span><span class="s2">18s</span><span class="si">}</span><span class="s2">: iterations </span><span class="si">{</span><span class="n">runs</span><span class="p">[</span><span class="n">how</span><span class="p">][</span><span class="s1">'iterations'</span><span class="p">]</span><span class="si">}</span><span class="s2">, converged </span><span class="si">{</span><span class="n">ok</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">, "</span>
           <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s; I(0.6 V) = </span><span class="si">{</span><span class="n">runs</span><span class="p">[</span><span class="n">how</span><span class="p">][</span><span class="s1">'current'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> A"</span><span class="p">)</span>
@@ -1196,31 +1240,31 @@ and steps up to it as a sweep does; <code class="docutils literal notranslate"><
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart_above_kt': iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 29 s; I(0.6 V) = 1.0932e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart_above_kt': iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 22 s; I(0.6 V) = 1.0932e-05 A
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep'            : iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 29 s; I(0.6 V) = 1.0932e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep'            : iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 22 s; I(0.6 V) = 1.0932e-05 A
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep_on_retry'   : iterations [6, 6, 9, 9, 10, 53], converged [1, 1, 1, 1, 1, 1], 54 s; I(0.6 V) = 1.0940e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep_on_retry'   : iterations [6, 6, 9, 9, 10, 53], converged [1, 1, 1, 1, 1, 1], 41 s; I(0.6 V) = 1.0940e-05 A
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart'         : iterations [6, 6, 9, 9, 10, 80], converged [1, 1, 1, 1, 1, 0], 70 s; I(0.6 V) = 1.0835e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart'         : iterations [6, 6, 9, 9, 10, 80], converged [1, 1, 1, 1, 1, 0], 53 s; I(0.6 V) = 1.0835e-05 A
 largest relative difference of keep's currents from restart_above_kt's where keep converges: 0.0e+00
 largest relative difference of keep_on_retry's currents from restart_above_kt's where keep_on_retry converges: 1.9e-03
 largest relative difference of restart's currents from restart_above_kt's where restart converges: 1.9e-03
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart_above_kt': converged True  after 21 iterations, I_D = 5.2487e-06 A, 32 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart_above_kt': converged True  after 11 iterations, I_D = 5.2514e-06 A, 14 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep'            : converged True  after 74 iterations, I_D = 5.2505e-06 A, 106 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep'            : converged True  after 74 iterations, I_D = 5.2505e-06 A, 82 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep_on_retry'   : converged True  after 21 iterations, I_D = 5.2487e-06 A, 32 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep_on_retry'   : converged True  after 12 iterations, I_D = 5.2497e-06 A, 15 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart'         : converged True  after 21 iterations, I_D = 5.2487e-06 A, 33 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart'         : converged True  after 12 iterations, I_D = 5.2497e-06 A, 15 s
 </pre></div>
 </div>
 </div>
@@ -1228,16 +1272,17 @@ largest relative difference of restart's currents from restart_above_kt's where 
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># one gate voltage alone at the top of the [111] sweep, from the semiclassical start, with each value of</span>
-<span class="c1"># OPENNEMO_WIRE_LONE_RETRY; then where the lone start's update sits (the source extension next to the gate)</span>
+<span class="c1"># OPENNEMO_WIRE_LONE_RETRY (and the local predictor, charge_response="local": the retry's own effect); then</span>
+<span class="c1"># where the lone start's update sits (the source extension next to the gate)</span>
 <span class="k">for</span> <span class="n">how</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"gate_continuation"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">):</span>
     <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.6</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">lone_retry</span><span class="o">=</span><span class="n">how</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.6</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">lone_retry</span><span class="o">=</span><span class="n">how</span><span class="p">,</span> <span class="n">charge_response</span><span class="o">=</span><span class="s2">"local"</span><span class="p">)</span>
     <span class="n">src</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">extension_wells</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"potential"</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[111] alone at 0.6 V, lone_retry=</span><span class="si">{</span><span class="n">how</span><span class="si">!r:</span><span class="s2">19s</span><span class="si">}</span><span class="s2">: converged </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'converged'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">!s:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> after "</span>
           <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> iterations, I_D = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'current'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> A (sweep </span><span class="si">{</span><span class="n">runs</span><span class="p">[</span><span class="s1">'restart_above_kt'</span><span class="p">][</span><span class="s1">'current'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">), "</span>
           <span class="sa">f</span><span class="s2">"source-extension well </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">src</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> mV, </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="n">g</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">lone_retry</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="n">g</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">lone_retry</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">charge_response</span><span class="o">=</span><span class="s2">"local"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[111] alone at </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2"> V from the semiclassical start: converged </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'converged'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">!s:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> after "</span>
           <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> iterations"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"notebook run time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T_START</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
@@ -1245,20 +1290,179 @@ largest relative difference of restart's currents from restart_above_kt's where 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='gate_continuation': converged True  after 70 iterations, I_D = 1.0938e-05 A (sweep 1.0932e-05), source-extension well  11.2 mV, 47 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='gate_continuation': converged True  after 69 iterations, I_D = 1.0937e-05 A (sweep 1.0932e-05), source-extension well  11.2 mV, 32 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='none'             : converged False after 40 iterations, I_D = 7.9543e-06 A (sweep 1.0932e-05), source-extension well  11.2 mV, 27 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='none'             : converged False after 40 iterations, I_D = 6.4775e-06 A (sweep 1.0932e-05), source-extension well  19.5 mV, 20 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.4 V from the semiclassical start: converged True  after  9 iterations
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.4 V from the semiclassical start: converged True  after  8 iterations
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.5 V from the semiclassical start: converged True  after 14 iterations
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.5 V from the semiclassical start: converged True  after 13 iterations
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.55 V from the semiclassical start: converged False after 40 iterations
-notebook run time: 617 s
+notebook run time: 430 s
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># a gate far above the neutral source, with each value of OPENNEMO_WIRE_CHARGE_RESPONSE: the 2 nm Si disk of</span>
+<span class="c1"># FETGeometry.to_ema (one valley pair, one mode, coarse meshes) alone at V_G = 0.4 V, V_D = 0.4 V (lone_retry="none":</span>
+<span class="c1"># the predictor's own effect); then 0.3 V and 0.4 V as a sweep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.devices.fet</span><span class="w"> </span><span class="kn">import</span> <span class="n">FETGeometry</span>
+
+<span class="n">disk</span> <span class="o">=</span> <span class="n">FETGeometry</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="n">doping</span><span class="o">=</span><span class="p">(</span><span class="mf">2e20</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2e20</span><span class="p">),</span> <span class="n">cross_section</span><span class="o">=</span><span class="s2">"circle"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">oxide</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+                   <span class="n">eps_channel</span><span class="o">=</span><span class="mf">11.9</span><span class="p">)</span><span class="o">.</span><span class="n">to_ema</span><span class="p">(</span><span class="n">valleys</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mesh_h</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">poisson_h</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">how</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nonlocal_on_retry"</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">,</span> <span class="s2">"nonlocal"</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">disk</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.4</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">charge_response</span><span class="o">=</span><span class="n">how</span><span class="p">,</span> <span class="n">lone_retry</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2 nm disk alone at 0.4 V, charge_response=</span><span class="si">{</span><span class="n">how</span><span class="si">!r:</span><span class="s2">19s</span><span class="si">}</span><span class="s2">: converged </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'converged'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">!s:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> after "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> iterations, I_D = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'current'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> A, </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">disk</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">charge_response</span><span class="o">=</span><span class="s2">"nonlocal"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2 nm disk at 0.3 then 0.4 V, 'nonlocal': iterations </span><span class="si">{</span><span class="n">both</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">]</span><span class="si">}</span><span class="s2">, I_D = "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">array2string</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="s1">'current'</span><span class="p">],</span><span class="w"> </span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2"> A, </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="c1"># why: the extension's ballistic electrons at the 0.3 V solution when the potential rises by d over z = 4-7.6 nm</span>
+<span class="c1"># (the well next to the gate deepens): the chain's own answer, the local prediction (each node as if the whole</span>
+<span class="c1"># chain moved with it, chi's row sums) and the nonlocal one (chi itself), from mode_chain_charge_current</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="s2">"subbands"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># the 0.3 V point's one valley pair, its one mode (eV)</span>
+<span class="n">g0</span> <span class="o">=</span> <span class="n">disk</span><span class="o">.</span><span class="n">gate_slices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">chain</span> <span class="o">=</span> <span class="p">(</span><span class="n">disk</span><span class="o">.</span><span class="n">masses</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">KT</span><span class="p">,</span> <span class="s2">"edge"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">KT</span> <span class="o">/</span> <span class="mi">30</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">)</span>  <span class="c1"># mass, mu_S, mu_D, kT, quadrature</span>
+<span class="n">response</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">n0</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mode_space_chains</span><span class="o">.</span><span class="n">mode_chain_charge_current</span><span class="p">(</span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="o">*</span><span class="n">chain</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="n">response</span><span class="p">)</span>
+<span class="n">chi</span> <span class="o">=</span> <span class="n">response</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"source extension: </span><span class="si">{</span><span class="n">n0</span><span class="p">[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ballistic electrons at 0.3 V"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">2e-3</span><span class="p">,</span> <span class="mf">5e-3</span><span class="p">,</span> <span class="mf">10e-3</span><span class="p">):</span>
+    <span class="n">rise</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="p">((</span><span class="n">disk</span><span class="o">.</span><span class="n">z</span> <span class="o">&gt;=</span> <span class="mf">4.0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">disk</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;=</span> <span class="mf">7.6</span><span class="p">))</span>
+    <span class="n">n1</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mode_space_chains</span><span class="o">.</span><span class="n">mode_chain_charge_current</span><span class="p">(</span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">u</span> <span class="o">-</span> <span class="n">rise</span><span class="p">,</span> <span class="o">*</span><span class="n">chain</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  rise </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="si">:</span><span class="s2">4.0f</span><span class="si">}</span><span class="s2"> mV: electrons </span><span class="si">{</span><span class="p">(</span><span class="n">n1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n0</span><span class="p">)[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="p">((</span><span class="n">n1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">rise</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> under the rise), local prediction "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">chi</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">-</span><span class="n">rise</span><span class="p">)[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">, nonlocal </span><span class="si">{</span><span class="p">(</span><span class="n">chi</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="o">-</span><span class="n">rise</span><span class="p">)[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">disk</span><span class="o">.</span><span class="n">dz</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bias +0.0000 V, iteration 39: the inner Poisson solve did not converge in 100 steps (residual 4.88e-01); raise poisson_options['max_iter'] or 'max_step'
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='nonlocal_on_retry': converged True  after 69 iterations, I_D = 2.7098e-05 A,  29 s
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bias +0.0000 V, iteration 39: the inner Poisson solve did not converge in 100 steps (residual 4.88e-01); raise poisson_options['max_iter'] or 'max_step'
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='local'            : converged False after 60 iterations, I_D = 3.0716e-05 A,  24 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='nonlocal'         : converged True  after  9 iterations, I_D = 2.7098e-05 A,   4 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk at 0.3 then 0.4 V, 'nonlocal': iterations [5, 4], I_D = [1.9622e-05 2.7096e-05] A, 4 s
+source extension: 5.06 ballistic electrons at 0.3 V
+  rise    2 mV: electrons -0.064 (-0.002 under the rise), local prediction +0.014, nonlocal -0.048
+  rise    5 mV: electrons -0.264 (-0.055 under the rise), local prediction +0.036, nonlocal -0.120
+  rise   10 mV: electrons -0.978 (-0.370 under the rise), local prediction +0.072, nonlocal -0.240
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># to_ema's own disk: three valley pairs, three modes, the default meshes, alone at V_G = V_D = 0.4 V with the</span>
+<span class="c1"># nonlocal predictor (lone_retry="none": the fade's own effect), with each value of OPENNEMO_WIRE_EXTENSION_BOUND_FADE</span>
+<span class="n">full</span> <span class="o">=</span> <span class="n">FETGeometry</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="n">doping</span><span class="o">=</span><span class="p">(</span><span class="mf">2e20</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2e20</span><span class="p">),</span> <span class="n">cross_section</span><span class="o">=</span><span class="s2">"circle"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">oxide</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+                   <span class="n">eps_channel</span><span class="o">=</span><span class="mf">11.9</span><span class="p">)</span><span class="o">.</span><span class="n">to_ema</span><span class="p">()</span>
+<span class="n">fades</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">fade</span><span class="p">,</span> <span class="n">cap</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"thermal_barrier"</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="s2">"thermal"</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="mi">14</span><span class="p">)):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">fades</span><span class="p">[</span><span class="n">fade</span><span class="p">]</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.4</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">charge_response</span><span class="o">=</span><span class="s2">"nonlocal"</span><span class="p">,</span> <span class="n">lone_retry</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+                             <span class="n">extension_bound_fade</span><span class="o">=</span><span class="n">fade</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="n">cap</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">fades</span><span class="p">[</span><span class="n">fade</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"3 pairs x 3 modes alone at 0.4 V, extension_bound_fade=</span><span class="si">{</span><span class="n">fade</span><span class="si">!r:</span><span class="s2">17s</span><span class="si">}</span><span class="s2">: converged </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'converged'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">!s:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"after </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> iterations, I_D = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'current'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.5e</span><span class="si">}</span><span class="s2"> A, "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'bound_n1d'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">full</span><span class="o">.</span><span class="n">dz</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> electrons in bound levels, </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="c1"># why: at the converged solution, the source extension's electrons as a rise of d over z = 0-7.6 nm deepens its</span>
+<span class="c1"># well, every mode's chain filled with each fade; and the chains' response to a 1 mV rise with and without the</span>
+<span class="c1"># levels' part</span>
+<span class="n">sol</span> <span class="o">=</span> <span class="n">fades</span><span class="p">[</span><span class="s2">"thermal"</span><span class="p">]</span>
+<span class="n">g0</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">gate_slices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">rise_at</span> <span class="o">=</span> <span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;=</span> <span class="mf">7.6</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extension</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">fade</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The source extension's electrons, all and in bound levels, after a rise of d (V); a list ``response``</span>
+<span class="sd">    receives the electrons each chain's χ predicts for a 1 mV rise, with the levels' part and without it."""</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">bound_e</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">iv</span><span class="p">,</span> <span class="n">subbands</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sol</span><span class="p">[</span><span class="s2">"subbands"</span><span class="p">][</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">degs</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">mode_degeneracies</span><span class="p">(</span><span class="n">iv</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">subbands</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">subbands</span><span class="p">)):</span>
+            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">dz</span><span class="p">,</span> <span class="n">full</span><span class="o">.</span><span class="n">gate_slices</span><span class="p">,</span> <span class="n">u</span> <span class="o">-</span> <span class="n">d</span> <span class="o">*</span> <span class="n">rise_at</span><span class="p">,</span> <span class="n">full</span><span class="o">.</span><span class="n">masses</span><span class="p">[</span><span class="n">iv</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">KT</span><span class="p">,</span> <span class="s2">"edge"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span>
+                    <span class="n">KT</span> <span class="o">/</span> <span class="mi">30</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">)</span>
+            <span class="n">bound</span><span class="p">,</span> <span class="n">chi</span><span class="p">,</span> <span class="n">ballistic</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="n">n</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mode_space_chains</span><span class="o">.</span><span class="n">mode_chain_charge_current</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">extension_bound_states</span><span class="o">=</span><span class="s2">"nearer_contact"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span>
+                                                <span class="n">extension_bound_fade</span><span class="o">=</span><span class="n">fade</span><span class="p">,</span> <span class="n">degeneracy</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">degs</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">response</span><span class="o">=</span><span class="n">chi</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">n</span><span class="p">[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="n">full</span><span class="o">.</span><span class="n">dz</span>
+            <span class="n">bound_e</span> <span class="o">+=</span> <span class="n">bound</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="n">full</span><span class="o">.</span><span class="n">dz</span>
+            <span class="k">if</span> <span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">mode_space_chains</span><span class="o">.</span><span class="n">mode_chain_charge_current</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">degeneracy</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">degs</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">response</span><span class="o">=</span><span class="n">ballistic</span><span class="p">)</span>
+                <span class="n">response</span><span class="o">.</span><span class="n">append</span><span class="p">([(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">@</span> <span class="p">(</span><span class="o">-</span><span class="mf">1e-3</span> <span class="o">*</span> <span class="n">rise_at</span><span class="p">))[:</span><span class="n">g0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="n">full</span><span class="o">.</span><span class="n">dz</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="n">chi</span><span class="p">,</span> <span class="n">ballistic</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">total</span><span class="p">,</span> <span class="n">bound_e</span>
+
+
+<span class="k">for</span> <span class="n">fade</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"thermal_barrier"</span><span class="p">,</span> <span class="s2">"thermal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">extension</span><span class="p">(</span><span class="mf">1e-3</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="n">fade</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fade</span><span class="si">:</span><span class="s2">15s</span><span class="si">}</span><span class="s2"> rise -2, -1, 0, 1, 2, 4 mV: extension electrons"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">),</span>
+          <span class="s2">"| in bound levels"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
+<span class="n">predicted</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">true</span> <span class="o">=</span> <span class="n">extension</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="s2">"thermal"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">extension</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="s2">"thermal"</span><span class="p">,</span> <span class="n">predicted</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">with_levels</span><span class="p">,</span> <span class="n">without</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">predicted</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a 1 mV rise (thermal fade): electrons </span><span class="si">{</span><span class="n">true</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">, chi with the levels </span><span class="si">{</span><span class="n">with_levels</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"without them </span><span class="si">{</span><span class="n">without</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># the [111] sweep of cell 13 to 0.4 V (default loop) with each fade: thermal's kT-wide fade under the source's lead</span>
+<span class="c1"># edge leaves a well holding a level 12 meV under that edge only partly filled, which its first start stalls at</span>
+<span class="k">for</span> <span class="n">fade</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"thermal_barrier"</span><span class="p">,</span> <span class="s2">"thermal"</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">w111</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">extension_bound_fade</span><span class="o">=</span><span class="n">fade</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[111] sweep to 0.4 V, extension_bound_fade=</span><span class="si">{</span><span class="n">fade</span><span class="si">!r:</span><span class="s2">17s</span><span class="si">}</span><span class="s2">: iterations </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">]</span><span class="si">}</span><span class="s2">, I_D(0.4 V) = "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'current'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5e</span><span class="si">}</span><span class="s2"> A, </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"notebook run time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T_START</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='thermal_barrier': converged True  after 10 iterations, I_D = 2.88153e-05 A, 0.068 electrons in bound levels,  60 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='thermal'        : converged True  after  9 iterations, I_D = 2.88167e-05 A, 0.017 electrons in bound levels,  56 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='none'           : converged False after 14 iterations, I_D = 2.88327e-05 A, 0.172 electrons in bound levels,  78 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>thermal_barrier rise -2, -1, 0, 1, 2, 4 mV: extension electrons 5.118 5.180 5.247 5.366 5.450 5.618 | in bound levels 0.004 0.015 0.030 0.095 0.125 0.180
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>thermal         rise -2, -1, 0, 1, 2, 4 mV: extension electrons 5.118 5.177 5.234 5.300 5.359 5.481 | in bound levels 0.004 0.012 0.017 0.029 0.034 0.043
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none            rise -2, -1, 0, 1, 2, 4 mV: extension electrons 5.236 6.573 6.619 7.279 7.324 7.420 | in bound levels 0.123 1.408 1.402 2.008 1.999 1.983
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a 1 mV rise (thermal fade): electrons +0.0656, chi with the levels +0.0588, without them +0.0539
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='none'           : iterations [6, 6, 9], I_D(0.4 V) = 2.22754e-06 A,  10 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='thermal_barrier': iterations [6, 6, 17], I_D(0.4 V) = 2.22841e-06 A,  13 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='thermal'        : iterations [6, 6, 48], I_D(0.4 V) = 2.22890e-06 A,  26 s
+notebook run time: 739 s
 </pre></div>
 </div>
 </div>
@@ -1310,6 +1514,56 @@ steps up to 0.6 V as a sweep does: 70 iterations (40 lost, 14, 16), 1.0938e-5 A 
 (6e-4, within the loop’s 0.1 mV), the converged 11.2 mV source well. <code class="docutils literal notranslate"><span class="pre">none</span></code> reports it at 7.95e-6 A,
 unconverged. A point that converges from the semiclassical start is not touched: the 48 lecture points, the
 sweep above and the 24 calls of 06_01_02’s map (188 iterations) are the same iteration for iteration.</p>
+<p><strong>A gate far above the neutral source.</strong> At the 2 nm disk’s 0.3 V solution the source extension holds 5.06
+ballistic electrons. A 2 mV rise of the potential over z = 4–7.6 nm, which deepens the well next to the gate,
+takes 0.064 of them, only 0.002 from under the rise; 10 mV takes 0.98. The local predictor answers +0.014 and
++0.072: each node’s own spectral function sees a deeper well filling. The ballistic response χ answers −0.048
+and −0.24, the right sign and most of the linear part. With the local predictor the lone 0.4 V point does not
+converge in 60 iterations (nor in 195 with the lone retry): the updates stay at 100–300 mV, the inner Poisson
+solve fails on the steps it is given, and damping the mixer, the Boltzmann predictor or smaller gate steps do
+not bring it in. With χ in the predictor (<code class="docutils literal notranslate"><span class="pre">nonlocal</span></code>) it converges in 9 iterations (4 s), and 0.3 then 0.4 V in
+5 and 4, to 2.7096e-5 A against the lone point’s 2.7098e-5 A (7e-5, within the loop’s tolerance). χ costs an
+iteration about twice the local one with two modes and five times with the four modes of the 2 nm wire doped
+1e20 cm⁻³ (38 s against 7.7 s at V_G = V_D = 0.4 V, for 5 against 6 iterations), and it moves a converged
+current within the loop’s tolerance (3e-4 to 6e-4). So the default, <code class="docutils literal notranslate"><span class="pre">nonlocal_on_retry</span></code>, keeps the local
+predictor and gives χ only to a point that no local start brings in, after the lone retry (which costs less
+where it works: 47 s against 89 s on the [111] wire alone at 0.6 V): the disk’s 0.4 V alone converges after
+60 + 9 iterations (28 s) to the same current, and every point that converged before is the same, iteration
+for iteration.</p>
+<p><strong>Levels bound in the extension.</strong> With <code class="docutils literal notranslate"><span class="pre">to_ema</span></code>’s own three valley pairs and three modes the disk’s 0.4 V point
+holds levels at its source extension’s walls: the third pair’s lowest level lies 1.1 meV under the bump at the
+gate’s edge, and the other two pairs’ lowest subband has its source lead edge 0.2 meV under that bump. Filled
+whole (<code class="docutils literal notranslate"><span class="pre">none</span></code>), the extension’s electrons in bound levels go 0.12, 1.41, 1.40, 2.01 for a −2, −1, 0 and +1 mV change of its
+potential (at the <code class="docutils literal notranslate"><span class="pre">thermal</span></code> solution below): the bump’s level comes and goes whole, and the levels at the lead’s
+edge set in as the residue’s √(W − E), with an infinite slope. With the levels’ part in χ (their shift times the
+occupation’s slope, the change of their |ψ|² and share: a 1 mV rise takes +0.0656 electrons, χ predicts
++0.0588 with the levels and +0.0539 without them) the nonlocal loop does not diverge but stalls, unconverged
+after 14 iterations here (25 elsewhere, updates of 0.15–2.4 mV) with 0.17 electrons in bound levels. With
+<code class="docutils literal notranslate"><span class="pre">thermal</span></code> the same change of potential moves them through 0.004, 0.012, 0.017, 0.029, and the point converges in 9
+iterations to 2.8817e-5 A with 0.017 electrons in bound levels; with <code class="docutils literal notranslate"><span class="pre">thermal_barrier</span></code>, which fades over
+kT only under the bump and smooths the lead edge’s onset over kT/100, through 0.004, 0.015, 0.030, 0.095, converging in
+10 iterations to 2.8815e-5 A with 0.068 electrons in bound levels (from the 0.3 V solution both
+take 5). Neither is the default. The [111] sweep’s 0.4 V point takes 48 iterations with <code class="docutils literal notranslate"><span class="pre">thermal</span></code> and
+17 with <code class="docutils literal notranslate"><span class="pre">thermal_barrier</span></code> against 9: its extrapolated start holds a 25–35 mV source well with
+a level 11–15 meV under the source’s lead edge in every mode, of which <code class="docutils literal notranslate"><span class="pre">thermal</span></code>’s kT-wide fade keeps 0.4,
+although the continuum above that edge is the source’s own and does not take up the rest; the extension’s
+electrons then dip as the well deepens, and the first start stalls there (2.6–2.9 electrons in bound levels; the
+retry from 0.2 V converges to a 1.7 mV well that holds no level). The predictor is not the cause: the levels’ part
+of χ in the local predictor, or the whole χ for the modes with a level within 3 kT of its wall, leave those 48
+iterations as they are, to the bit. <code class="docutils literal notranslate"><span class="pre">thermal_barrier</span></code> takes the dip away, and its kT/100 is the narrowest
+smoothing that converges the disk (kT/300 leaves updates of 6–16 mV after 10 iterations; kT/30 costs the [111]
+point 23). Converged currents move only where a level lies within a few kT of its wall: at the [111] 0.4 V point
+by 6e-4 (<code class="docutils literal notranslate"><span class="pre">thermal</span></code>) and 4e-4 (<code class="docutils literal notranslate"><span class="pre">thermal_barrier</span></code>), for the 2 nm wire alone at V_G = V_D = 0.5 V by 7.5e-4 and
+5e-4. Where no level lies within a few kT of its wall all three agree to the bit (this page’s coarse disk, N60’s
+1.09 nm square, the 2 nm wire doped 1e20 cm⁻³ at V_G = V_D = 0.4 V, 06_01_02’s [100] sweep and the [111] wire
+alone at 0.4–0.6 V). <code class="docutils literal notranslate"><span class="pre">thermal_barrier_lead_share</span></code> (not run here) puts the level’s lead share in place of the
+kT/100, derived rather than chosen, and takes the disk in 10 iterations (2.8816e-5 A, 0.024 electrons in bound
+levels) and the [111] point in 10, the one iteration more its barrier’s kT fade. So the default keeps <code class="docutils literal notranslate"><span class="pre">none</span></code> in
+the local starts, which keeps every point they converge as it was and is the fastest, and gives
+<code class="docutils literal notranslate"><span class="pre">thermal_barrier_lead_share</span></code> to the nonlocal retry start, which only a point that no local start converges
+reaches: the default loop, with no option set, brings the three-pair disk in alone at 0.4 V (198 iterations
+of the local starts and the lone retry, then 5 of the retry start from the 0.2 V solution; 2.8816e-5 A), and
+every point above that the local starts converge is the same, to the bit.</p>
 <p><strong>What the model leaves out.</strong> The valleys are read at the band minima: nonparabolicity, the higher
 subbands’ own splittings and masses (they follow the effective-mass ladder above each pair’s edge) and the
 coupling of valleys across pairs are not carried. The probes are a phenomenological relaxation with one
@@ -1357,11 +1611,11 @@ coupling of valleys across pairs are not carried. The probes are a phenomenologi
       </div>
     </a>
     <a class="right-next"
-       href="../06_02_atomistic_wire_bands/index.html"
+       href="06_01_06_graded_junctions_and_gate_overlap.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Atomistic wire band structures</p>
+        <p class="prev-next-title">Graded junctions and gate overlap</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
