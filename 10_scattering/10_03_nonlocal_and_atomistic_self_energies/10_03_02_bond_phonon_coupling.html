@@ -961,12 +961,19 @@ rigid rotations, and compare the ballisticity of a short wire with the T1-scaled
 <p><strong>The steps.</strong> 1. the Slater–Koster derivative; 2. the wire’s phonons and the binned coupling, and
 the rigid-rotation problem; 3. the prefactor in bulk Si; 4. a short wire: ballisticity in one
 potential; 5. cost; 6. the options.</p>
-<p>This notebook sets <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, the overlap of the inelastic shift operators its stored results were
-made with; the default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, takes <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> where the grid holds ħω (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9, compares the two).</p>
+<p>The shift operators’ overlap is the default, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=auto</span></code> (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9),
+which takes <code class="docutils literal notranslate"><span class="pre">exact</span></code> for every phonon energy here: no grid’s step divides the 2 meV bins’ centres (1, 3, 5, … meV)
+or the local mechanisms’ intervalley energies.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Peelaers et al. 2009, the 0.5 nm [110] Si wire’s low branches (issue #122)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -978,9 +985,6 @@ made with; the default, <code class="docutils literal notranslate"><span class="
 
 <span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
-<span class="c1"># the stored results below were made with the shift operators' exact overlap; the default is "auto"</span>
-<span class="c1"># (10_01_01_electron_phonon_scba, section 9)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SHIFT_OVERLAP"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"exact"</span>
 <span class="n">si</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">structures</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"boykin2004_sp3d5s"</span><span class="p">)[</span><span class="s2">"Si"</span><span class="p">]</span>  <span class="c1"># sp3d5s*, spinless (the paper's set)</span>
 </pre></div>
 </div>
@@ -1052,7 +1056,7 @@ rotation then couples exactly zero, and homogeneous strain is unchanged.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>32 atoms, 98 directed bonds per cell; 32 bins of 2 meV; both frames in 3.1 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>32 atoms, 98 directed bonds per cell; 32 bins of 2 meV; both frames in 1.1 s
 rotation by 1 mrad about x: |w| = 0.136 pm (fixed frame), 8.1e-20 nm (invariant)
 rotation by 1 mrad about y: |w| = 0.136 pm (fixed frame), 5.4e-20 nm (invariant)
 rotation by 1 mrad about z: |w| = 0.136 pm (fixed frame), 5.4e-20 nm (invariant)
@@ -1505,33 +1509,32 @@ q != 0: 1-3 per q, branch 0 within 8e-07 meV of zero at all 48 q; seven branches
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.09 nm wire: rms bond fluctuation 0.104 of the bond length, floor 0 meV
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic: 4.924 µA
+
+ballistic: 4.924 µA
 0.54 nm wire           floor (meV)  rms kept  I (µA)  terminals  blocks  G^p clipped  time (s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>harmonic_amplitude              4     0.094   1.879    8.2e-04    1.3%            0       8.5
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>harmonic_amplitude              4     0.094   1.879    8.2e-04    1.3%            0       7.6
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cut = 6 meV                     6     0.094   1.879    8.2e-04    1.3%            0       8.8
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cut = 6 meV                     6     0.094   1.879    8.2e-04    1.3%            0       7.6
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cut = 2 meV                     2     0.244   0.959    7.9e-05    2.9%            0      15.2
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cut = 2 meV                     2     0.244   0.959    3.2e-05    2.9%            0      12.2
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                            0     0.437   0.530    4.7e-02    6.3%            0      46.8
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                            0     0.437   0.518    3.7e-03    8.3%            0      42.8
 </pre></div>
 </div>
 </div>
 </div>
 <p>The 4 zero modes at q = 0 are the three translations and the twist; the rest of the softness is the floppy
 branch and the six branches above it, all below 2.5 meV, under a gap up to 6.8 meV. With them the bonds
-fluctuate by 0.44 of their length at 300 K, the SCBA leaves the block currents 11 % apart and G^p negative at
-1600 points, and the 0.50 µA it returns has no meaning. A floor anywhere in the gap gives the same current,
+fluctuate by 0.44 of their length at 300 K, the SCBA leaves the block currents 8 % apart and the terminals 4e-3,
+and the 0.52 µA it returns has no meaning. A floor anywhere in the gap gives the same current,
 1.879 µA (cut = 6 meV against the default’s 4 meV); 2 meV, inside the soft branches, gives 0.96 µA and shows
-why the floor has to clear them. <code class="docutils literal notranslate"><span class="pre">harmonic_amplitude</span></code> is the default because it is the faster, 3 iterations
-and a quarter of the time, and because it changes nothing else: the 1.09 nm wire (0.10) and bulk Si (0.060, and
+why the floor has to clear them. <code class="docutils literal notranslate"><span class="pre">harmonic_amplitude</span></code> is the default because it is the faster, a sixth of the
+time, and because it changes nothing else: the 1.09 nm wire (0.10) and bulk Si (0.060, and
 0.10 at 1000 K) are within the limit, and keep every mode to the bit. No reference exists for this wire; its
 1.88 µA against 4.92 ballistic carries the warning the coupling prints: this wire’s phonons are not physical
 below the floor. Section 7b puts the hydrogen in.</p>
@@ -1615,35 +1618,31 @@ those of the ideal geometry with no H–H repulsion, although the closest H atom
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>22 atoms: [3, 0, 0, 3, 2, 2, 2, 2] H on the 8 Si atoms; torsion 0.0206 eV/rad² per dihedral
 force field                        zero modes q = 0  branches at 0 at every q  next at q = 0 (meV)
 printed set, no torsion                      6                    3                 1.76
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>with disilane's torsion                      4                    1                 2.28
+with disilane's torsion                      4                    1                 2.28
 torsion on Si-Si-Si-Si too (a test)          4                    0                 2.51
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si-H stretches 2093-2130 cm⁻¹; the next band down 596-853 cm⁻¹
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling weight (eV²): below 70 meV 3.248, 70-240 meV 0.0214, the stretches 0.0028
+coupling weight (eV²): below 70 meV 3.248, 70-240 meV 0.0214, the stretches 0.0028
 
 0.54 nm wire           floor (meV)  rms all  rms kept  I (µA)  terminals  blocks  G^p clipped  time (s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>absent, floor                   4    0.437     0.094   1.879    8.2e-04    1.3%            0       9.0
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>absent, floor                   4    0.437     0.094   1.879    8.2e-04    1.3%            0       7.2
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>explicit, floor                 2    0.239     0.170   1.032    1.6e-04    2.9%            0      19.2
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>explicit, floor                 2    0.239     0.170   1.032    1.6e-04    2.9%            0      19.1
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>explicit, no floor              0    0.239     0.239   0.625    2.3e-03   10.3%            0      33.4
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>explicit, no floor              0    0.239     0.239   0.625    2.3e-03   10.3%            0      32.3
 
 1.09 nm wire           floor (meV)  rms all  rms kept  I (µA)  terminals  blocks  G^p clipped  time (s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>absent                          0    0.104     0.104   6.015    2.7e-05    0.0%            0      45.8
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>absent                          0    0.104     0.104   6.015    2.7e-05    0.0%            0      25.1
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>explicit                        0    0.096     0.096   6.169    8.8e-06    0.0%            0      59.9
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>explicit                        0    0.096     0.096   6.169    8.8e-06    0.0%            0      34.6
 </pre></div>
 </div>
 </div>
@@ -1813,27 +1812,17 @@ what the MVFF and Keating’s have on its 42-, 114- and 222-atom wires, with no 
 0.5 nm  Peelaers et al. (Table 1)        79.8  310.0   7.66   1.78
         absent                           54.4  289.3   6.78   1.06    -10.9
         explicit                         54.6  283.2   6.73   1.23     -7.5
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        explicit, Si-Si-Si-Si torsion    54.9  283.3   6.74   1.39     -7.3
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        explicit, Keating's host         90.0  295.0   6.81   1.81      1.9
+        explicit, Si-Si-Si-Si torsion    54.9  283.3   6.74   1.39     -7.3
+        explicit, Keating's host         90.0  295.0   6.81   1.81      1.9
 1.2 nm  Peelaers et al. (Table 1)        70.8  178.0   7.95   3.65
         absent                           72.6  180.3   7.84   3.35      5.1
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        explicit                         71.7  177.7   7.83   3.27      5.0
+        explicit                         71.7  177.7   7.83   3.27      5.0
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        explicit, Si-Si-Si-Si torsion    72.7  178.3   7.85   3.33      5.1
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        explicit, Keating's host         81.4  181.2   7.86   3.80      5.8
+        explicit, Keating's host         81.4  181.2   7.86   3.80      5.8
 1.6 nm  Peelaers et al. (Table 1)        47.6  111.3   7.98   3.88
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        absent                           48.4  114.2   8.02   3.94      8.5
+        absent                           48.4  114.2   8.02   3.94      8.5
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>        explicit                         48.0  113.2   8.01   3.87      8.4
@@ -1869,13 +1858,12 @@ the torsion's constant as a free scale s on disilane's: slow speed (km/s) by wir
 0.54 nm [100] wire, H atoms on each host   floor (meV)  rms all  rms kept  I (µA)  blocks  time (s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>the MVFF (default)                                  2    0.239     0.170   1.032    2.9%      20.7
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>the MVFF (default)                                  2    0.239     0.170   1.032    2.9%      20.1
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Keating's                                           0    0.095     0.095   2.114    0.9%       9.2
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bulk Si's TA(X): 19.1 meV with the MVFF, 32.0 with Keating's, measured 18.6
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Keating's                                           0    0.095     0.095   2.114    0.9%      12.5
+
+bulk Si's TA(X): 19.1 meV with the MVFF, 32.0 with Keating's, measured 18.6
 </pre></div>
 </div>
 </div>
@@ -2053,16 +2041,14 @@ cannot match a line with the wrong one (the nearest-branch distance of section 7
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>wire                             host          band misfit rms  mean (cm⁻¹)  lowest at any q (cm⁻¹)  Γ optical (THz, ref)
 Hahn et al. 2023, [110] 0.38 nm  cross_terms           21.1   -17.0                -7.5          1.64 (2.30)
+Hahn et al. 2023, [110] 0.38 nm  stretch_bend          13.4    +8.4                 0.1          2.70 (2.30)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hahn et al. 2023, [110] 0.38 nm  stretch_bend          13.4    +8.4                 0.1          2.70 (2.30)
-Hahn et al. 2023, [110] 0.86 nm  cross_terms           12.9   -10.8                 0.2          2.15 (2.16)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hahn et al. 2023, [110] 0.86 nm  cross_terms           12.9   -10.8                 0.2          2.15 (2.16)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hahn et al. 2023, [110] 0.86 nm  stretch_bend          23.4   +20.0                 0.2          2.44 (2.16)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Li et al. 2010, [100] Si13H20    cross_terms           29.1   -27.3               -13.4          1.18 (1.18)
+Li et al. 2010, [100] Si13H20    cross_terms           29.1   -27.3               -13.4          1.18 (1.18)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Li et al. 2010, [100] Si13H20    stretch_bend          11.0    +0.1                 0.0          1.91 (1.18)
@@ -2076,7 +2062,7 @@ over the three wires (band by band, cm⁻¹): auto 12.2, cross_terms 22.7, stret
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.09 nm [100] wire (32 Si): auto takes cross_terms, lowest mode +0.0088 meV; rms bond fluctuation 0.096 (stretch_bend 0.065)
-3.8 s
+3.9 s
 </pre></div>
 </div>
 <img alt="../../_images/7ea232fdf097887bd52fb82f33d2781b2471b72f74508ebcc8690f70bacfa818.png" src="../../_images/7ea232fdf097887bd52fb82f33d2781b2471b72f74508ebcc8690f70bacfa818.png" />
@@ -2185,9 +2171,7 @@ reconstructed off the crystal at its smallest size, no H and no printed coordina
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[001] wire                host             lowest at any q   Γ optical (Table)   torsion speed (Table)   longitudinal (Table)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.09 nm Si25H20           cross_terms            +0.1 cm⁻¹     65.6 (77)          2.80 (3.47)            5.16 (4.96)
+1.09 nm Si25H20           cross_terms            +0.1 cm⁻¹     65.6 (77)          2.80 (3.47)            5.16 (4.96)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.09 nm Si25H20           stretch_bend           +0.1 cm⁻¹     86.2 (77)          3.85 (3.47)            5.67 (4.96)
@@ -2214,7 +2198,7 @@ Table I misfit, rms over its three numbers (%):
   cross_terms      1.1 nm  14.2, 1.6 nm  38.7, both  29.2;  Fig. 3's 13 lines (1.6 nm):   8.7 cm⁻¹
   stretch_bend     1.1 nm  12.4, 1.6 nm  45.1, both  33.1;  Fig. 3's 13 lines (1.6 nm):  20.0 cm⁻¹
   torsion_on_host  1.1 nm  12.1, 1.6 nm  40.0, both  29.5;  Fig. 3's 13 lines (1.6 nm):   9.4 cm⁻¹
-9.3 s
+3.6 s
 </pre></div>
 </div>
 <img alt="../../_images/0831e53a1d875b3b9c89d42fed1ed8b07a239395f9f9ced2b7780d1e9d140da1.png" src="../../_images/0831e53a1d875b3b9c89d42fed1ed8b07a239395f9f9ced2b7780d1e9d140da1.png" />
@@ -2522,8 +2506,12 @@ the two candidate terms of the force field would do to it.</p>
 force field (MVFF host)                      π/2a    π/a    largest move of another branch below 500 cm⁻¹
 cross_terms (the default)                    +0.0   +0.0       0.0
 torsion_on_host=True (disilane's k_τ)        +3.9   +8.3       4.2
-Si-Si-Si-Si torsion at 20 k_τ                +8.3  +16.5      44.9
-H-H spring 5 eV/nm²                          +2.0   +4.2      18.1
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si-Si-Si-Si torsion at 20 k_τ                +8.3  +16.5      44.9
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H-H spring 5 eV/nm²                          +2.0   +4.2      18.1
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H-H spring 50 eV/nm²                         +2.1   +4.5      57.4

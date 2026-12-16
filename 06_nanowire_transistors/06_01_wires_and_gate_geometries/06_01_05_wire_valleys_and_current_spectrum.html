@@ -989,15 +989,15 @@ bulk conduction-band minimum of the same tight-binding model, the zero of the ef
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* 2.5 nm [110] wire (2.3 s): bulk conduction minimum 1.1312 eV
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* 2.5 nm [110] wire (4.7 s): bulk conduction minimum 1.1312 eV
   pair 0 (0.19, 0.3182905982905983, 0.585): minima [430.0] meV at k = 0.82 π/L, masses [0.61] m0
   pair 1 (0.3182905982905983, 0.19, 0.585): minima [434.5] meV at k = 0.81 π/L, masses [0.63] m0
   pair 2 (0.19, 0.98, 0.19): minima [274.4, 307.6] meV at k = 0.00 π/L, masses [0.145, 0.18] m0
 GateAllAroundWire arguments: {'transport_masses': (0.6095, 0.6302, 0.1628), 'subband_edges': (0.43, 0.4345, 0.291), 'valley_splitting': (0.0, 0.0, 0.0332)}
-bulk masses     : lowest subbands of each pair (meV) [[378.3, 875.6, 1050.6], [378.3, 875.6, 1050.6], [287.5, 522.2, 849.9]]; transport masses [0.585, 0.585, 0.19]
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* valleys : lowest subbands of each pair (meV) [[430.0, 927.3, 1102.2], [434.5, 931.8, 1106.8], [274.4, 307.6, 509.1, 542.3]]; transport masses [0.6095029831896501, 0.6301595289116311, 0.16276486644527077]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bulk masses     : lowest subbands of each pair (meV) [[378.3, 875.6, 1050.6], [378.3, 875.6, 1050.6], [287.5, 522.2, 849.9]]; transport masses [0.585, 0.585, 0.19]
+sp3d5s* valleys : lowest subbands of each pair (meV) [[430.0, 927.3, 1102.2], [434.5, 931.8, 1106.8], [274.4, 307.6, 509.1, 542.3]]; transport masses [0.60950298318965, 0.6301595289116029, 0.16276486644526322]
 </pre></div>
 </div>
 </div>
@@ -1046,7 +1046,9 @@ effective-mass wire’s from <code class="docutils literal notranslate"><span cl
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* wire: neutral E_F − E_1 = +108.8 meV (E_1 = 274.4 meV)
-bulk masses (default) : neutral E_F − E_1 = +57.8 meV (E_1 = 287.5 meV)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bulk masses (default) : neutral E_F − E_1 = +57.8 meV (E_1 = 287.5 meV)
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* valleys       : neutral E_F − E_1 = +108.8 meV (E_1 = 274.4 meV)
@@ -1088,14 +1090,14 @@ shared between the two grid energies around them, so the spectrum’s sum is the
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.3 V (4 s, 6 iterations): I = 1.292164e-06 A; Σ j de = 1.292164e-06 A (relative difference 1.3e-15)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.3 V (14 s, 6 iterations): I = 1.292163e-06 A; Σ j de = 1.292163e-06 A (relative difference 1.1e-15)
 pair 0: share of the current per subband [0.45, 0.0, 0.0] %
 pair 1: share of the current per subband [0.38, 0.0, 0.0] %
 pair 2: share of the current per subband [73.87, 25.28, 0.01, 0.0, 0.0, 0.0] %
 barrier top 14 meV above E_F; 17 % of the current below it
 </pre></div>
 </div>
-<img alt="../../_images/61f7f23237d2824ec451f9ea3aa6b2b5dcc7b6e06fc2e09d5e6c2e7eabdad36d.png" src="../../_images/61f7f23237d2824ec451f9ea3aa6b2b5dcc7b6e06fc2e09d5e6c2e7eabdad36d.png" />
+<img alt="../../_images/5b45b243f4b3037a20099527f3b5130a8be9e8df0ed3b8b5690b38d7be410dbb.png" src="../../_images/5b45b243f4b3037a20099527f3b5130a8be9e8df0ed3b8b5690b38d7be410dbb.png" />
 </div>
 </div>
 </section>
@@ -1127,11 +1129,11 @@ each, η = 10 meV), where the dense inverse still takes seconds.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='tridiagonal' : I = 1.4256403044e-06 A, probes converged True, 1.8 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='tridiagonal' : I = 1.3252078973e-06 A, probes converged True, 9.9 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='dense'       : I = 1.4256403044e-06 A, probes converged True, 22.9 s
-relative difference 8.9e-16; largest probe-level difference 1.1e-16 eV
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>inverse='dense'       : I = 1.3252078973e-06 A, probes converged True, 65.7 s
+relative difference -3.9e-15; largest probe-level difference 1.7e-16 eV
 </pre></div>
 </div>
 </div>
@@ -1139,6 +1141,13 @@ relative difference 8.9e-16; largest probe-level difference 1.1e-16 eV
 <p>Self-consistent with the probes, the source current’s spectrum and the drain’s are no longer the same
 function of energy: electrons enter at the source’s energies and leave the drain lower, having given
 energy to the probes.</p>
+<p>A probe couples to a mode only above the mode’s subband edge at its slice (<code class="docutils literal notranslate"><span class="pre">probe_band=&quot;local_edge&quot;</span></code>, the
+default, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_PROBE_BAND</span></code>): under its edge a mode has no final state to scatter into. With
+<code class="docutils literal notranslate"><span class="pre">probe_band=&quot;everywhere&quot;</span></code> the probe’s −iΓ/2 acts at every energy and gives each mode a Lorentzian tail through
+its gap, along which electrons cross a barrier below its top. Neither form has a real part to go with its
+broadening: band-limited, the part of each state’s Lorentzian under the edge is lost, and the doped extensions
+hold fewer electrons at a given potential; at every energy the tail under the edge fills from the higher
+occupation there, and they hold more (TODO N166). The cell below runs both.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
@@ -1149,6 +1158,12 @@ energy to the probes.</p>
       <span class="sa">f</span><span class="s2">"(ballistic </span><span class="si">{</span><span class="n">rs</span><span class="p">[</span><span class="s1">'current'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> A); Σ j_source de = </span><span class="si">{</span><span class="n">js</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dp</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">, Σ j_drain de = </span><span class="si">{</span><span class="n">jd</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dp</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> A"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mean energy of the current: out of the source </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">e_p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">js</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">js</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">+.0f</span><span class="si">}</span><span class="s2"> meV, into the drain "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">e_p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">jd</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">jd</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">+.0f</span><span class="si">}</span><span class="s2"> meV"</span><span class="p">)</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">rq</span> <span class="o">=</span> <span class="n">short</span><span class="o">.</span><span class="n">solve</span><span class="p">([</span><span class="mf">0.3</span><span class="p">],</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">buttiker</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">probe_band</span><span class="o">=</span><span class="s2">"everywhere"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"probes at every energy (probe_band='everywhere', </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s, </span><span class="si">{</span><span class="n">rq</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> iterations): "</span>
+      <span class="sa">f</span><span class="s2">"I = </span><span class="si">{</span><span class="n">rq</span><span class="p">[</span><span class="s1">'current'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> A; the lowest subband at the middle of the source "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">p_</span><span class="p">[:,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">short</span><span class="o">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="mi">8</span><span class="p">])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">rq</span><span class="p">[</span><span class="s1">'subbands'</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> meV against "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">p_</span><span class="p">[:,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">short</span><span class="o">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="mi">8</span><span class="p">])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">rp</span><span class="p">[</span><span class="s1">'subbands'</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> meV band-limited"</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mf">1e6</span> <span class="o">*</span> <span class="n">rs</span><span class="p">[</span><span class="s2">"current_spectrum"</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">rs</span><span class="p">[</span><span class="s2">"spectrum_energy"</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="s2">"context"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"open-nemo, ballistic"</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mf">1e6</span> <span class="o">*</span> <span class="n">js</span><span class="p">,</span> <span class="n">e_p</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"open-nemo, probes η = 10 meV: out of the source"</span><span class="p">))</span>
@@ -1160,11 +1175,14 @@ energy to the probes.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probes self-consistent (19 s, 7 iterations): I = 7.1103e-07 A (ballistic 1.4938e-06 A); Σ j_source de = 7.1103e-07, Σ j_drain de = 7.1103e-07 A
-mean energy of the current: out of the source +48 meV, into the drain -30 meV
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probes self-consistent (99 s, 7 iterations): I = 1.3695e-06 A (ballistic 1.4938e-06 A); Σ j_source de = 1.3695e-06, Σ j_drain de = 1.3695e-06 A
+mean energy of the current: out of the source +37 meV, into the drain -10 meV
 </pre></div>
 </div>
-<img alt="../../_images/8210e0eab480ad54008c09c4c5e899d4e58b321c154fb3d8585dd489bc5640ba.png" src="../../_images/8210e0eab480ad54008c09c4c5e899d4e58b321c154fb3d8585dd489bc5640ba.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probes at every energy (probe_band='everywhere', 78 s, 7 iterations): I = 7.1103e-07 A; the lowest subband at the middle of the source -92.6 meV against -112.0 meV band-limited
+</pre></div>
+</div>
+<img alt="../../_images/7f7dea4f217f5aa3342ee1a3b2c2c6c67080c50bc26bca112ddfb115c987a7d9.png" src="../../_images/7f7dea4f217f5aa3342ee1a3b2c2c6c67080c50bc26bca112ddfb115c987a7d9.png" />
 </div>
 </div>
 </section>
@@ -1240,31 +1258,31 @@ sweep above to 0.4 V with each.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart_above_kt': iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 22 s; I(0.6 V) = 1.0932e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart_above_kt': iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 78 s; I(0.6 V) = 1.0932e-05 A
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep'            : iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 22 s; I(0.6 V) = 1.0932e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep'            : iterations [6, 6, 9, 9, 6, 10], converged [1, 1, 1, 1, 1, 1], 78 s; I(0.6 V) = 1.0932e-05 A
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep_on_retry'   : iterations [6, 6, 9, 9, 10, 53], converged [1, 1, 1, 1, 1, 1], 41 s; I(0.6 V) = 1.0940e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='keep_on_retry'   : iterations [6, 6, 9, 9, 10, 53], converged [1, 1, 1, 1, 1, 1], 158 s; I(0.6 V) = 1.0940e-05 A
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart'         : iterations [6, 6, 9, 9, 10, 80], converged [1, 1, 1, 1, 1, 0], 53 s; I(0.6 V) = 1.0835e-05 A
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>history_on_growth='restart'         : iterations [6, 6, 9, 9, 10, 80], converged [1, 1, 1, 1, 1, 0], 283 s; I(0.6 V) = 1.0835e-05 A
 largest relative difference of keep's currents from restart_above_kt's where keep converges: 0.0e+00
 largest relative difference of keep_on_retry's currents from restart_above_kt's where keep_on_retry converges: 1.9e-03
 largest relative difference of restart's currents from restart_above_kt's where restart converges: 1.9e-03
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart_above_kt': converged True  after 11 iterations, I_D = 5.2514e-06 A, 14 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart_above_kt': converged True  after 11 iterations, I_D = 5.2514e-06 A, 81 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep'            : converged True  after 74 iterations, I_D = 5.2505e-06 A, 82 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep'            : converged True  after 74 iterations, I_D = 5.2505e-06 A, 441 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep_on_retry'   : converged True  after 12 iterations, I_D = 5.2497e-06 A, 15 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'keep_on_retry'   : converged True  after 12 iterations, I_D = 5.2497e-06 A, 81 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart'         : converged True  after 12 iterations, I_D = 5.2497e-06 A, 15 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm wire alone, 'restart'         : converged True  after 12 iterations, I_D = 5.2497e-06 A, 81 s
 </pre></div>
 </div>
 </div>
@@ -1290,10 +1308,10 @@ largest relative difference of restart's currents from restart_above_kt's where 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='gate_continuation': converged True  after 69 iterations, I_D = 1.0937e-05 A (sweep 1.0932e-05), source-extension well  11.2 mV, 32 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='gate_continuation': converged True  after 69 iterations, I_D = 1.0937e-05 A (sweep 1.0932e-05), source-extension well  11.2 mV, 120 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='none'             : converged False after 40 iterations, I_D = 6.4775e-06 A (sweep 1.0932e-05), source-extension well  19.5 mV, 20 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.6 V, lone_retry='none'             : converged False after 40 iterations, I_D = 6.4469e-06 A (sweep 1.0932e-05), source-extension well  19.6 mV, 81 s
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.4 V from the semiclassical start: converged True  after  8 iterations
@@ -1303,7 +1321,7 @@ largest relative difference of restart's currents from restart_above_kt's where 
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] alone at 0.55 V from the semiclassical start: converged False after 40 iterations
-notebook run time: 430 s
+notebook run time: 1928 s
 </pre></div>
 </div>
 </div>
@@ -1346,26 +1364,28 @@ notebook run time: 430 s
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bias +0.0000 V, iteration 39: the inner Poisson solve did not converge in 100 steps (residual 4.88e-01); raise poisson_options['max_iter'] or 'max_step'
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bias +0.0000 V, iteration 39: the inner Poisson solve did not converge in 100 steps (residual 4.80e-01); raise poisson_options['max_iter'] or 'max_step'
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='nonlocal_on_retry': converged True  after 69 iterations, I_D = 2.7098e-05 A,  29 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='nonlocal_on_retry': converged True  after 69 iterations, I_D = 2.7098e-05 A, 144 s
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bias +0.0000 V, iteration 39: the inner Poisson solve did not converge in 100 steps (residual 4.88e-01); raise poisson_options['max_iter'] or 'max_step'
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bias +0.0000 V, iteration 39: the inner Poisson solve did not converge in 100 steps (residual 4.80e-01); raise poisson_options['max_iter'] or 'max_step'
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='local'            : converged False after 60 iterations, I_D = 3.0716e-05 A,  24 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='local'            : converged False after 60 iterations, I_D = 3.3745e-05 A, 119 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='nonlocal'         : converged True  after  9 iterations, I_D = 2.7098e-05 A,   4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk alone at 0.4 V, charge_response='nonlocal'         : converged True  after  9 iterations, I_D = 2.7098e-05 A,  23 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk at 0.3 then 0.4 V, 'nonlocal': iterations [5, 4], I_D = [1.9622e-05 2.7096e-05] A, 4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 nm disk at 0.3 then 0.4 V, 'nonlocal': iterations [5, 4], I_D = [1.9622e-05 2.7096e-05] A, 23 s
 source extension: 5.06 ballistic electrons at 0.3 V
   rise    2 mV: electrons -0.064 (-0.002 under the rise), local prediction +0.014, nonlocal -0.048
   rise    5 mV: electrons -0.264 (-0.055 under the rise), local prediction +0.036, nonlocal -0.120
-  rise   10 mV: electrons -0.978 (-0.370 under the rise), local prediction +0.072, nonlocal -0.240
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  rise   10 mV: electrons -0.978 (-0.370 under the rise), local prediction +0.072, nonlocal -0.240
 </pre></div>
 </div>
 </div>
@@ -1434,13 +1454,13 @@ source extension: 5.06 ballistic electrons at 0.3 V
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='thermal_barrier': converged True  after 10 iterations, I_D = 2.88153e-05 A, 0.068 electrons in bound levels,  60 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='thermal_barrier': converged True  after 10 iterations, I_D = 2.88153e-05 A, 0.068 electrons in bound levels, 291 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='thermal'        : converged True  after  9 iterations, I_D = 2.88167e-05 A, 0.017 electrons in bound levels,  56 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='thermal'        : converged True  after  9 iterations, I_D = 2.88167e-05 A, 0.017 electrons in bound levels, 271 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='none'           : converged False after 14 iterations, I_D = 2.88327e-05 A, 0.172 electrons in bound levels,  78 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 pairs x 3 modes alone at 0.4 V, extension_bound_fade='none'           : converged False after 14 iterations, I_D = 2.88327e-05 A, 0.172 electrons in bound levels, 384 s
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>thermal_barrier rise -2, -1, 0, 1, 2, 4 mV: extension electrons 5.118 5.180 5.247 5.366 5.450 5.618 | in bound levels 0.004 0.015 0.030 0.095 0.125 0.180
@@ -1455,14 +1475,14 @@ source extension: 5.06 ballistic electrons at 0.3 V
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a 1 mV rise (thermal fade): electrons +0.0656, chi with the levels +0.0588, without them +0.0539
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='none'           : iterations [6, 6, 9], I_D(0.4 V) = 2.22754e-06 A,  10 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='none'           : iterations [6, 6, 9], I_D(0.4 V) = 2.22754e-06 A,  38 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='thermal_barrier': iterations [6, 6, 17], I_D(0.4 V) = 2.22841e-06 A,  13 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='thermal_barrier': iterations [6, 6, 17], I_D(0.4 V) = 2.22841e-06 A,  56 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='thermal'        : iterations [6, 6, 48], I_D(0.4 V) = 2.22890e-06 A,  26 s
-notebook run time: 739 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[111] sweep to 0.4 V, extension_bound_fade='thermal'        : iterations [6, 6, 48], I_D(0.4 V) = 2.22890e-06 A, 107 s
+notebook run time: 3403 s
 </pre></div>
 </div>
 </div>
@@ -1485,11 +1505,15 @@ to 2e-15. 74 % of the current is the lower [001] valley’s first subband and 25
 higher; the [100]/[010] pairs carry under 1 %. The barrier lies 14 meV above E_F and 17 % of the current
 flows below its top.</p>
 <p><strong>Probes and their Green’s functions.</strong> <code class="docutils literal notranslate"><span class="pre">tridiagonal</span></code> and <code class="docutils literal notranslate"><span class="pre">dense</span></code> give the same probe current and Fermi
-levels to round-off (1e-16), and the recursion takes 1.9 s where the dense inverse takes 23 s on this
-100-slice wire (4.4 against 61 s on the 175 slices of lecture 41.4’s wire): <code class="docutils literal notranslate"><span class="pre">tridiagonal</span></code> is the default.
-Self-consistent with probes of η = 10 meV the current falls from 1.49 to 0.71 µA, and the probes take
-energy from it: the current leaves the source at a mean of +48 meV and enters the drain at −30 meV, the
-same 0.709 µA.</p>
+levels to round-off (4e-15 and 2e-16 eV), and the recursion takes 9.9 s where the dense inverse takes 66 s on
+this 100-slice wire on a machine shared with other runs (4.4 against 61 s on the 175 slices of lecture 41.4’s
+wire): <code class="docutils literal notranslate"><span class="pre">tridiagonal</span></code> is the default. Self-consistent with band-limited probes of η = 10 meV (the default) the
+current falls from 1.49 to 1.37 µA, and the probes take energy from it: the current leaves the source at a mean
+of +37 meV and enters the drain at −10 meV, the same 1.37 µA. With probes at every energy it falls to 0.71 µA:
+their tails under the subband edges fill the source extension, whose lowest subband at its middle sits 92.6 meV
+under E_F against 112.0 meV band-limited, and carry electrons below the barrier’s top. The two forms bracket the
+probes’ effect on the extensions’ charge, one losing each state’s spectral weight under its edge and the other
+filling it from the higher occupation there; a probe that keeps that weight is TODO N166.</p>
 <p><strong>The mixer at high gate voltage.</strong> With <code class="docutils literal notranslate"><span class="pre">restart_above_kt</span></code> and with <code class="docutils literal notranslate"><span class="pre">keep</span></code> every point of the [111] sweep
 converges, the 0.6 V point in 10 iterations, iteration for iteration alike: its growths, near the solution,
 stay within kT/q (1–3 mV), so neither restarts. <code class="docutils literal notranslate"><span class="pre">keep_on_retry</span></code> needs the second start there (40 + 13) and
@@ -1511,7 +1535,7 @@ well comes and goes (5–95 mV deep) and the extension’s electrons jump betwee
 0.1 V does not either; alone at 0.4 and 0.5 V the same wire converges (9 and 14 iterations), at 0.55 V it does
 not. The gate voltage sets it, so <code class="docutils literal notranslate"><span class="pre">gate_continuation</span></code> (default) solves the point again alone at 0.5 V and
 steps up to 0.6 V as a sweep does: 70 iterations (40 lost, 14, 16), 1.0938e-5 A against the sweep’s 1.0932e-5 A
-(6e-4, within the loop’s 0.1 mV), the converged 11.2 mV source well. <code class="docutils literal notranslate"><span class="pre">none</span></code> reports it at 7.95e-6 A,
+(6e-4, within the loop’s 0.1 mV), the converged 11.2 mV source well. <code class="docutils literal notranslate"><span class="pre">none</span></code> reports it at 6.45e-6 A,
 unconverged. A point that converges from the semiclassical start is not touched: the 48 lecture points, the
 sweep above and the 24 calls of 06_01_02’s map (188 iterations) are the same iteration for iteration.</p>
 <p><strong>A gate far above the neutral source.</strong> At the 2 nm disk’s 0.3 V solution the source extension holds 5.06

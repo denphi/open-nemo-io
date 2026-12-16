@@ -1109,7 +1109,10 @@ area A, their SCBA self-energies are local and exact: D = Ξ²k_BT/(ρc²A) and 
 mass m* = 0.48, periodic across. The transverse wave vector k_y is integrated on a uniform grid
 with weights (a/π) Δk_y. In one transverse dimension the density of states peaks at k_y = 0, so
 uniform k_y bins suit it better than the uniform energy bins of the 3-D Si notebook. The mobility
-follows from the slope of R·W against the channel length L. The first-order and Fröhlich
+follows from the slope of R·W against the channel length L. The energy grid starts 60 meV below
+the band edge: the collisional broadening puts states below the edge, and the optical phonons emit
+electrons into them down to ħω below it. A grid that starts at the edge leaves them out, and with
+the optical phonons below the pair came out 6 % high. The first-order and Fröhlich
 couplings need a q-dependent self-energy, one per transverse k (<code class="docutils literal notranslate"><span class="pre">mobility.sheet_mechanisms</span></code>,
 <code class="docutils literal notranslate"><span class="pre">scattering.KCoupledPhonon</span></code>). They are left out here, of the NEGF and of its Boltzmann reference
 alike; <code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility</span></code> runs them.</p>
@@ -1123,9 +1126,19 @@ only in long channels, and the slope of R(L) settles slowly.</p>
 <span class="n">T_HOP</span> <span class="o">=</span> <span class="n">H2M</span> <span class="o">/</span> <span class="p">(</span><span class="n">valley</span><span class="o">.</span><span class="n">mass</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span>
 <span class="n">MAT</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">tb</span><span class="o">.</span><span class="n">single_band_material</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">hopping</span><span class="o">=-</span><span class="n">T_HOP</span><span class="p">)</span>
 <span class="n">EC</span> <span class="o">=</span> <span class="o">-</span><span class="mi">4</span> <span class="o">*</span> <span class="n">T_HOP</span>  <span class="c1"># bottom of the square-lattice band</span>
+<span class="c1"># The energy grid starts 60 meV below the band edge, as in book 15_09_03's runs: the SCBA's broadened</span>
+<span class="c1"># tail below the edge and the optical phonons' emission into it (down to the homopolar 50 meV) hold</span>
+<span class="c1"># electrons, and a grid from the edge leaves them out (the 40-80 nm q-independent pair 5.9 % high, N163)</span>
+<span class="n">GRID_BOTTOM</span> <span class="o">=</span> <span class="mf">0.06</span>
+<span class="c1"># 1e-4, not solve_adaptive's 1e-3: the slope of two R·W needs each to better than 1e-3 gives (the</span>
+<span class="c1"># acoustic 40-80 nm pair 0.8 % low at 1e-3, book 15_09_03)</span>
+<span class="n">GRID_TOL</span> <span class="o">=</span> <span class="mf">1e-4</span>
+<span class="c1"># 40 refinement passes, not solve_adaptive's 20: at 1e-4 the 200 K, 80 nm grid of the four mechanisms kept</span>
+<span class="c1"># 9 of 876 intervals flagged after 20 (the 40-80 nm pair 986.51 against 986.58 cm²/Vs refined)</span>
+<span class="n">MAX_REFINEMENTS</span> <span class="o">=</span> <span class="mi">40</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">rw_negf</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">mechanisms</span><span class="p">,</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">n_perp</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">emax_kt</span><span class="o">=</span><span class="mf">16.0</span><span class="p">,</span> <span class="n">grid_tol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rw_negf</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">mechanisms</span><span class="p">,</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">n_perp</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">emax_kt</span><span class="o">=</span><span class="mf">16.0</span><span class="p">,</span> <span class="n">grid_tol</span><span class="o">=</span><span class="n">GRID_TOL</span><span class="p">):</span>
     <span class="c1"># R W (Ohm nm) for each length (slabs of a), and the sheet density (1/m^2)</span>
     <span class="n">kt</span> <span class="o">=</span> <span class="n">KB</span> <span class="o">*</span> <span class="n">temperature</span>
     <span class="n">kedges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">emax_kt</span> <span class="o">*</span> <span class="n">kt</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">T_HOP</span><span class="p">))</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span> <span class="n">n_perp</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -1138,7 +1151,8 @@ only in long channels, and the slope of R(L) settles slowly.</p>
         <span class="n">dev</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="n">nemo</span><span class="o">.</span><span class="n">structures</span><span class="o">.</span><span class="n">lattice</span><span class="o">.</span><span class="n">simple_cubic</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">cells</span><span class="o">=</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">periodic</span><span class="o">=</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,))</span>
         <span class="n">h</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">tb</span><span class="o">.</span><span class="n">SlaterKoster</span><span class="p">(</span><span class="n">MAT</span><span class="p">)</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="n">dev</span><span class="p">)</span>
         <span class="n">r</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">DissipativeTransport</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">local</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span><span class="o">.</span><span class="n">solve_adaptive</span><span class="p">(</span>
-            <span class="n">EC</span> <span class="o">+</span> <span class="mf">1e-4</span><span class="p">,</span> <span class="n">EC</span> <span class="o">+</span> <span class="n">emax_kt</span> <span class="o">*</span> <span class="n">kt</span><span class="p">,</span> <span class="n">EC</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">EC</span> <span class="o">-</span> <span class="mf">0.101</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">ks</span><span class="p">,</span> <span class="n">kweights</span><span class="o">=</span><span class="n">kw</span><span class="p">,</span> <span class="n">n0</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">grid_tol</span><span class="o">=</span><span class="n">grid_tol</span><span class="p">)</span>
+            <span class="n">EC</span> <span class="o">-</span> <span class="n">GRID_BOTTOM</span><span class="p">,</span> <span class="n">EC</span> <span class="o">+</span> <span class="n">emax_kt</span> <span class="o">*</span> <span class="n">kt</span><span class="p">,</span> <span class="n">EC</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">EC</span> <span class="o">-</span> <span class="mf">0.101</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">ks</span><span class="p">,</span> <span class="n">kweights</span><span class="o">=</span><span class="n">kw</span><span class="p">,</span> <span class="n">n0</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">grid_tol</span><span class="o">=</span><span class="n">grid_tol</span><span class="p">,</span>
+            <span class="n">max_refinements</span><span class="o">=</span><span class="n">MAX_REFINEMENTS</span><span class="p">)</span>
         <span class="n">rw</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">0.001</span> <span class="o">/</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">current</span> <span class="o">/</span> <span class="n">A</span><span class="p">))</span>  <span class="c1"># 1 mV across: R W in Ohm nm</span>
         <span class="n">d</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"density"</span><span class="p">]</span>
         <span class="n">dens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">A</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">1e18</span><span class="p">)</span>
@@ -1167,17 +1181,17 @@ only in long channels, and the slope of R(L) settles slowly.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/0119b45ac2bca532c147fd864c701d2a645a52830cc9125375240eb82569003c.png" src="../../_images/0119b45ac2bca532c147fd864c701d2a645a52830cc9125375240eb82569003c.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>L =   40-  80 nm: NEGF µ =   909 cm²/Vs  (Boltzmann 896; ratio 1.014)
-L =   80- 160 nm: NEGF µ =   937 cm²/Vs  (Boltzmann 896; ratio 1.046)
-L =  160- 320 nm: NEGF µ =   947 cm²/Vs  (Boltzmann 896; ratio 1.057)
-(45 s)
+<img alt="../../_images/1c2ddda8b542f9f1b6b3518377118969de5aadedadee19d61ac999315a24c93d.png" src="../../_images/1c2ddda8b542f9f1b6b3518377118969de5aadedadee19d61ac999315a24c93d.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>L =   40-  80 nm: NEGF µ =   908 cm²/Vs  (Boltzmann 896; ratio 1.013)
+L =   80- 160 nm: NEGF µ =   933 cm²/Vs  (Boltzmann 896; ratio 1.041)
+L =  160- 320 nm: NEGF µ =   944 cm²/Vs  (Boltzmann 896; ratio 1.054)
+(112 s)
 </pre></div>
 </div>
 </div>
 </div>
 <p>The slope keeps falling slowly with length. The mobility taken between 160 and 320 nm is 4 %
-above the 40–80 nm value and 6 % above the Boltzmann value. The excess is not a matter of
+above the 40–80 nm value and 5 % above the Boltzmann value. The excess is not a matter of
 length alone. The next cell keeps L/λ fixed (the lengths scale as 1/Ξ²) and changes the coupling.
 That changes the collisional broadening ħ/τ, which the SCBA includes and Boltzmann leaves out,
 relative to k_BT.</p>
@@ -1197,28 +1211,28 @@ relative to k_BT.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ξ × 0.5: ħ/τ = 0.67 meV = 0.026 k_BT, L = 160-320 nm: NEGF / Boltzmann = 0.986
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ξ × 0.5: ħ/τ = 0.67 meV = 0.026 k_BT, L = 160-320 nm: NEGF / Boltzmann = 0.980
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ξ × 1.0: ħ/τ = 2.69 meV = 0.104 k_BT, L = 40-80 nm: NEGF / Boltzmann = 1.013
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ξ × 2.0: ħ/τ = 10.77 meV = 0.416 k_BT, L = 10-20 nm: NEGF / Boltzmann = 1.172
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ξ × 2.0: ħ/τ = 10.77 meV = 0.416 k_BT, L = 10-20 nm: NEGF / Boltzmann = 1.143
 </pre></div>
 </div>
 </div>
 </div>
 <p>At a fixed L/λ the ratio grows with ħ/τ:</p>
 <ul class="simple">
-<li><p>0.99 at 0.03 k_BT;</p></li>
+<li><p>0.98 at 0.03 k_BT;</p></li>
 <li><p>1.01 at MoS₂’s 0.10 k_BT;</p></li>
-<li><p>1.17 at 0.42 k_BT.</p></li>
+<li><p>1.14 at 0.42 k_BT.</p></li>
 </ul>
 <p>The fixed-L/λ channels (1.2–2.4 λ) underestimate the diffusive limit by the same few percent at
 every coupling. So the change along the scan is the broadening. It shrinks as the scattering
 weakens, and goes to zero within about 1 %: in long channels (to 20 λ) on a converged transverse
-grid (192 points, <code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility/README.md</span></code>) the diffusive ratio is 1.22, 1.07 and 1.02 at
-Ξ × 2, 1 and 0.5, and extrapolates to about 1.005 at ħ/τ → 0.</p>
+grid (192 points, <code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility/README.md</span></code>) the diffusive ratio is 1.19, 1.07 and 1.02 at
+Ξ × 2, 1 and 0.5, and extrapolates to 1.007 at ħ/τ → 0.</p>
 <p>A 2-D sheet is more sensitive to this than a 3-D crystal. Its density of states is a step at the
 band edge, so broadened states below the edge carry weight, where a 3-D √ε density of states
 vanishes. The 3-D Si notebook agrees to 1–2 % at a similar ħ/τ. At MoS₂’s acoustic coupling the
@@ -1243,22 +1257,23 @@ diffusive SCBA mobility of the sheet is about 7 % above the Boltzmann one.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T = 200 K: Boltzmann   971, NEGF  1033 cm²/Vs (ratio 1.064; 14 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T = 200 K: Boltzmann   971, NEGF   987 cm²/Vs (ratio 1.016; 52 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T = 300 K: Boltzmann   523, NEGF   570 cm²/Vs (ratio 1.090; 20 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T = 300 K: Boltzmann   523, NEGF   539 cm²/Vs (ratio 1.029; 54 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T = 400 K: Boltzmann   347, NEGF   380 cm²/Vs (ratio 1.098; 28 s)
-gamma (200-400 K): Boltzmann 1.49, NEGF 1.44
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T = 400 K: Boltzmann   347, NEGF   358 cm²/Vs (ratio 1.033; 69 s)
+gamma (200-400 K): Boltzmann 1.49, NEGF 1.46
 </pre></div>
 </div>
 </div>
 </div>
 <p>With the optical phonons the NEGF follows the Boltzmann solution through the emission and
 absorption thresholds of the 41.3 and 50 meV phonons, which set most of the temperature dependence.
-It sits 6–10 % above it, more at higher temperature, where the scattering and so the broadening are
-stronger. γ is 1.44 against Boltzmann’s 1.49 over 200–400 K.</p>
+It sits 2–3 % above it (1.016, 1.029 and 1.033 at 200, 300 and 400 K), more at higher temperature,
+where the scattering and so the broadening are stronger. γ is 1.46 against Boltzmann’s 1.49 over
+200–400 K.</p>
 <p><strong>What to take away.</strong></p>
 <ul class="simple">
 <li><p>Kaasbjerg et al.’s Table I, transcribed and checked twice, gives their mobility to 3 % and
@@ -1268,14 +1283,16 @@ paper and come from its Fig. 3 (the LO at its K-point branch, as Li et al. 2013 
 <li><p>The q-independent part of the model (acoustic and zero-order phonons) enters NEGF exactly as
 local SCBA self-energies on any lattice.</p></li>
 <li><p>On a 2-D sheet the SCBA mobility is the Boltzmann one up to collisional broadening, which grows
-with ħ/τ relative to k_BT. It is 6–10 % at MoS₂’s couplings, and a sheet shows it more than a
-3-D crystal. The diffusive limit also needs longer channels than in 3-D, because a
+with ħ/τ relative to k_BT. At MoS₂’s couplings it is 2–3 % between 40 and 80 nm with the four
+q-independent phonons, and about 7 % in the acoustic phonons’ diffusive limit. A sheet shows it
+more than a 3-D crystal. The diffusive limit also needs longer channels than in 3-D, because a
 constant τ gives a mean free path that grows with energy.</p></li>
 <li><p>The first-order and Fröhlich couplings need q-dependent self-energies, and the exact Boltzmann
 solution as the reference (<code class="docutils literal notranslate"><span class="pre">mobility.bte_mobility</span></code>), since the RTA is exact only for isotropic
-couplings. With the first-order phonons a 40–80 nm sheet gives 783 cm²/Vs, 1.054 times the
-exact solution’s 743: the broadening the local phonons show at those lengths, not the RTA’s
-782 (<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility</span></code>).</p></li>
+couplings. With the first-order phonons a 40–80 nm sheet gives 774 cm²/Vs, 1.041 times the
+exact solution’s 743 and below the RTA’s 782: the SCBA’s excess is over the exact solution, its
+reference, not the RTA (<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility</span></code>, with the
+energy grid from 60 meV below the band edge).</p></li>
 <li><p>Backman et al.’s ab-initio 221 cm²/Vs for MoS₂ includes the Q valley. With K only, this model
 is the paper’s 410 cm²/Vs. The Q valley and the K–Q couplings still need a source
 (<code class="docutils literal notranslate"><span class="pre">docs/papers/backman2024_phonon_limited_2d.md</span></code>).</p></li>

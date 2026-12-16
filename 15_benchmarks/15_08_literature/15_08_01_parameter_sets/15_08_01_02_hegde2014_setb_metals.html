@@ -961,6 +961,14 @@ of the contact’s mean rule.</p>
 <p>The bulk numbers are computed here. The wires and the contact come from the benchmark runs in
 <code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_02_hegde2014_setb_metals/data</span></code> (<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_08_literature/15_08_01_parameter_sets/15_08_01_02_hegde2014_setb_metals/README.md</span></code>),
 since the large wires take hours.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> Differences between open-nemo and the reference in this notebook are not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. They are kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Hegde 2014 SETB Cu (issue #72)</p></li>
+<li><p>Guinea 1983 Ag/Si(111) (issue #73)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

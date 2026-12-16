@@ -961,12 +961,12 @@ the window its line needs then (<code class="docutils literal notranslate"><span
 phonon alone broadens, and the SCBA started on its every fourth energy (<code class="docutils literal notranslate"><span class="pre">start_grid</span></code>); 12. how far the
 stop is from the fixed point along the secants’ slowest mode (<code class="docutils literal notranslate"><span class="pre">slow_mode_hold</span></code>); 13. a quasi-bound line
 that Re Σ^R moves off its window (<code class="docutils literal notranslate"><span class="pre">quasi_bound_lines</span></code>).</p>
-<p>This notebook sets <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, the overlap of the inelastic shift operators its stored results were
-made with; the default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, takes <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> where the grid holds ħω (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9, compares the two).</p>
+<p>The shift operators’ overlap is the default, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=auto</span></code> (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9):
+the trapezoid, the exact shift, on the uniform grids of sections 2–4, 11 and 12, whose steps divide ħω, and
+<code class="docutils literal notranslate"><span class="pre">exact</span></code> on the self-consistent loops’ band-edge grids (sections 5, 8–10 and 13), which hold no phonon energy.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -977,9 +977,6 @@ made with; the default, <code class="docutils literal notranslate"><span class="
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">style</span>
 
 <span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1"># the stored results below were made with the shift operators' exact overlap; the default is "auto"</span>
-<span class="c1"># (10_01_01_electron_phonon_scba, section 9)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SHIFT_OVERLAP"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"exact"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">chain_g</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">eta</span><span class="p">):</span>
@@ -1032,7 +1029,7 @@ the spacing.</p>
 broadened chain (η = 50 meV), 2.5 meV spacing: max |Re G − transform| = 3.3e-04 of 1.79
 </pre></div>
 </div>
-<img alt="../../_images/e19c7a99a15249561b1aaa626618d4dd1207d490c1150bf5381bced3d3ea8317.png" src="../../_images/e19c7a99a15249561b1aaa626618d4dd1207d490c1150bf5381bced3d3ea8317.png" />
+<img alt="../../_images/79d87079f7db1927ab5d80414491cf309e7ce4d4305ba17baf5d4d91252d59f8.png" src="../../_images/79d87079f7db1927ab5d80414491cf309e7ce4d4305ba17baf5d4d91252d59f8.png" />
 </div>
 </div>
 </section>
@@ -1076,12 +1073,12 @@ absorption term Re G(E_c + ħω) = 0 (inside a 1-D band G_ii is imaginary), so</
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N = 0.169; analytic ΔE_c = -25.98 meV
   principal_part='off'         Re Σ^R(E_c) =    0.00 meV
-  principal_part='fft'         Re Σ^R(E_c) =  -26.09 meV
-  principal_part='quadrature'  Re Σ^R(E_c) =  -26.09 meV
+  principal_part='fft'         Re Σ^R(E_c) =  -26.08 meV
+  principal_part='quadrature'  Re Σ^R(E_c) =  -26.08 meV
   the broadening is unchanged: max |Δ Im Σ| = 0.0e+00
 </pre></div>
 </div>
-<img alt="../../_images/abf56282b48b7b9bcdf9e7eab4689a6421ce8442aafe9e755edeb3df9fda406a.png" src="../../_images/abf56282b48b7b9bcdf9e7eab4689a6421ce8442aafe9e755edeb3df9fda406a.png" />
+<img alt="../../_images/fedf018e575b58337a7a6f4bdfc50c18e6d8dfb4f966f6c1302790db7f6ff238.png" src="../../_images/fedf018e575b58337a7a6f4bdfc50c18e6d8dfb4f966f6c1302790db7f6ff238.png" />
 </div>
 </div>
 </section>
@@ -1133,17 +1130,30 @@ shifted edge, so the self-consistent shift is the Born value.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>principal_part='off'   converged True in 40 iterations (0.97 s)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/53/v81y030d3y51nbzr_58b82fw0000gn/T/ipykernel_93700/1929797230.py:9: RuntimeWarning: 1 line(s) of the spectral function are narrower than 3 grid steps and hold more than 1e-3 of the density (the first at -2.05 eV: sampled width 0.011 eV on a 0.005 eV step), a level bound below the leads' bands as a rule: the grid samples the line, and the density there is off by about 50 % x step / width; refine the grid about it, or let a self-consistent loop's charge model count it (attrs['narrow_lines'])
+  eq[method] = nemo.DissipativeTransport(h, [m], tol=1e-7).solve(E, -2.3, -2.3, T)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>principal_part='auto'  converged True in 65 iterations (2.18 s)
-SCBA band-edge shift E* − E_c: -26.18 meV mid-chain (-26.53 to -26.18 meV along it); Born -25.98 meV
-electrons mid-chain (μ 0.3 eV below the band): × 2.47 with the principal part (a rigid shift of a non-degenerate band: exp(|ΔE_c|/k_BT) = 2.73)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>principal_part='off'   converged True in 30 iterations (0.39 s)
 </pre></div>
 </div>
-<img alt="../../_images/36d5b611d273f9bf8812fdb452c41e182b67fe0affef98b36bcdac135fac2b2a.png" src="../../_images/36d5b611d273f9bf8812fdb452c41e182b67fe0affef98b36bcdac135fac2b2a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>principal_part='auto'  converged True in 29 iterations (0.23 s)
+SCBA band-edge shift E* − E_c: -26.17 meV mid-chain (-26.59 to -26.17 meV along it); Born -25.98 meV
+electrons mid-chain (μ 0.3 eV below the band): × 2.37 with the principal part (a rigid shift of a non-degenerate band: exp(|ΔE_c|/k_BT) = 2.73)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/53/v81y030d3y51nbzr_58b82fw0000gn/T/ipykernel_93700/1929797230.py:9: RuntimeWarning: 1 line(s) of the spectral function are narrower than 3 grid steps and hold more than 1e-3 of the density (the first at -2.12 eV: sampled width 0.013 eV on a 0.005 eV step), a level bound below the leads' bands as a rule: the grid samples the line, and the density there is off by about 50 % x step / width; refine the grid about it, or let a self-consistent loop's charge model count it (attrs['narrow_lines'])
+  eq[method] = nemo.DissipativeTransport(h, [m], tol=1e-7).solve(E, -2.3, -2.3, T)
+</pre></div>
+</div>
+<img alt="../../_images/ac68aff2617d51662549be6a6a77dd8cf629e29f75daf639e0238217c8ce383d.png" src="../../_images/ac68aff2617d51662549be6a6a77dd8cf629e29f75daf639e0238217c8ce383d.png" />
 </div>
 </div>
+<p>The warnings are the SCBA’s note of a line narrower than three grid steps below the leads’ band
+(<code class="docutils literal notranslate"><span class="pre">attrs[&quot;narrow_lines&quot;]</span></code>): a phonon replica of the band edge, at −2.05 eV without the principal part and
+−2.12 eV with it, 10–13 meV wide. This grid’s 5 meV step holds ħω, so the default overlap takes the
+trapezoid, the exact shift, there; <code class="docutils literal notranslate"><span class="pre">exact</span></code> spreads each shift over a grid step, widens the replicas past the
+test and takes 40 and 65 iterations (the shift −26.18 meV, the electrons × 2.47).</p>
 <p>Biased, the lowered band in the device raises the current; current stays conserved, and the two
 transform methods give the same numbers (the grid is uniform, so <code class="docutils literal notranslate"><span class="pre">auto</span></code> is <code class="docutils literal notranslate"><span class="pre">fft</span></code>).</p>
 <div class="cell docutils container">
@@ -1164,10 +1174,18 @@ transform methods give the same numbers (the grid is uniform, so <code class="do
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   μ_L, μ_R (eV)        I off        I fft  I quadrature    gain  iterations
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   -2.10, -2.15    1.1532e-08   1.2919e-08    1.2919e-08   1.120    43 → 64
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/53/v81y030d3y51nbzr_58b82fw0000gn/T/ipykernel_93700/2855357882.py:6: RuntimeWarning: 1 line(s) of the spectral function are narrower than 3 grid steps and hold more than 1e-3 of the density (the first at -2.05 eV: sampled width 0.011 eV on a 0.005 eV step), a level bound below the leads' bands as a rule: the grid samples the line, and the density there is off by about 50 % x step / width; refine the grid about it, or let a self-consistent loop's charge model count it (attrs['narrow_lines'])
+  r = nemo.DissipativeTransport(h, [m], tol=1e-7).solve(E, mu_l, mu_r, T)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   -1.90, -1.95    1.4217e-06   1.4773e-06    1.4773e-06   1.039    29 → 31
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/53/v81y030d3y51nbzr_58b82fw0000gn/T/ipykernel_93700/2855357882.py:6: RuntimeWarning: 2 line(s) of the spectral function are narrower than 3 grid steps and hold more than 1e-3 of the density (the first at -2.12 eV: sampled width 0.014 eV on a 0.005 eV step), a level bound below the leads' bands as a rule: the grid samples the line, and the density there is off by about 50 % x step / width; refine the grid about it, or let a self-consistent loop's charge model count it (attrs['narrow_lines'])
+  r = nemo.DissipativeTransport(h, [m], tol=1e-7).solve(E, mu_l, mu_r, T)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   -2.10, -2.15    1.1450e-08   1.2923e-08    1.2923e-08   1.129    42 → 66
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   -1.90, -1.95    1.4226e-06   1.4782e-06    1.4782e-06   1.039    16 → 36
 </pre></div>
 </div>
 </div>
@@ -1212,22 +1230,20 @@ the principal part is ≈ −3 meV at the edge and moves the current by less tha
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> energies  columns  fft (uniform)  quadrature (random grid)
-      500     2000        48.8 ms                 23.9 ms
+      500     2000         3.8 ms                  2.9 ms
+     1000     2000        10.5 ms                 10.2 ms
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     1000     2000       258.0 ms                 76.6 ms
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     2000     2000       398.2 ms                260.6 ms
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     2000     2000        29.1 ms                 43.9 ms
 
 effective-mass chains, window [−0.05, 0.35] eV (the band is 2.4 eV wide):
-  10 nm: I(auto)/I(off) = 0.9967, Re Σ^R(E_c) = -3.3 meV, iterations 21 → 26
+  10 nm: I(auto)/I(off) = 0.9967, Re Σ^R(E_c) = -3.3 meV, iterations 10 → 19
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  20 nm: I(auto)/I(off) = 0.9946, Re Σ^R(E_c) = -2.9 meV, iterations 22 → 28
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  20 nm: I(auto)/I(off) = 0.9946, Re Σ^R(E_c) = -2.9 meV, iterations 12 → 28
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  40 nm: I(auto)/I(off) = 0.9920, Re Σ^R(E_c) = -2.6 meV, iterations 28 → 34
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  40 nm: I(auto)/I(off) = 0.9921, Re Σ^R(E_c) = -2.6 meV, iterations 16 → 34
 </pre></div>
 </div>
 </div>
@@ -1241,7 +1257,7 @@ the charge model then counts the state apart from what the SCBA’s G^n holds of
 broadens that line to Γ_s, and with the principal part Re Σ^R also moves it, to
 E* = E_b + Re Σ_s(E*) (Σ_s: the state’s weighted mean of the local Σ^R). A line 0.6 meV wide moved
 by 2 meV lies inside one 1.5 meV cell of the default 2 meV grid, which does not resolve it: the SCBA
-then rests with the line 0.35 meV past its place, 0.26 meV wide, and the well 1 % too full.
+then rests with the line 1.05 meV short of its place, 0.17 meV wide, and the well 0.1 % too full.
 <code class="docutils literal notranslate"><span class="pre">bound_lines=</span></code> (or <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SCBA_BOUND_LINES</span></code>) chooses the grid there. <code class="docutils literal notranslate"><span class="pre">&quot;shifted&quot;</span></code> (the default until
 2026-11-11; <code class="docutils literal notranslate"><span class="pre">&quot;resolved&quot;</span></code>, the default since, gives every broadened line a window, §10)
 gives each line moved by over Γ_s/2 a Lorentzian window at E* of width Γ_s (the windows the
@@ -1339,12 +1355,12 @@ plus the charge model’s correction, over the state.</p>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bound state E_b = -2.3267 eV
  bound_lines      grid  energies  converged  iterations  grids   E* − E_b       Γ_s  n_well/ref  count/state    time
-        bare  2.00 meV      1759       True         153      3   2.32 meV  0.26 meV     1.01032      1.01377    6.8 s
-     shifted  2.00 meV      2363       True          65      4   1.98 meV  0.63 meV     1.00039      1.00197    6.6 s
-        bare  0.25 meV     13335       True          84      2   1.97 meV  0.62 meV     1.00000      1.00150   81.5 s
+        bare  2.00 meV      1759       True         196      3   0.92 meV  0.17 meV     1.00099      1.00249    1.9 s
+     shifted  2.00 meV      2343       True          95      4   1.99 meV  0.64 meV     1.00031      1.00188    2.0 s
+        bare  0.25 meV     13335       True          66      2   1.97 meV  0.62 meV     1.00000      1.00151    7.8 s
 </pre></div>
 </div>
-<img alt="../../_images/1e8d09972e6496dc42b293abce9c4f94fbfa889ba6cc5efae3f29684006c974e.png" src="../../_images/1e8d09972e6496dc42b293abce9c4f94fbfa889ba6cc5efae3f29684006c974e.png" />
+<img alt="../../_images/ff390771f21806200272c914c28801a195a678c8dd084a1958b1185c7d62bcf2.png" src="../../_images/ff390771f21806200272c914c28801a195a678c8dd084a1958b1185c7d62bcf2.png" />
 </div>
 </div>
 </section>
@@ -1402,9 +1418,7 @@ bulk Si.</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  final_valleys = 6: D × 6.997, the default 6.465
   final_valleys = 1: D × 1.166, the default 1.077
   final_valleys = 4: final_valleys = 4 with a device band edge read as Δ valleys (the device's band edge: 4 states within 100 meV,  ...
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Si0.8Ge0.2 VCA wire (vca(boykin2004_sp3d5s,boykin2004_sp3d5s)): n_tot = 0.570, valleys along (1, 2); bulk reference bulk Si(1-x)Ge(x), x=0.2, vca(boykin2004_sp3d5s,boykin2004_sp3d5s): n_tot = 0.686 (bulk Si, the fallback before: 0.698)
+Si0.8Ge0.2 VCA wire (vca(boykin2004_sp3d5s,boykin2004_sp3d5s)): n_tot = 0.570, valleys along (1, 2); bulk reference bulk Si(1-x)Ge(x), x=0.2, vca(boykin2004_sp3d5s,boykin2004_sp3d5s): n_tot = 0.686 (bulk Si, the fallback before: 0.698)
 </pre></div>
 </div>
 </div>
@@ -1486,16 +1500,16 @@ around the edge (each solves on its own); the table compares G^n there, relative
  edge_step max_iter converged iterations  residual  G^n at the edge vs ref Newton energies their solves    time
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  anderson      150     False        150   1.4e-02                 4.0e-01               0            0   5.6 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  anderson      150     False        150   1.4e-02                 4.0e-01               0            0   1.1 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  anderson      600     False        600   1.5e-02                 4.0e-01               0            0  21.1 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  anderson      600     False        600   1.4e-02                 4.0e-01               0            0   3.8 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    newton      400      True         84   8.7e-09                 1.4e-08              18          721   4.0 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    newton      400      True         84   8.7e-09                 1.4e-08              18          725   0.8 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>20 nm chain, 2561 energies, no principal part: Anderson 704 iterations, Newton 79 (1 energies stalled); electrons 8.2345217387 and 8.2345214686
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>20 nm chain, 2561 energies, no principal part: Anderson 685 iterations, Newton 79 (1 energies stalled); electrons 8.2345217428 and 8.2345214686
 10 nm chain, 321 energies, no principal part: Anderson 38 iterations, Newton 38 (0 energies stalled); electrons 4.1200878599 and 4.1200878599
 </pre></div>
 </div>
@@ -1504,8 +1518,8 @@ around the edge (each solves on its own); the table compares G^n there, relative
 <p>Anderson leaves G^n around the edge 0.40 of its maximum off after 150 and after 600 iterations: the
 edge energies sit on the wrong branch, and the residual, which with this mechanism also reads Σ^R energy by
 energy (section 8), stays at 1e-2 to 0.3. With Newton steps for the 18 stalled energies the SCBA converges in 84
-iterations, G^n within 1.4e-8 of the damped reference, for 721 extra energy solves, a quarter of one
-iteration’s 2561. Without the principal part the same chain stops after 704 Anderson iterations with
+iterations, G^n within 1.4e-8 of the damped reference, for 725 extra energy solves, a quarter of one
+iteration’s 2561. Without the principal part the same chain stops after 685 Anderson iterations with
 8.2345217 electrons and with Newton after 79 at 8.2345215 (with <code class="docutils literal notranslate"><span class="pre">stop=&quot;integrated&quot;</span></code> Anderson stopped after 183,
 2e-5 off, and Newton after 59). An SCBA that does not stall (the 10 nm chain) never meets the stall test and is
 the same to the last digit either way. In the test suite Newton steps acted in 6 of 509 SCBA solves, each in
@@ -1606,18 +1620,18 @@ being a tight solve of the same grid (tol 1e-12).</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                stop    tol iterations  most    time worst Γ error worst density
-          integrated  1e-05       21.1    46   1.8 s    2.0e-03 eV       1.2e-02
-          integrated  1e-06       31.4    47   2.9 s    4.7e-04 eV       1.2e-02
-          integrated  1e-08       47.8    69   4.9 s    4.3e-07 eV       1.5e-06
-          per_energy  1e-05       38.6    62   3.8 s    4.6e-04 eV       1.2e-02
-          per_energy  1e-06       46.5    66   4.8 s    8.2e-05 eV       6.8e-04
-          per_energy  1e-08       51.7    78   5.4 s    1.3e-08 eV       3.5e-07
- per_energy_retarded  1e-05       43.2    64   4.4 s    1.1e-05 eV       1.4e-04
- per_energy_retarded  1e-06       47.7    71   5.2 s    8.3e-08 eV       2.8e-07
- per_energy_retarded  1e-08       53.0    79   5.8 s    3.3e-10 eV       8.9e-09
+          integrated  1e-05       21.1    46   0.9 s    2.0e-03 eV       1.2e-02
+          integrated  1e-06       31.4    47   1.3 s    4.7e-04 eV       1.2e-02
+          integrated  1e-08       47.8    69   2.1 s    4.3e-07 eV       1.5e-06
+          per_energy  1e-05       38.6    62   1.7 s    4.6e-04 eV       1.2e-02
+          per_energy  1e-06       46.5    66   2.0 s    8.2e-05 eV       6.8e-04
+          per_energy  1e-08       51.7    78   2.3 s    1.3e-08 eV       3.5e-07
+ per_energy_retarded  1e-05       43.2    64   1.9 s    1.1e-05 eV       1.4e-04
+ per_energy_retarded  1e-06       47.7    71   2.1 s    8.3e-08 eV       2.8e-07
+ per_energy_retarded  1e-08       53.0    79   2.4 s    3.3e-10 eV       8.9e-09
 </pre></div>
 </div>
-<img alt="../../_images/39927159d811924005227cfd7dc9b357018366f457361273f744a94e2d097e63.png" src="../../_images/39927159d811924005227cfd7dc9b357018366f457361273f744a94e2d097e63.png" />
+<img alt="../../_images/9b87cfff9ec7710054ea53165c9ce168a5f286884ac83ec496ade65bdd642866.png" src="../../_images/9b87cfff9ec7710054ea53165c9ce168a5f286884ac83ec496ade65bdd642866.png" />
 </div>
 </div>
 <p>Each row reads 52 grids. At the default tol 1e-5 the integrated test leaves up to 2.0e-3 eV in Γ and 1.2 % in
@@ -1690,9 +1704,7 @@ energy; reading it costs about 4 % of an iteration on a 200-site chain, whose ke
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  chain, elastic with Re Σ  per_energy_retarded      35, 2.6e-06          40, 3.3e-07     40
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            chain, elastic  per_energy_retarded      25, 2.5e-06          28, 5.6e-07     28
+            chain, elastic  per_energy_retarded      25, 2.5e-06          28, 5.6e-07     28
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  chain, elastic + optical  per_energy_retarded      22, 2.2e-07          22, 2.2e-07     22
@@ -1709,12 +1721,8 @@ start=auto, per_energy_retarded, tol 1e-7: converged True in 31 iterations, resi
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>start=zero, per_energy_retarded, tol 1e-7: converged False in 500 iterations, residual 4.1e-07
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a node 11 µeV inside the fold, edge_step=anderson: 800 iterations, 0 Newton solves, converged False
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a node 11 µeV inside the fold, edge_step=anderson: 305 iterations, 0 Newton solves, converged True
 a node 11 µeV inside the fold, edge_step=newton: 66 iterations, 78 Newton solves, converged True
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_32284/473691992.py:27: RuntimeWarning: SCBA: not converged in 800 iterations (residual 8.25e+00); the result is the last iterate (attrs['converged'] is False)
-  return tr.solve(grid, mu8, mu8, T8)
 </pre></div>
 </div>
 </div>
@@ -1731,7 +1739,7 @@ broadened start’s), but it never falls, and which branch an energy takes is wh
 damped steps for good, and beside a fold the map’s slow eigenvalue is complex: they spiral in at 0.994 a step
 (2313 iterations at tol 1e-12 on the last grid above). It now returns to Newton’s steps once they have taken its
 residual down by 1e-3, from a Γ &gt; 0 near the root, which keeps Newton on it: 66 iterations, where Anderson
-alone has not converged after 800 (305 in the run of 2026-11-03). <code class="docutils literal notranslate"><span class="pre">integrated</span></code> and <code class="docutils literal notranslate"><span class="pre">per_energy</span></code> remain available, by <code class="docutils literal notranslate"><span class="pre">stop=</span></code> or <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SCBA_STOP</span></code>, and reproduce runs made
+alone takes 305. <code class="docutils literal notranslate"><span class="pre">integrated</span></code> and <code class="docutils literal notranslate"><span class="pre">per_energy</span></code> remain available, by <code class="docutils literal notranslate"><span class="pre">stop=</span></code> or <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SCBA_STOP</span></code>, and reproduce runs made
 before 2026-11-02 apart from that return to Newton.</p>
 </section>
 <section id="a-damped-step-that-overshoots-opennemo-scba-overshoot-dissipativetransport-overshoot">
@@ -1811,22 +1819,22 @@ potentials 1e-14 apart, to count what rounding does when a loop sits on this edg
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> principal part     tol     overshoot  converged  iterations  growths in a row  n_well (1e21 /cm³)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-05  keep_history       6/6     60–82                   2      4.61704–4.62093
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-05  keep_history       6/6     60–82                   2      4.61688–4.62100
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-05       restart       6/6     60–82                   2      4.61704–4.62093
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-05       restart       6/6     60–82                   2      4.61688–4.62100
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-07  keep_history       6/6    125–247                  2      4.61699–4.62071
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-07  keep_history       6/6    106–226                  2      4.61687–4.62098
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-07       restart       6/6    125–247                  2      4.61699–4.62071
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-07       restart       6/6    106–226                  2      4.61687–4.62098
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-08  keep_history       6/6    247–433                  2      4.61699–4.62071
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-08  keep_history       6/6    247–333                  2      4.61687–4.62098
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-08       restart       6/6    247–433                  2      4.61699–4.62071
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>           auto   1e-08       restart       6/6    247–333                  2      4.61687–4.62098
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            off   1e-08  keep_history       6/6    101–101                  2      4.62242–4.62242
@@ -1840,9 +1848,9 @@ potentials 1e-14 apart, to count what rounding does when a loop sits on this edg
 <p>With every line of this chain now in a window (the bound line’s with <code class="docutils literal notranslate"><span class="pre">bound_lines=&quot;resolved&quot;</span></code>, the
 quasi-bound line’s with <code class="docutils literal notranslate"><span class="pre">quasi_bound_lines=&quot;shifted&quot;</span></code>, §13) a damped step has little left to overshoot:
 the growths come at most 2 in a row, and the two settings take the same steps: every run converges at
-1e-5, 1e-7 and 1e-8, in 60–82, 125–247 and 247–433 iterations over the passes (in the run of 2026-11-12
+1e-5, 1e-7 and 1e-8, in 60–82, 106–226 and 247–333 iterations over the passes (in the run of 2026-11-12
 <code class="docutils literal notranslate"><span class="pre">keep_history</span></code> converged 4 runs of 6 at 1e-8 and <code class="docutils literal notranslate"><span class="pre">restart</span></code> 5). The well’s electrons do not depend on the
-setting; over the six starts they spread by up to 0.09 % (4.6170–4.6209, where that run’s agreed to 1e-5). With
+setting; over the six starts they spread by up to 0.09 % (4.6169–4.6210, where that run’s agreed to 1e-5). With
 the principal part off the two are one solve, 101 iterations every run. Before the quasi-bound line had its window (the runs stored up to
 2026-11-11) the growths came up to 25 in a row with <code class="docutils literal notranslate"><span class="pre">restart</span></code>, which converged 1 run of 6 at 1e-7 and at
 1e-8 where <code class="docutils literal notranslate"><span class="pre">keep_history</span></code> converged 6 of 6.</p>
@@ -1954,12 +1962,12 @@ current it adds, and with that history and <code class="docutils literal notrans
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bound level at -2.0886 eV, line 0.72 meV wide (reference: 0.25 meV grid)
                                       ----------------------------plain damped SCBA-----------------------------  --------Anderson SCBA--------
  bound_lines     step energies windows iterations       I (A)   error  through the level   error  well electrons  iterations   level  restart      s
-     shifted 2.00 meV     1663       0        257  7.2847e-11  +3.62%          3.877e-13  +40.3%        +1.1e-04          51  +40.3%       51    3.5
-    resolved 2.00 meV     2149       1        360  7.0185e-11  -0.17%          2.716e-13   -1.7%        -4.1e-06          71   -1.7%       71    6.4
-     shifted 1.00 meV     3321       0        452  7.1247e-11  +1.34%          3.168e-13  +14.6%        +4.1e-05         237  +14.7%     1000   41.1
-    resolved 1.00 meV     3812       1        461  7.0187e-11  -0.17%          2.715e-13   -1.8%        -5.4e-06         130   -2.0%      130   16.1
-    resolved 0.50 meV     7138       1        387  7.0187e-11  -0.17%          2.715e-13   -1.8%        -5.4e-06         304   -1.6%      304   47.8
-     shifted 0.25 meV    13273       0        347  7.0305e-11  +0.00%          2.764e-13   +0.0%        +0.0e+00         138   +0.0%      138   52.0
+     shifted 2.00 meV     1663       0        257  7.2847e-11  +3.62%          3.877e-13  +40.3%        +1.1e-04          51  +40.3%       51    1.1
+    resolved 2.00 meV     2149       1        360  7.0185e-11  -0.17%          2.716e-13   -1.7%        -4.1e-06          71   -1.7%       71    1.8
+     shifted 1.00 meV     3321       0        452  7.1247e-11  +1.34%          3.168e-13  +14.6%        +4.1e-05         488  +14.6%      196    5.7
+    resolved 1.00 meV     3812       1        461  7.0187e-11  -0.17%          2.715e-13   -1.8%        -5.4e-06         203   -2.0%      203    4.7
+    resolved 0.50 meV     7138       1        387  7.0187e-11  -0.17%          2.715e-13   -1.8%        -5.4e-06         256   -1.5%      256    9.2
+     shifted 0.25 meV    13273       0        347  7.0305e-11  +0.00%          2.764e-13   +0.0%        +0.0e+00         138   +0.0%      138   10.5
 * not converged in 3000 iterations: the last iterate
 </pre></div>
 </div>
@@ -1974,8 +1982,8 @@ to 0.1 % (1.7–1.8 % below it); in the run of 2026-11-12 the window’s error f
 within 0.1–0.2 % of a 0.0625 meV plain grid). The well’s electrons are the same
 to 1e-4 on every grid, as the count takes off what the grid holds of the line.</p>
 <p>These are fixed points: plain damped steps converge on every grid, in 257–461 iterations. The default
-Anderson SCBA converges on every grid too, in 51–304 iterations, with both <code class="docutils literal notranslate"><span class="pre">overshoot</span></code> settings (§9) alike
-but on 1 meV without the window (237 against 1000 with <code class="docutils literal notranslate"><span class="pre">&quot;restart&quot;</span></code>), its stops within 0.2 % of the plain
+Anderson SCBA converges on every grid too, in 51–488 iterations, with both <code class="docutils literal notranslate"><span class="pre">overshoot</span></code> settings (§9) alike
+but on 1 meV without the window (488 against 196 with <code class="docutils literal notranslate"><span class="pre">&quot;restart&quot;</span></code>), its stops within 0.3 % of the plain
 SCBA’s in the level. In the run of 2026-11-12 it ran 3000 iterations on 2 and 1 meV without the window and
 stalled on the window at 1 meV (3049 iterations), which TODO N69 followed until it closed (2026-11-13, with
 the out-scattering guard of §11 and the loop’s own windows). So the grid resolves a line narrower than its
@@ -2012,14 +2020,19 @@ squared: Arnoldi on the map at its fixed point gives below that eigenvalue 0.943
 0.2 meV grid, 0.984, 0.959 and 0.925 on 0.1 meV, and 0.996, 0.989, 0.979 and 0.957 on 0.05 meV, all on
 the line of the level’s emission image (1.9 meV wide at −126 meV). Each has a partner −λ (the map takes E to E ± ħω
 only), which the damping β = 0.5 removes. At 0.05 meV the cluster holds more slow modes than the 5
-secants of <code class="docutils literal notranslate"><span class="pre">anderson</span></code>.</p>
+secants of <code class="docutils literal notranslate"><span class="pre">anderson</span></code>. These are the map’s values with the exact overlap (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>).
+The grids below hold ħω, so the default overlap takes the trapezoid on them, the exact shift: each energy
+then reads G only ħω away, the map falls into energy ladders E + nħω, and a ladder whose Anderson steps
+stall, or whose slow mode leaves the stop far from its fixed point, takes Newton steps of its own
+(<code class="docutils literal notranslate"><span class="pre">attrs[&quot;ladders_stepped&quot;]</span></code> counts them; TODO N129).</p>
 <p><code class="docutils literal notranslate"><span class="pre">start_grid=&quot;quarter&quot;</span></code> solves every fourth energy first, where the line holds a quarter of the points and
 the cluster is that of a grid four times coarser, and starts the given grid from its self-energies, as
 <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code>’s passes start from the one before (<code class="docutils literal notranslate"><span class="pre">attrs[&quot;start_grid_iterations&quot;]</span></code> counts the first
 grid’s steps). <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, the default, decides from the grid and the levels: where a level bound below both
 leads’ bands lies in the grid it solves the quarter grid, and keeps its start where every such level’s line
 spans ten steps of the given grid (the lines <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code> calls resolved), Σ = 0 otherwise
-(<code class="docutils literal notranslate"><span class="pre">attrs[&quot;start_grid_used&quot;]</span></code>). Scattering leads (<code class="docutils literal notranslate"><span class="pre">contacts=&quot;bulk&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;eta&quot;</span></code>) start on the quarter as
+(<code class="docutils literal notranslate"><span class="pre">attrs[&quot;start_grid_used&quot;]</span></code>); where the grid’s map falls into energy ladders it keeps the quarter start whatever
+the lines’ widths. Scattering leads (<code class="docutils literal notranslate"><span class="pre">contacts=&quot;bulk&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;eta&quot;</span></code>) start on the quarter as
 ballistic ones do, each grid solving its own lead SCBA, unless the quarter clipped G^p &lt; 0
 (<code class="docutils literal notranslate"><span class="pre">attrs[&quot;start_grid_clipped&quot;]</span></code>). Below, the three starts with the default <code class="docutils literal notranslate"><span class="pre">slow_mode_hold</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, §12)
 and <code class="docutils literal notranslate"><span class="pre">outscattering_guard</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;damped_step&quot;</span></code>), against each grid’s fixed point.</p>
@@ -2048,14 +2061,15 @@ and <code class="docutils literal notranslate"><span class="pre">outscattering_g
     <span class="k">return</span> <span class="n">r</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
 
 
-<span class="c1"># each grid's fixed point: the quarter start with both stops held at tol 1e-9 (0.1 meV here; 0.2 meV 1.46372</span>
-<span class="c1"># in 517 + 305 iterations, 6 s; 0.05 meV 1.40587 after 3000 + 3000, a residual of 4e-10, 250 s)</span>
-<span class="n">fixed</span> <span class="o">=</span> <span class="p">{</span><span class="mf">2e-4</span><span class="p">:</span> <span class="mf">1.46372</span><span class="p">,</span> <span class="mf">5e-5</span><span class="p">:</span> <span class="mf">1.40587</span><span class="p">}</span>
+<span class="c1"># each grid's fixed point: the quarter start with both stops held at tol 1e-9 (0.1 meV here; 0.2 meV 1.402283</span>
+<span class="c1"># in 517 + 73 iterations, 4 s; 0.05 meV 1.388530 in 31 + 51, 9 s; with OPENNEMO_SHIFT_OVERLAP=exact 1.46372,</span>
+<span class="c1"># 1.4241 and 1.40587, the last after 3000 + 3000 iterations, 250 s)</span>
+<span class="n">fixed</span> <span class="o">=</span> <span class="p">{</span><span class="mf">2e-4</span><span class="p">:</span> <span class="mf">1.402283</span><span class="p">,</span> <span class="mf">5e-5</span><span class="p">:</span> <span class="mf">1.388530</span><span class="p">}</span>
 <span class="n">fixed</span><span class="p">[</span><span class="mf">1e-4</span><span class="p">]</span> <span class="o">=</span> <span class="n">held_line</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="s2">"quarter"</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">slow_mode_hold</span><span class="o">=</span><span class="s2">"secant_gap"</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"density"</span><span class="p">][</span>
     <span class="n">w_well</span>
 <span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'step'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">'start_grid'</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">'started on'</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">'converged'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">'iterations'</span><span class="si">:</span><span class="s2">&gt;12s</span><span class="si">}</span><span class="s2">"</span>
-      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'well electrons'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}{</span><span class="s1">'off fixed point'</span><span class="si">:</span><span class="s2">&gt;16s</span><span class="si">}{</span><span class="s1">'s'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'well electrons'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}{</span><span class="s1">'off fixed point'</span><span class="si">:</span><span class="s2">&gt;16s</span><span class="si">}{</span><span class="s1">'ladders stepped'</span><span class="si">:</span><span class="s2">&gt;16s</span><span class="si">}{</span><span class="s1">'s'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">2e-4</span><span class="p">,</span> <span class="mf">1e-4</span><span class="p">,</span> <span class="mf">5e-5</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">start_grid</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"given"</span><span class="p">,</span> <span class="s2">"quarter"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">):</span>
         <span class="n">r</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">held_line</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">start_grid</span><span class="p">)</span>
@@ -2064,64 +2078,77 @@ and <code class="docutils literal notranslate"><span class="pre">outscattering_g
         <span class="n">its</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2"> + </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">q</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"density"</span><span class="p">][</span><span class="n">w_well</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> meV</span><span class="si">{</span><span class="n">start_grid</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="n">a</span><span class="p">[</span><span class="s1">'start_grid_used'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s1">'converged'</span><span class="p">])</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2">"</span>
-              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">its</span><span class="si">:</span><span class="s2">&gt;12s</span><span class="si">}{</span><span class="n">n</span><span class="si">:</span><span class="s2">15.5f</span><span class="si">}{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fixed</span><span class="p">[</span><span class="n">step</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">15.3f</span><span class="si">}</span><span class="s2">%</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">its</span><span class="si">:</span><span class="s2">&gt;12s</span><span class="si">}{</span><span class="n">n</span><span class="si">:</span><span class="s2">15.5f</span><span class="si">}{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fixed</span><span class="p">[</span><span class="n">step</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">15.3f</span><span class="si">}</span><span class="s2">%"</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ladders_stepped'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">16d</span><span class="si">}{</span><span class="n">s</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     step start_grid started on converged  iterations well electrons off fixed point     s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     step start_grid started on converged  iterations well electrons off fixed point ladders stepped     s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.20 meV      given      given      True          49        1.46365         -0.005%   2.1
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.20 meV      given      given      True          18        1.40228         -0.000%              10   0.7
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.20 meV    quarter    quarter      True     29 + 18        1.46370         -0.001%   1.4
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.20 meV    quarter    quarter      True     29 + 25        1.40229          0.000%              33   0.9
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.20 meV       auto      given      True     29 + 49        1.46365         -0.005%   2.5
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.20 meV       auto    quarter      True     29 + 25        1.40229          0.000%              33   0.9
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV      given      given      True          42        1.42279         -0.092%   4.1
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV      given      given      True          22        1.38808         -0.006%              15   1.7
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV    quarter    quarter      True     83 + 20        1.42411          0.001%   3.8
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV    quarter    quarter      True     18 + 56        1.38814         -0.002%              22   4.0
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV       auto    quarter      True     83 + 20        1.42411          0.001%   3.6
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV       auto    quarter      True     18 + 56        1.38814         -0.002%              22   4.1
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV      given      given      True          54        1.40299         -0.205%  10.9
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV      given      given      True          23        1.38822         -0.022%              30   3.7
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV    quarter    quarter      True     49 + 24        1.40586         -0.000%   8.4
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV    quarter    quarter      True     18 + 18        1.38853         -0.000%              35   3.3
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV       auto    quarter      True     49 + 24        1.40586         -0.000%   8.6
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV       auto    quarter      True     18 + 18        1.38853         -0.000%              35   3.2
 </pre></div>
 </div>
 </div>
 </div>
-<p>On 0.2 meV the level’s line spans 6 steps: <code class="docutils literal notranslate"><span class="pre">auto</span></code> solves the quarter and starts from Σ = 0, and every start
-stops within 5e-5 of the fixed point. On 0.1 meV (11 steps) the start from Σ = 0 stops 0.09 % low and the
-quarter start at the fixed point; on 0.05 meV the start from Σ = 0 stops 0.2 % low at 54 iterations, and the
-quarter start at the fixed point in 49 + 24. These are the steps of the default <code class="docutils literal notranslate"><span class="pre">outscattering_guard</span></code>
-(<code class="docutils literal notranslate"><span class="pre">&quot;damped_step&quot;</span></code>, TODO N100); with <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> the 0.05 meV grid from Σ = 0 returned “converged” at 168 iterations
-with the well 2.1 % low. The fixed points themselves are known to about 5e-5: on 0.1 meV stops at tol 1e-9
-and 1e-10, held or not, with the guard or without, land between 1.42408 and 1.42416, the levels’ filling
-(§12) being the slowest mode to settle. A deeper history is no general cure: depth 10 converged the 0.05 meV
-grid without the guard (77 iterations), depth 40 not the m = 0.25 well’s 0.025 meV one.</p>
+<p>Under the default overlap every start stops at its grid’s fixed point or within 0.022 % of it: on 0.2 meV
+(a line of 6 steps) all three within 4e-6, on 0.1 meV Σ = 0 0.006 % low and the quarter start 0.002 %, on
+0.05 meV Σ = 0 0.022 % low and the quarter start at the fixed point. From Σ = 0 they take 18–23 iterations,
+from the quarter 29 + 25, 18 + 56 and 18 + 18, with 10 to 35 ladders taking Newton steps. The fixed points have
+settled in the step: 1.40228, 1.38817 and 1.38853 electrons on 0.2, 0.1 and 0.05 meV, the last two 2.6e-4 apart.</p>
+<p>With the exact overlap (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, the default before 2026-12-14) the map has no ladders,
+and Anderson’s secants alone hold its slow modes. <code class="docutils literal notranslate"><span class="pre">auto</span></code> then started 0.2 meV from Σ = 0, and every start
+stopped within 5e-5 of the fixed point; on 0.1 meV the start from Σ = 0 stopped 0.09 % low and the quarter
+start at the fixed point; on 0.05 meV the start from Σ = 0 stopped 0.2 % low at 54 iterations, and the quarter
+start at the fixed point in 49 + 24. These are the steps of the default <code class="docutils literal notranslate"><span class="pre">outscattering_guard</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;damped_step&quot;</span></code>,
+TODO N100); with <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> the 0.05 meV grid from Σ = 0 returned “converged” at 168 iterations with the well
+2.1 % low. Those fixed points are known to about 5e-5 (on 0.1 meV stops at tol 1e-9 and 1e-10, held or not,
+with the guard or without, land between 1.42408 and 1.42416, the levels’ filling, §12, being the slowest mode
+to settle), and they fall at first order in the step, 1.4637, 1.4241 and 1.4059 on 0.2, 0.1 and 0.05 meV: the
+exact overlap’s own error, 1.2 % above the trapezoid’s on 0.05 meV. A deeper history is no general cure: depth
+10 converged the 0.05 meV grid without the guard (77 iterations), depth 40 not the m = 0.25 well’s 0.025 meV one.</p>
 <p><strong>Why <code class="docutils literal notranslate"><span class="pre">auto</span></code> is the default.</strong> Where every line of a level below both leads’ bands spans ten steps or more,
-the quarter start stops nearer the grid’s fixed point than Σ = 0: on this well within 0.002 % against
-−0.09 % on 0.1 meV and 0.000 % against −0.2 % on 0.05 meV. With m = 0.25 (two levels, at −127 and −64 meV)
-the guard lets Σ = 0 converge too, and the two starts stop alike: from the quarter −0.013 %, −0.009 % and
-−0.011 % on 0.1, 0.05 and 0.025 meV (60, 108 and 79 iterations), from Σ = 0 −0.012 %, −0.013 % and −0.008 %
-(52, 81 and 100; without the guard the 0.025 meV grid did not converge in 200 iterations, 12.5 % low). On a
-line of fewer steps Σ = 0 stops nearer, and <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps it: on 1 meV (a line of 4 steps) 1.89125 against the
-quarter start’s 1.88829 (the fixed point 1.89133), with m = 0.25 on 0.2 meV (lines of 10.3 and 7.8 steps)
-−0.014 % against −0.016 %. The quarter it solves and does not keep costs its iterations (29 here on 0.2 meV,
-against 49 on the given grid). A device without a level below both leads’ bands starts on its own grid as
-before. The well’s fixed points fall at first order in the step, 1.4637, 1.4241 and 1.4059 on 0.2, 0.1 and
-0.05 meV; <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code> refines such lines to ten steps of their width and holds the well at 1.41 on 363
+the quarter start stops nearer the grid’s fixed point than Σ = 0: on this well 0.002 % against 0.006 % low on
+0.1 meV and 0.000 % against 0.022 % on 0.05 meV (with the exact overlap 0.002 % against 0.09 % and 0.000 %
+against 0.2 %). With m = 0.25 (two levels, at −127 and −64 meV) and the exact overlap the guard let Σ = 0
+converge too, and the two starts stopped alike: from the quarter −0.013 %, −0.009 % and −0.011 % on 0.1, 0.05
+and 0.025 meV (60, 108 and 79 iterations), from Σ = 0 −0.012 %, −0.013 % and −0.008 % (52, 81 and 100; without
+the guard the 0.025 meV grid did not converge in 200 iterations, 12.5 % low). On a line of fewer steps Σ = 0
+stopped nearer with the exact overlap, and <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps it on such grids: on 1 meV (a line of 4 steps) 1.89125
+against the quarter start’s 1.88829 (the fixed point 1.89133), with m = 0.25 on 0.2 meV (lines of 10.3 and 7.8
+steps) −0.014 % against −0.016 %; the quarter it solves and does not keep costs its iterations (29 on 0.2 meV,
+against 49 on the given grid). On a grid whose map falls into ladders <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps the quarter start whatever
+the lines’ widths: here all three starts agree on 0.2 meV, but on a 0.2 meV grid half a step off the band
+edge (<code class="docutils literal notranslate"><span class="pre">tests/test_scattering.py</span></code>, at μ = 0 and −50 mV) the stop from Σ = 0 holds 0.2032 electrons against the
+quarter start’s 1.0875, its level’s line read rung by rung where the grid holds none of it (it warns,
+<code class="docutils literal notranslate"><span class="pre">attrs[&quot;level_filling_unread&quot;]</span></code>; TODO N129). A device without a level below both leads’ bands and
+without ladders starts on its own grid as before. <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code> refines such lines to ten steps of their
+width (its refined grids are not uniform, and take the exact overlap) and held the well at 1.41 on 363
 energies.</p>
 </section>
 <section id="where-the-stop-is-from-the-fixed-point-opennemo-scba-slow-mode-hold-dissipativetransport-slow-mode-hold">
@@ -2141,7 +2168,7 @@ quarter starts of <code class="docutils literal notranslate"><span class="pre">s
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># §11's well on a 0.1 meV grid, from Σ = 0 and from its quarter, with the stop alone and with the hold on the</span>
 <span class="c1"># distance the secants read (attrs: secant_gap = min |1 − μ| over their Ritz values, secant_distance = the last</span>
-<span class="c1"># change of Σ over it). Its fixed point holds 1.42416 electrons in the well (§11).</span>
+<span class="c1"># change of Σ over it). Its fixed point holds 1.38817 electrons in the well (§11).</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'start_grid'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">'slow_mode_hold'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}{</span><span class="s1">'converged'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">'iterations'</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">'held'</span><span class="si">:</span><span class="s2">&gt;5s</span><span class="si">}</span><span class="s2">"</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'secant gap'</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">'distance'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">'well electrons'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">start_grid</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"given"</span><span class="p">,</span> <span class="s2">"quarter"</span><span class="p">):</span>
@@ -2155,9 +2182,10 @@ quarter starts of <code class="docutils literal notranslate"><span class="pre">s
 
 <span class="c1"># The quarter starts of start_grid="auto" with both stops held (slow_mode_hold="auto") and with the stop alone</span>
 <span class="c1"># ("off", the default), against each grid's fixed point (the quarter start held at tol 1e-9: m = 0.067 as in</span>
-<span class="c1"># §11; m = 0.25, levels at -127 and -64 meV, 2.94816, 2.91688 and 2.90346 on 0.1, 0.05 and 0.025 meV)</span>
+<span class="c1"># §11; m = 0.25, levels at -127 and -64 meV, 2.896923, 2.894693 and 2.894677 on 0.1, 0.05 and 0.025 meV;</span>
+<span class="c1"># with OPENNEMO_SHIFT_OVERLAP=exact 2.94816, 2.91688 and 2.90346)</span>
 <span class="n">wh25</span> <span class="o">=</span> <span class="n">nemo</span><span class="o">.</span><span class="n">Heterostructure1D</span><span class="p">([</span><span class="n">nemo</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">EffectiveMassMaterial</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">),</span> <span class="mf">30.0</span><span class="p">)],</span> <span class="n">spacing</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">fixed25</span> <span class="o">=</span> <span class="p">{</span><span class="mf">1e-4</span><span class="p">:</span> <span class="mf">2.94816</span><span class="p">,</span> <span class="mf">5e-5</span><span class="p">:</span> <span class="mf">2.91688</span><span class="p">,</span> <span class="mf">2.5e-5</span><span class="p">:</span> <span class="mf">2.90346</span><span class="p">}</span>
+<span class="n">fixed25</span> <span class="o">=</span> <span class="p">{</span><span class="mf">1e-4</span><span class="p">:</span> <span class="mf">2.896923</span><span class="p">,</span> <span class="mf">5e-5</span><span class="p">:</span> <span class="mf">2.894693</span><span class="p">,</span> <span class="mf">2.5e-5</span><span class="p">:</span> <span class="mf">2.894677</span><span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="s1">'m'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}{</span><span class="s1">'step'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">'slow_mode_hold'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}{</span><span class="s1">'iterations'</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">'held'</span><span class="si">:</span><span class="s2">&gt;5s</span><span class="si">}{</span><span class="s1">'well electrons'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}</span><span class="s2">"</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'off fixed point'</span><span class="si">:</span><span class="s2">&gt;16s</span><span class="si">}{</span><span class="s1">'s'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">ref</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">0.067</span><span class="p">,</span> <span class="n">wh</span><span class="p">,</span> <span class="n">fixed</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">wh25</span><span class="p">,</span> <span class="n">fixed25</span><span class="p">)):</span>
@@ -2177,71 +2205,77 @@ quarter starts of <code class="docutils literal notranslate"><span class="pre">s
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>start_grid slow_mode_hold converged iterations held secant gap  distance well electrons
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     given            off      True         42    0   2.66e-01   4.6e-05        1.42279
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     given            off      True         22    0   1.34e-06   2.2e-01        1.38808
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     given     secant_gap      True         46    3   2.13e-01   7.1e-06        1.42280
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     given     secant_gap      True         27    2   2.46e-02   9.5e-07        1.38817
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   quarter            off      True    83 + 20    0   7.14e-01   2.5e-05        1.42411
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   quarter            off      True    18 + 56    0   5.03e-03   2.7e-04        1.38814
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   quarter     secant_gap      True    85 + 24    4   3.97e-01   7.3e-06        1.42410
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   quarter     secant_gap      True    18 + 70   18   4.69e-02   1.0e-06        1.38816
 
      m      step slow_mode_hold iterations held well electrons off fixed point     s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.100 meV           auto    85 + 24    4        1.42410        -0.0004%   5.3
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.100 meV           auto    18 + 70   18        1.38816        -0.0001%   5.7
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.100 meV            off    83 + 20    0        1.42411         0.0009%   3.6
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.100 meV            off    18 + 56    0        1.38814        -0.0019%   4.1
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.050 meV           auto    50 + 32    7        1.40582        -0.0033%  12.3
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.050 meV           auto    18 + 28   13        1.38853         0.0000%   6.3
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.050 meV            off    49 + 24    0        1.40586        -0.0005%   8.6
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.067 0.050 meV            off    18 + 18    0        1.38853        -0.0000%   3.2
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.100 meV           auto    36 + 36    6        2.94779        -0.0126%   5.4
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.100 meV           auto    24 + 31   12        2.89692         0.0000%   3.3
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.100 meV            off    32 + 28    0        2.94778        -0.0128%   3.8
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.100 meV            off    24 + 25    0        2.89692         0.0000%   2.5
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.050 meV           auto   46 + 145    4        2.91661        -0.0094%  30.5
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.050 meV           auto    25 + 28    5        2.89469         0.0000%   5.6
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.050 meV            off    42 + 66    0        2.91661        -0.0092%  12.9
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.050 meV            off    25 + 25    0        2.89469         0.0000%   4.5
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.025 meV           auto    59 + 58   28        2.90322        -0.0083%  51.5
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.025 meV           auto    29 + 34   13        2.89468         0.0000%  14.3
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.025 meV            off    52 + 27    0        2.90313        -0.0113%  18.1
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.250 0.025 meV            off    28 + 17    0        2.89468         0.0000%   9.6
 </pre></div>
 </div>
 </div>
 </div>
 <p>From its quarter the 0.1 meV grid stops at the default <code class="docutils literal notranslate"><span class="pre">tol</span></code> within 0.002 % of the fixed point with the stop
-alone (83 + 20 iterations, its secants reading a distance of 2.5e-5), and held at 1.42410 in 85 + 24: no
-closer. Without the guard (<code class="docutils literal notranslate"><span class="pre">outscattering_guard=&quot;off&quot;</span></code>) the stop alone left this grid at 1.42102, 0.22 % low,
-its secants reading a mode 1.2e-3 from 1 at a distance of 2.3e-2 (2000 <code class="docutils literal notranslate"><span class="pre">tol</span></code>), and the hold took it to the
-fixed point (1.42416 in 67 + 36): that was the example the hold was made for, and with the guard it is gone.</p>
-<p>From Σ = 0 the hold changes nothing either: 46 iterations against 42, 1.42280 against 1.42279, 0.09 % low.
-The offset is the levels’ filling, a uniform −0.13 % of G^n across the line at −96 meV, the mode with
-eigenvalue 1 − 2e-5: its change of Σ is 2e-5 of its distance, below the other modes’ until they are at
-1e-8, and the steps do not hold it. No reading of the change alone sees it; the quarter start moves the
-filling, and its steps hold it.</p>
-<p><strong>Why <code class="docutils literal notranslate"><span class="pre">off</span></code> is the default</strong> (since 2026-11-14; <code class="docutils literal notranslate"><span class="pre">auto</span></code> before). In the second table the two settings stop
-0.0004–0.0128 % from the fixed points, no pair more than 0.003 % apart, less than the fixed points are known
-to (about 5e-5, §11). It is the same with bulk leads on 0.05 meV (+0.0027 % without the hold, +0.0002 % with
-it) and on 0.1 meV at 0 and 0.1 V and at D = 1e-3 eV²: over those nine quarter starts the mean distance from
-the fixed point is 0.0057 % with either. <code class="docutils literal notranslate"><span class="pre">auto</span></code> holds 4 to 28 iterations and adds 5 to 83 (861 against 667
-over the nine). <code class="docutils literal notranslate"><span class="pre">secant_gap</span></code> everywhere would add iterations to many stored solves: at the default stop 65 of
-the 146 converged SCBAs of <code class="docutils literal notranslate"><span class="pre">tests/test_scattering.py</span></code> whose last step holds a pair read a distance above <code class="docutils literal notranslate"><span class="pre">tol</span></code>
-(up to 30 <code class="docutils literal notranslate"><span class="pre">tol</span></code>, and 4550 on <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code>’s passes over this well), and the principal-part chains of
-<code class="docutils literal notranslate"><span class="pre">tests/test_boundstates.py</span></code> up to 5600.</p>
+alone (18 + 56 iterations, its secants reading a distance of 2.7e-4), and held at 1.38816 in 18 + 70. From
+Σ = 0 the stop alone leaves it 0.006 % low after 22 iterations, its secants reading a mode 1.3e-6 from 1 at a
+distance of 0.22, and the hold takes it to the fixed point, 1.38817, in 27.</p>
+<p>With the exact overlap (the default before 2026-12-14) the hold did less. From the quarter the stop alone was
+within 0.002 % (83 + 20 iterations, a distance of 2.5e-5), and held at 1.42410 in 85 + 24: no closer. Without
+the guard (<code class="docutils literal notranslate"><span class="pre">outscattering_guard=&quot;off&quot;</span></code>) the stop alone left that grid at 1.42102, 0.22 % low, its secants
+reading a mode 1.2e-3 from 1 at a distance of 2.3e-2 (2000 <code class="docutils literal notranslate"><span class="pre">tol</span></code>), and the hold took it to the fixed point
+(1.42416 in 67 + 36): that was the example the hold was made for, and with the guard it is gone. From Σ = 0 the
+hold changed nothing either: 46 iterations against 42, 1.42280 against 1.42279, 0.09 % low. That offset is the
+levels’ filling, a uniform −0.13 % of G^n across the line at −96 meV, the mode with eigenvalue 1 − 2e-5: its
+change of Σ is 2e-5 of its distance, below the other modes’ until they are at 1e-8, and the steps do not hold
+it. No reading of the change alone sees it; the quarter start moves the filling, and its steps hold it. Under
+the default overlap each ladder’s Newton steps take that mode as well, and the stop from Σ = 0 is 0.006 % low.</p>
+<p><strong>Why <code class="docutils literal notranslate"><span class="pre">off</span></code> is the default</strong> (since 2026-11-14; <code class="docutils literal notranslate"><span class="pre">auto</span></code> before). In the second table the two settings stop within
+0.002 % of the fixed points, and alike but on the m = 0.067 well’s 0.1 meV grid (0.0001 % against 0.0019 %);
+the hold adds 3 to 18 iterations (305 against 254 over the five). With the exact overlap they stopped
+0.0004–0.0128 % from those fixed points, no pair more than 0.003 % apart, less than the fixed points were known
+to (about 5e-5, §11); the same with bulk leads on 0.05 meV (+0.0027 % without the hold, +0.0002 % with it) and on
+0.1 meV at 0 and 0.1 V and at D = 1e-3 eV²: over those nine quarter starts the mean distance from the fixed
+point was 0.0057 % with either, <code class="docutils literal notranslate"><span class="pre">auto</span></code> holding 4 to 28 iterations and adding 5 to 83 (861 against 667 over the
+nine). <code class="docutils literal notranslate"><span class="pre">secant_gap</span></code> everywhere would add iterations to many stored solves (counted with the exact overlap): at
+the default stop 65 of the 146 converged SCBAs of <code class="docutils literal notranslate"><span class="pre">tests/test_scattering.py</span></code> whose last step holds a pair read
+a distance above <code class="docutils literal notranslate"><span class="pre">tol</span></code> (up to 30 <code class="docutils literal notranslate"><span class="pre">tol</span></code>, and 4550 on <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code>’s passes over this well), and the
+principal-part chains of <code class="docutils literal notranslate"><span class="pre">tests/test_boundstates.py</span></code> up to 5600.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The stop's reading of the level's filling (attrs, every fine-grid solve with an inelastic mechanism): over</span>
@@ -2270,51 +2304,57 @@ the 146 converged SCBAs of <code class="docutils literal notranslate"><span clas
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.10 meV fixed point: filling 0.9907606, 1.42410 electrons
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.10 meV fixed point: filling 0.9908312, 1.38817 electrons
 
      step started on iterations    filling last change  ratio extrapolated     well with f extrapolated off fixed point
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV      given         42  0.9893007     6.9e-10  -0.22            -  1.42279             1.42279         -0.092%
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV      given         22  0.9906987     1.7e-05   0.75    0.9907479  1.38808             1.38813         -0.002%
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV    quarter    83 + 20  0.9907481     6.2e-10   0.50    0.9907481  1.42411             1.42411          0.001%
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.10 meV    quarter    18 + 56  0.9908320    -1.1e-07   0.26    0.9908320  1.38814             1.38814         -0.002%
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV      given         54  0.9874623    -3.5e-07   0.83    0.9874606  1.40299             1.40299         -0.205%
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV      given         23  0.9903726     7.6e-06   0.07    0.9903732  1.38822             1.38822         -0.022%
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV    quarter    49 + 24  0.9906893     6.9e-09   0.65    0.9906893  1.40586             1.40586         -0.000%
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 0.05 meV    quarter    18 + 18  0.9908318     2.3e-07   0.27    0.9908319  1.38853             1.38853         -0.000%
 </pre></div>
 </div>
 </div>
 </div>
-<p>From the quarter start the line’s filling is the fixed point’s to 1.3e-5 (0.990748 against 0.990761 on
-0.1 meV), and it moves by 6e-10 at the last step: the reading confirms that the stop holds the level.
-From Σ = 0 the stop leaves it at 0.989301, 1.47e-3 low (the 0.09 % of the well’s electrons; on 0.05 meV
-0.987462 against the quarter start’s 0.990689), and its last steps move it by 7e-10 and 3.5e-7, not
-geometrically: the changes alternate in sign on 0.1 meV (ratio −0.22, nothing extrapolated), and on
-0.05 meV their ratio 0.83 extrapolates 1.7e-6 further down. The well with the extrapolated filling
-stays where the stop is, 0.09 % and 0.2 % low, outside the fixed points’ band (1.42408–1.42416 on
-0.1 meV). The filling’s own relaxation, 2e-5 of its distance an iteration (2.9e-8 here), is below what
-Anderson’s steps move it by, so no reading of the last steps places its fixed point at tol 1e-5; the
-reading states the filling, and the quarter start is what brings it to the fixed point.</p>
+<p>From the quarter start the line’s filling is the fixed point’s to 8e-7 (0.9908320 against 0.9908312 on 0.1 meV),
+and its last change, 1e-7, is geometric enough to extrapolate onto itself: the reading confirms that the stop
+holds the level. From Σ = 0 the stop leaves it 1.3e-4 low on 0.1 meV (0.9906987), its last changes falling at
+a ratio of 0.75, and the extrapolated filling puts the well at 1.38813, 0.002 % low, against the stop’s
+0.006 %; on 0.05 meV it leaves it 4.6e-4 low (0.9903726 against the quarter start’s 0.9908318), and its last
+changes fall at a ratio of 0.07, so the extrapolation moves it by 6e-7 only: the well stays 0.022 % low.</p>
+<p>With the exact overlap the reading showed the limit of a stop on the filling. From the quarter start the
+filling was the fixed point’s to 1.3e-5 (0.990748 against 0.990761 on 0.1 meV); from Σ = 0 the stop left it at
+0.989301, 1.47e-3 low (the 0.09 % of the well’s electrons; on 0.05 meV 0.987462 against the quarter start’s
+0.990689), and its last steps moved it by 7e-10 and 3.5e-7, not geometrically: the changes alternated in sign
+on 0.1 meV (ratio −0.22, nothing extrapolated), and on 0.05 meV their ratio 0.83 extrapolated 1.7e-6 further
+down. The well with the extrapolated filling stayed where the stop was, 0.09 % and 0.2 % low, outside the
+fixed points’ band (1.42408–1.42416 on 0.1 meV). The filling’s own relaxation, 2e-5 of its distance an
+iteration (2.9e-8 there), is below what Anderson’s steps move it by, so no reading of the last steps places its
+fixed point at tol 1e-5; the reading states the filling, and the quarter start is what brings it to the fixed
+point.</p>
 <p>The slow mode’s own left vector l would read the distance from the stop: (l · r) / (1 − λ) along the mode,
-r the map’s last plain update. Its part of r is 2e-5 of the distance, about 3e-3 of r here (|r| / |Σ| is
-9e-6), and the fixed points’ band is 3 % of the stop’s offset, so l has to cancel the faster modes’ part of
-r to about 1e-4. The adjoint map is not at hand (the kernel returns G’s diagonals, and the adjoint of
-X → G X G† needs |G_ij|² over all pairs), and its power iteration would converge at the next eigenvalue,
-0.984 on 0.1 meV and 0.996 on 0.05 meV: about 570 and 2300 steps for 1e-4. An Arnoldi run on the map
-itself (finite differences, one evaluation a step) from r finds the mode late and imprecisely: on 0.1 meV
-after 40 evaluations at 1 + 8.6e-5 (beside the cluster’s 0.984, 0.960, 0.926), its correction moving the
-well 0.016 % further down; on 0.05 meV after 64 at 1 − 5.9e-6, its correction putting the well at 1.41051,
-+0.33 %, past the fixed point, where an SCBA from there stops again in 3 iterations (1.41053): the iteration
-does not undo a wrong slow component. The gap’s net phonon exchange with the band, the left functional that
-counting the gap’s electrons gives, is 1.6e-10 at the Σ = 0 stop against 8e-12 at the fixed point, but
-after a few steps at tol 1e-5 from nearby starts it reads −4e-9 to −5e-10: the faster modes’ share is 3 to
-30 times the slow mode’s. So no correction is offered (TODO N86, closed as not settled): <code class="docutils literal notranslate"><span class="pre">start_grid=&quot;auto&quot;</span></code>,
-the default, reaches the fixed points, and a grid started from Σ = 0 on such a line of ten steps or more
-warns that its filling is not read and sets <code class="docutils literal notranslate"><span class="pre">attrs[&quot;level_filling_unread&quot;]</span></code>.</p>
+r the map’s last plain update. With the exact overlap its part of r is 2e-5 of the distance, about 3e-3 of r
+(|r| / |Σ| is 9e-6), and the fixed points’ band is 3 % of the stop’s offset, so l has to cancel the faster
+modes’ part of r to about 1e-4. The adjoint map is not at hand (the kernel returns G’s diagonals, and the
+adjoint of X → G X G† needs |G_ij|² over all pairs), and its power iteration would converge at the next
+eigenvalue, 0.984 on 0.1 meV and 0.996 on 0.05 meV: about 570 and 2300 steps for 1e-4. An Arnoldi run on the
+map itself (finite differences, one evaluation a step) from r finds the mode late and imprecisely: on 0.1 meV
+after 40 evaluations at 1 + 8.6e-5 (beside the cluster’s 0.984, 0.960, 0.926), its correction moving the well
+0.016 % further down; on 0.05 meV after 64 at 1 − 5.9e-6, its correction putting the well at 1.41051, +0.33 %,
+past the fixed point, where an SCBA from there stops again in 3 iterations (1.41053): the iteration does not
+undo a wrong slow component. The gap’s net phonon exchange with the band, the left functional that counting
+the gap’s electrons gives, is 1.6e-10 at the Σ = 0 stop against 8e-12 at the fixed point, but after a few steps
+at tol 1e-5 from nearby starts it reads −4e-9 to −5e-10: the faster modes’ share is 3 to 30 times the slow
+mode’s. So no correction is offered (TODO N86, closed as not settled): <code class="docutils literal notranslate"><span class="pre">start_grid=&quot;auto&quot;</span></code>, the default,
+reaches the fixed points, and a grid started from Σ = 0 on such a line of ten steps or more warns that its
+filling is not read and sets <code class="docutils literal notranslate"><span class="pre">attrs[&quot;level_filling_unread&quot;]</span></code>.</p>
 </section>
 <section id="a-quasi-bound-line-that-re-r-moves-opennemo-scba-quasi-bound-lines-dissipativeselfconsistent-quasi-bound-lines">
 <h2>13. A quasi-bound line that Re Σ^R moves (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SCBA_QUASI_BOUND_LINES</span></code>, <code class="docutils literal notranslate"><span class="pre">DissipativeSelfConsistent(quasi_bound_lines=)</span></code>)<a class="headerlink" href="#a-quasi-bound-line-that-re-r-moves-opennemo-scba-quasi-bound-lines-dissipativeselfconsistent-quasi-bound-lines" title="Link to this heading">#</a></h2>
@@ -2396,47 +2436,47 @@ with both settings, from six potentials 1e-14 apart (as in §9), against a 0.25 
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> D (eV²) quasi_bound_lines      grid  converged  iterations  windows   E* − E_r  Γ_0 + Γ_s  resonant well vs 0.25 meV    time
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03         ballistic  2.00 meV       1/6   440–467          1   2.67 meV   0.60 meV          -7.42 to -6.81 %  377.5 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03         ballistic  2.00 meV       0/6   440–840          1   2.67 meV   0.60 meV          -6.84 to -6.40 %   78.1 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03           shifted  2.00 meV       6/6   111–231          2   2.91 meV   0.48 meV          +1.01 to +2.02 %  147.6 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03           shifted  2.00 meV       6/6   153–208          2   2.89 meV   0.47 meV          +1.23 to +1.81 %   29.6 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03         ballistic  1.00 meV       1/1    89–89           1   2.86 meV   0.44 meV          +2.35 to +2.35 %   15.5 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03         ballistic  1.00 meV       1/1   105–105          1   2.86 meV   0.44 meV          +2.36 to +2.36 %    3.7 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03           shifted  1.00 meV       1/1   216–216          2   2.80 meV   0.40 meV          +0.95 to +0.95 %   40.2 s
-   3e-03           shifted  0.25 meV       1/1   130–130          2   2.77 meV   0.31 meV          +0.00 to +0.00 %  133.1 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3e-03           shifted  1.00 meV       1/1   108–108          2   2.83 meV   0.40 meV          +1.07 to +1.07 %    3.7 s
+   3e-03           shifted  0.25 meV       1/1   151–151          2   2.77 meV   0.31 meV          +0.00 to +0.00 %   20.0 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02         ballistic  2.00 meV       6/6    82–339          1   7.38 meV   0.99 meV          -0.73 to -0.62 %  136.1 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02         ballistic  2.00 meV       6/6   154–350          1   7.36 meV   0.98 meV          -0.85 to -0.77 %   33.6 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02           shifted  2.00 meV       6/6    98–263          2   7.36 meV   0.94 meV          -0.54 to -0.23 %  173.3 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02           shifted  2.00 meV       6/6   133–315          2   7.36 meV   0.94 meV          -0.65 to -0.55 %   32.6 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02         ballistic  1.00 meV       1/1   144–144          1   7.73 meV   0.91 meV          +0.62 to +0.62 %   29.9 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02         ballistic  1.00 meV       1/1    91–91           1   7.79 meV   0.92 meV          +0.59 to +0.59 %    3.2 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02           shifted  1.00 meV       1/1   137–137          2   7.79 meV   0.91 meV          +1.00 to +1.00 %   28.4 s
-   1e-02           shifted  0.25 meV       1/1    87–87           2   7.71 meV   0.74 meV          +0.00 to +0.00 %   74.7 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1e-02           shifted  1.00 meV       1/1   103–103          2   7.87 meV   0.93 meV          +1.05 to +1.05 %    3.4 s
+   1e-02           shifted  0.25 meV       1/1   119–119          2   7.73 meV   0.73 meV          +0.00 to +0.00 %   15.1 s
 </pre></div>
 </div>
 </div>
 </div>
 <p>At D = 3e-3 eV² Re Σ^R moves the line 2.7–2.9 meV, and the phonon broadens it to 0.5–0.6 meV on the 2 meV grid
 (0.31 meV on 0.25 meV): it lies where the ballistic window’s steps are 0.4–0.9 meV. With <code class="docutils literal notranslate"><span class="pre">ballistic</span></code> the
-2 meV grid’s SCBA converges 1 run of 6 (440–467 iterations over its passes) and leaves the well’s
-electrons 6.8–7.4 % low; with <code class="docutils literal notranslate"><span class="pre">shifted</span></code> 6 of 6 converge (111–231) and the well is 1.0–2.0 % high (the
+2 meV grid’s SCBA converges none of 6 runs (440–840 iterations over its passes) and leaves the well’s
+electrons 6.4–6.8 % low; with <code class="docutils literal notranslate"><span class="pre">shifted</span></code> 6 of 6 converge (153–208) and the well is 1.2–1.8 % high (the
 runs’ passes leave their windows a little apart: their grids held 1778–1792 energies in the run of 2026-11-12). On 1 meV the two
-give 2.35 % and 0.95 % high. At 1e-2 eV² the line moves 7.4–7.8 meV and is 0.94–0.99 meV wide on 2 meV,
-where the ballistic window’s steps nearly resolve it: −0.7 to −0.6 % against −0.5 to −0.2 %, both 6 of 6
-(on 0.25 meV the line, 0.74 meV wide, is just under three steps and takes a window there too; on
-1 meV the two give 0.6 % and 1.0 % high). Windows also at the line’s replicas E* ± ħω gave +1.0 to +1.7 % on 2 meV at 3e-3 eV², no
+give 2.36 % and 1.07 % high. At 1e-2 eV² the line moves 7.4–7.9 meV and is 0.94–0.98 meV wide on 2 meV,
+where the ballistic window’s steps nearly resolve it: −0.85 to −0.77 % against −0.65 to −0.55 %, both 6 of 6
+(on 0.25 meV the line, 0.73 meV wide, is just under three steps and takes a window there too; on
+1 meV the two give 0.59 % and 1.05 % high). Windows also at the line’s replicas E* ± ħω gave +1.0 to +1.7 % on 2 meV at 3e-3 eV², no
 closer, and are not taken.</p>
 <p><strong>Why <code class="docutils literal notranslate"><span class="pre">shifted</span></code> is the default.</strong> On the 2 meV grid, the band-edge grid’s default, it is the closer to the
-fine grid (1.0–2.0 % against 6.8–7.4 % at 3e-3 eV², 0.2–0.5 % against 0.6–0.7 % at 1e-2) and it
-converges where <code class="docutils literal notranslate"><span class="pre">ballistic</span></code> does not (6 of 6 against 1 of 6). It changes nothing without Re Σ^R (the
+fine grid (1.2–1.8 % against 6.4–6.8 % at 3e-3 eV², 0.55–0.65 % against 0.77–0.85 % at 1e-2) and it
+converges where <code class="docutils literal notranslate"><span class="pre">ballistic</span></code> does not (6 of 6 against none of 6). It changes nothing without Re Σ^R (the
 phonons’ default <code class="docutils literal notranslate"><span class="pre">principal_part=&quot;off&quot;</span></code>): no line moves, and the grid and the SCBA are the same, bit for
 bit, as they are for a line three grid steps wide or more. <code class="docutils literal notranslate"><span class="pre">quasi_bound_lines=&quot;ballistic&quot;</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SCBA_QUASI_BOUND_LINES=ballistic</span></code>) reproduces the grids of before.</p>
@@ -2447,19 +2487,19 @@ bit, as they are for a line three grid steps wide or more. <code class="docutils
 <li><p>The transform reproduces analytic Kramers–Kronig pairs to second order in the spacing, and the
 <code class="docutils literal notranslate"><span class="pre">fft</span></code> and <code class="docutils literal notranslate"><span class="pre">quadrature</span></code> methods agree to round-off on a uniform grid.</p></li>
 <li><p>The principal part is the polaron shift: on the chain the band edge moves down by 26 meV, the
-Born value D(N + 1)/√(ħω(4t + ħω)) within 1 % in the SCBA too; the device then holds 2.5× the
-electrons, and the current rises by 12 % (non-degenerate) or 4 % (μ in the band).</p></li>
+Born value D(N + 1)/√(ħω(4t + ħω)) within 1 % in the SCBA too; the device then holds 2.4× the
+electrons, and the current rises by 13 % (non-degenerate) or 4 % (μ in the band).</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">off</span></code> stays the default</strong>: the stored benchmarks and NEMO5’s local phonon models drop Re Σ^R;
 fitted band parameters already hold the static renormalization (the polaron shift is in measured
 gaps); a device’s energy window cuts Γ off, which the default does not depend on; and the SCBA
-takes more iterations with it (40 → 65 on the chain, +5–6 on the test chains). Take
+takes more iterations with it on the test chains (10 → 19, 12 → 28 and 16 → 34; 30 and 29 on the chain). Take
 <code class="docutils literal notranslate"><span class="pre">principal_part=&quot;auto&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">OPENNEMO_PHONON_PRINCIPAL_PART=auto</span></code>) where a band renormalization by
 the phonons is the subject, on a window that holds the band.</p></li>
 <li><p>A bound state’s line that Re Σ^R moves (1.97 meV at D = 1e-3 eV² on the test chain) leaves the
 grid points the self-consistent loop keeps at E_b. <code class="docutils literal notranslate"><span class="pre">bound_lines=&quot;shifted&quot;</span></code> gives it a window: on
 the 2 meV grid it converged over four grids, the line within 0.02 meV of the converged 0.25 meV
-grid’s, the well’s electrons and the state’s count within 0.05 %, in a tenth of that grid’s time,
-where <code class="docutils literal notranslate"><span class="pre">&quot;bare&quot;</span></code> leaves the line 0.35 meV past its place and the two 1.0 % and 1.2 % off. Without a shift those two are the same.</p></li>
+grid’s, the well’s electrons and the state’s count within 0.05 %, in a quarter of that grid’s time,
+where <code class="docutils literal notranslate"><span class="pre">&quot;bare&quot;</span></code> leaves the line 1.05 meV short of its place and the two 0.10 % off. Without a shift those two are the same.</p></li>
 <li><p>A bound level that carries current (phonon-assisted tunnelling through a level no lead reaches) needs
 its line resolved also where Re Σ^R has not moved it. With the two points at E_b the 2 meV grid gives
 the level of §10’s chain 1.40 times its current (the whole current +3.6 %) and does not converge on
@@ -2493,21 +2533,23 @@ ever: there a secant goes back to the unstable state the loop is leaving.</p></l
 levels’ filling) and below it a cluster whose gaps fall as the step squared, more slow modes on 0.05 meV
 than Anderson’s 5 secants hold. <code class="docutils literal notranslate"><span class="pre">start_grid=&quot;quarter&quot;</span></code> starts the grid from its every fourth energy’s
 solve. <strong><code class="docutils literal notranslate"><span class="pre">auto</span></code> is the default</strong> (since 2026-11-13): the quarter start where every line of a level below
-both leads’ bands spans ten grid steps, Σ = 0 on fewer and with no such level. The well then stops within
-0.002 % of its fixed point on 0.1 and 0.05 meV where Σ = 0 stops 0.09 % and 0.2 % low; with m = 0.25 the two
-starts stop alike (within 0.013 %).</p></li>
+both leads’ bands spans ten grid steps or where the grid’s map falls into energy ladders, Σ = 0 otherwise.
+With the exact overlap the well then stops within 0.002 % of its fixed point on 0.1 and 0.05 meV where Σ = 0
+stops 0.09 % and 0.2 % low, and with m = 0.25 the two starts stop alike (within 0.013 %); under the default
+overlap, whose energy ladders take Newton steps on these grids, within 0.002 % against 0.006 % and 0.022 %.</p></li>
 <li><p>Every SCBA reports the Ritz value of its secants nearest 1 (<code class="docutils literal notranslate"><span class="pre">attrs[&quot;secant_gap&quot;]</span></code>) and Σ’s last change over it,
 the distance from the fixed point along that mode (<code class="docutils literal notranslate"><span class="pre">attrs[&quot;secant_distance&quot;]</span></code>). <code class="docutils literal notranslate"><span class="pre">slow_mode_hold=&quot;secant_gap&quot;</span></code>
 holds the stop while that distance exceeds <code class="docutils literal notranslate"><span class="pre">tol</span></code>. It cannot read the levels’ filling (1 − 2e-5), whose steps it
 does not hold. <strong><code class="docutils literal notranslate"><span class="pre">off</span></code> is the default</strong> (since 2026-11-14; before, <code class="docutils literal notranslate"><span class="pre">auto</span></code> held a quarter start’s stops): with
-<code class="docutils literal notranslate"><span class="pre">outscattering_guard=&quot;damped_step&quot;</span></code> a quarter start’s stop alone is as near the fixed point as held (1.42411
-against 1.42410 on 0.1 meV, where without the guard it stopped 0.22 % low), 0.0057 % on average over nine
-quarter starts either way, in 667 iterations against 861.</p></li>
+<code class="docutils literal notranslate"><span class="pre">outscattering_guard=&quot;damped_step&quot;</span></code> a quarter start’s stop alone is about as near the fixed point as held:
+under the default overlap within 0.002 % on five grids, in 254 iterations against 305; with the exact overlap
+1.42411 against 1.42410 on 0.1 meV (where without the guard it stopped 0.22 % low), 0.0057 % on average over
+nine quarter starts either way, in 667 iterations against 861.</p></li>
 <li><p>A quasi-bound line that Re Σ^R moves off its ballistic window (2.8 meV at D = 3e-3 eV² on §5’s chain, into
 0.4–0.9 meV steps) gives its emission replica the sampled peak of a line narrower than its grid.
 <strong><code class="docutils literal notranslate"><span class="pre">quasi_bound_lines=&quot;shifted&quot;</span></code> is the default</strong> (since 2026-11-11): the moved line gets a window at its
-new centre, and the 2 meV grid converges 6 runs of 6 with the well 1.0–2.0 % from a 0.25 meV grid, where
-<code class="docutils literal notranslate"><span class="pre">&quot;ballistic&quot;</span></code> converged 1 of 6 and left it 6.8–7.4 % low; without Re Σ^R the two are one solve.</p></li>
+new centre, and the 2 meV grid converges 6 runs of 6 with the well 1.2–1.8 % from a 0.25 meV grid, where
+<code class="docutils literal notranslate"><span class="pre">&quot;ballistic&quot;</span></code> converged none of 6 and left it 6.4–6.8 % low; without Re Σ^R the two are one solve.</p></li>
 </ul>
 </section>
 </section>

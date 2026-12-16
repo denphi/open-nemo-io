@@ -940,6 +940,13 @@ of bulk Si’s complex band structure at E_F, computed separately from a 4-atom 
 <p>The same contacts on the PTBP set (Si gap 0.80 eV, <code class="docutils literal notranslate"><span class="pre">data/*_si_contact_ptbp.json</span></code>, 0.95–5.30 nm of
 Si) follow, and then both sets’ barriers beside the measured Al/Si and Cu/Si Schottky barriers
 (<code class="docutils literal notranslate"><span class="pre">docs/papers/schottky_barriers_al_cu_si.md</span></code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>PTBP Schottky barriers against measured (issue #121)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>

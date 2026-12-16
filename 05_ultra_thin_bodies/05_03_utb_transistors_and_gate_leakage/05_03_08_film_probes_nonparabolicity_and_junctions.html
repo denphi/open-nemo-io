@@ -1057,7 +1057,7 @@ alpha = 0.5, kane_reference=subband_edge E1  86.9 meV; modes / atomistic over 0.
 sp3d5s* film                           first mode on its energy grid at 83.8 meV
 </pre></div>
 </div>
-<img alt="../../_images/4c4ad1b0ade9c44b1e821f7229ec943f7658fcd6885d567fe4edcfcb00f55dfa.png" src="../../_images/4c4ad1b0ade9c44b1e821f7229ec943f7658fcd6885d567fe4edcfcb00f55dfa.png" />
+<img alt="../../_images/bdb14290cdc14aab89745b47af6b3612f2202dda0817785153bf8d8ad72c9235.png" src="../../_images/bdb14290cdc14aab89745b47af6b3612f2202dda0817785153bf8d8ad72c9235.png" />
 </div>
 </div>
 <p>The bulk band confined opens the first subband 3.5 meV below the parabolic one (83.4 against 86.9 meV;
@@ -1114,19 +1114,19 @@ extensions) at V_D = 0.5 V, parabolic and with α = 0.5 eV⁻¹ from either refe
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>parabolic (alpha = 0)          kane_reference used: bulk_band_edge  lowest level's epsilon_n   0.0 meV,   9.4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>parabolic (alpha = 0)          kane_reference used: bulk_band_edge  lowest level's epsilon_n   0.0 meV,  30.9 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>alpha = 0.5, bulk_band_edge    kane_reference used: bulk_band_edge  lowest level's epsilon_n 168.1 meV,  21.0 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>alpha = 0.5, bulk_band_edge    kane_reference used: bulk_band_edge  lowest level's epsilon_n 168.1 meV,  59.7 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>alpha = 0.5, subband_edge      kane_reference used: subband_edge    lowest level's epsilon_n   0.0 meV,  11.3 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>alpha = 0.5, subband_edge      kane_reference used: subband_edge    lowest level's epsilon_n   0.0 meV,  39.1 s
 parabolic (alpha = 0)          I_on   3593 A/m ( +0.0 %), I_off 1.16 A/m, SS  71.8 mV/dec, converged True
 alpha = 0.5, bulk_band_edge    I_on   3587 A/m ( -0.2 %), I_off 1.93 A/m, SS  74.1 mV/dec, converged True
 alpha = 0.5, subband_edge      I_on   3449 A/m ( -4.0 %), I_off 1.18 A/m, SS  72.0 mV/dec, converged True
 </pre></div>
 </div>
-<img alt="../../_images/f6a58e571cba88259f2b1ba87fb94421e34375ebce899981093ee74035b0f97f.png" src="../../_images/f6a58e571cba88259f2b1ba87fb94421e34375ebce899981093ee74035b0f97f.png" />
+<img alt="../../_images/7d8984e9964101ee79e623d040a52287783ab9d9e6d69a4a72f83c6530377507.png" src="../../_images/7d8984e9964101ee79e623d040a52287783ab9d9e6d69a4a72f83c6530377507.png" />
 </div>
 </div>
 <p>In the 1.5 nm body the lowest subband’s ε_n is 0.17 eV, so with <code class="docutils literal notranslate"><span class="pre">bulk_band_edge</span></code> its level sits
@@ -1174,7 +1174,9 @@ each subband’s electrons the term holds.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>nonparabolicity=0: chains / 2-D Kane gas 0.9979 to 0.9982 along the film
-nonparabolicity=0.5: chains / 2-D Kane gas 0.9980 to 0.9984 along the film
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>nonparabolicity=0.5: chains / 2-D Kane gas 0.9980 to 0.9984 along the film
 subband   -82 meV from the Fermi level: the norm term holds 1.11 % of its electrons
 subband  +317 meV from the Fermi level: the norm term holds 0.41 % of its electrons
 </pre></div>
@@ -1260,23 +1262,28 @@ on that frozen potential (<code class="docutils literal notranslate"><span class
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_relaxation=valley_mobility    3.8 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_relaxation=valley_mobility   17.3 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_relaxation=common_time        3.2 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_relaxation=common_time       16.5 s
 
 n_s = 1.28e+13 cm^-2, Drude 1/(q n_s mu) = 489 Ohm per square at 1000 cm^2/Vs
-probe_relaxation=valley_mobility  resistivity    501 Ohm = 1.025 x Drude, contacts 34.5 Ohm um, mobility it implies   975 cm^2/Vs
-probe_relaxation=common_time      resistivity    506 Ohm = 1.037 x Drude, contacts 34.6 Ohm um, mobility it implies   965 cm^2/Vs
+probe_relaxation=valley_mobility  resistivity    502 Ohm = 1.027 x Drude, contacts 34.6 Ohm um, mobility it implies   973 cm^2/Vs
+probe_relaxation=common_time      resistivity    507 Ohm = 1.039 x Drude, contacts 34.6 Ohm um, mobility it implies   963 cm^2/Vs
 </pre></div>
 </div>
-<img alt="../../_images/7855bb67cd8918fd4ca0d7e7a5b559e7f7d080deb1624cf3dd8f00e4bcfed154.png" src="../../_images/7855bb67cd8918fd4ca0d7e7a5b559e7f7d080deb1624cf3dd8f00e4bcfed154.png" />
+<img alt="../../_images/2b87a27bd786ba1410955ffaf3d752204f44c471893cbe64871badbd06b79f77.png" src="../../_images/2b87a27bd786ba1410955ffaf3d752204f44c471893cbe64871badbd06b79f77.png" />
 </div>
 </div>
-<p>With <code class="docutils literal notranslate"><span class="pre">valley_mobility</span></code> the resistance rises per length by Drude’s law to within 2.5 % (0.7 % at
-300 cm²/Vs, <code class="docutils literal notranslate"><span class="pre">tests/test_film_fet.py</span></code>); the small excess is the chain’s lattice dispersion, as for
-<code class="docutils literal notranslate"><span class="pre">ButtikerProbes</span></code> on any chain. <code class="docutils literal notranslate"><span class="pre">common_time</span></code> gives the in-plane valleys a fifth of the mobility; in a
-3 nm film they hold few of the electrons, so the film’s resistivity rises only to 1.037 of Drude’s, but
+<p>With <code class="docutils literal notranslate"><span class="pre">valley_mobility</span></code> the resistance rises per length by Drude’s law to within 2.7 % (1.9 % at
+300 cm²/Vs, <code class="docutils literal notranslate"><span class="pre">tests/test_film_fet.py</span></code>). The excess is the chain’s lattice dispersion, as for
+<code class="docutils literal notranslate"><span class="pre">ButtikerProbes</span></code> on any chain, and at the lower mobility also the probes’ band limit: a probe couples to a
+mode only above the mode’s edge (<code class="docutils literal notranslate"><span class="pre">probe_band=&quot;local_edge&quot;</span></code>, the default, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_PROBE_BAND</span></code>), so the
+part of each state’s Lorentzian that falls under the edge holds no electrons (the flat film holds 0.70 of
+its 2-D gas at 300 cm²/Vs, where Γ = 20 meV); with probes at every energy (<code class="docutils literal notranslate"><span class="pre">probe_band=&quot;everywhere&quot;</span></code>) the
+excess is 0.7 % at 300 and 2.5 % at 1000 cm²/Vs. <code class="docutils literal notranslate"><span class="pre">common_time</span></code> gives the in-plane valleys a fifth of the
+mobility; in a 3 nm film they hold few of the electrons, so the film’s resistivity rises only to 1.039 of
+Drude’s, but
 it no longer has the mobility it was given. The default is <code class="docutils literal notranslate"><span class="pre">valley_mobility</span></code>, the closer to Drude’s
 law.</p>
 <section id="the-double-gate-with-probes">
@@ -1321,24 +1328,31 @@ extensions’ leads.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic              I_D    951 A/m, 5 iterations, converged True,  1.4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic              I_D    952 A/m, 6 iterations, converged True,  4.5 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_mobility=1000    I_D    798 A/m, 6 iterations, converged True,  8.7 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_mobility=1000    I_D    878 A/m, 7 iterations, converged True, 37.2 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_mobility=200     I_D    446 A/m, 7 iterations, converged True, 10.1 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_mobility=200     I_D    665 A/m, 9 iterations, converged True, 44.0 s
 </pre></div>
 </div>
-<img alt="../../_images/e5cac60f967c8c501c53d5989b5fffc7002dca28ef5563b7b5a1c813cbb38230.png" src="../../_images/e5cac60f967c8c501c53d5989b5fffc7002dca28ef5563b7b5a1c813cbb38230.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_mobility=1000: 0.84 of the ballistic current
-probe_mobility=200: 0.47 of the ballistic current
+<img alt="../../_images/b8f2947975188eb1fabf5c061dcccd0d93088ac36dd5484d38f0185c9b21494a.png" src="../../_images/b8f2947975188eb1fabf5c061dcccd0d93088ac36dd5484d38f0185c9b21494a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probe_mobility=1000: 0.92 of the ballistic current
+probe_mobility=200: 0.70 of the ballistic current
 </pre></div>
 </div>
 </div>
 </div>
-<p>The probes cut the on-current of this 10 nm channel to 0.84 (1000 cm²/Vs) and 0.47 (200 cm²/Vs) of the
-ballistic one: the channel is a few mean free paths long (λ = 2µkT/(q v_T) ≈ 10 nm at 1000 cm²/Vs). The
+<p>The probes cut the on-current of this 10 nm channel to 0.92 (1000 cm²/Vs) and 0.70 (200 cm²/Vs) of the
+ballistic one: the channel is a few mean free paths long (λ = 2µkT/(q v_T) ≈ 10 nm at 1000 cm²/Vs). How
+much depends on the probes’ band limit as well as on the mobility. With probes at every energy
+(<code class="docutils literal notranslate"><span class="pre">probe_band=&quot;everywhere&quot;</span></code>) the same runs give 0.84 and 0.47: each state’s whole Lorentzian then fills its tail
+under the mode’s edge from the extensions’ higher occupation there, the extensions hold more electrons than
+their donors at the same potential (a flat film 1.11 times its 2-D gas at 300 cm²/Vs), and Poisson raises
+their bands, with less current; band-limited probes lose that part of the Lorentzian instead (0.70 of the
+gas), and Poisson lowers the bands. Neither keeps each state’s spectral weight where Γ approaches kT
+(Γ = 30 meV at 200 cm²/Vs; TODO N166), and the 200 cm²/Vs current carries that uncertainty. The
 current enters the drain lower in energy than it left the source: the probes relax the longitudinal
 energy. Their levels fall from the source’s to the drain’s along the gate, where the potential drops.</p>
 </section>
@@ -1386,16 +1400,16 @@ overlap=-2 (underlap)        gate_extent (12.0, 22.0), doping_profile regions
 overlap=1                    gate_extent (9.0, 19.0), doping_profile regions
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>abrupt                         7.2 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>abrupt                        20.4 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>junction_slope=1 (gaussian)    7.2 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>junction_slope=1 (gaussian)   19.5 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>overlap=-2 (underlap)          7.8 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>overlap=-2 (underlap)         22.4 s
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>overlap=1                      6.4 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>overlap=1                     20.1 s
 </pre></div>
 </div>
 </div>
@@ -1440,7 +1454,7 @@ overlap=-2 (underlap)        V_T   165 mV ( +10), SS  67.5 mV/dec, I_on  1818 A/
 overlap=1                    V_T   139 mV ( -16), SS  76.3 mV/dec, I_on  2281 A/m ( +7.5 %)
 </pre></div>
 </div>
-<img alt="../../_images/8aa29081dd529675ab0a2c34a5a9d34bcf579d488452dbad37c36230a492915f.png" src="../../_images/8aa29081dd529675ab0a2c34a5a9d34bcf579d488452dbad37c36230a492915f.png" />
+<img alt="../../_images/5652e291ec4f12f245444b5272ae0218f18236c89a47d40301bf4ff2ede16d97.png" src="../../_images/5652e291ec4f12f245444b5272ae0218f18236c89a47d40301bf4ff2ede16d97.png" />
 </div>
 </div>
 <p>Every gate is 10 nm long. A 1 nm/dec Gaussian tail carries donors into the channel’s ends and shortens
@@ -1480,9 +1494,7 @@ Al₂O₃ on InAs (Chou et al., J. Appl. Phys. 120, 235701 (2016)). A missing pa
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  Si          Ge        GaAs InGaAs 0.53        InAs
 SiO2            3.10           -           -           -           -
 Al2O3           2.80        2.20        2.00        2.70        3.10
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HfO2            1.50        2.00        1.90        2.60           -
+HfO2            1.50        2.00        1.90        2.60           -
 
 (eV; Si: SiO2 measured, the high-k oxides' calculated offsets; '-': no readable measurement)
 </pre></div>
@@ -1522,7 +1534,7 @@ HfO2   offset 2.60 eV, mass 0.20, eps 16.0; Γ[001] (m_x 0.043), nonparabolicity
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HfO2   offset 2.60 eV, mass 0.20, eps 16.0; Γ[001] (m_x 0.043), nonparabolicity=1.22: subbands [150.4 519.5 971.4] meV
 
-notebook time 99 s
+notebook time 335 s
 </pre></div>
 </div>
 </div>
@@ -1542,7 +1554,9 @@ the first level by 8–12 meV and the third by 0.7 eV: the Γ valley’s levels 
 −ψ†(∂H/∂E)ψ of their energy-dependent H(E) (1.1 % of the lowest subband’s electrons), so a flat film’s
 chains hold its 2-D Kane gas to the grid’s 0.2 %.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">solve(probe_mobility=)</span></code> sets Büttiker probes from a mobility; the default <code class="docutils literal notranslate"><span class="pre">probe_relaxation</span></code>,
-<code class="docutils literal notranslate"><span class="pre">valley_mobility</span></code>, gives Drude’s resistance within 2.5 %.</p></li>
+<code class="docutils literal notranslate"><span class="pre">valley_mobility</span></code>, gives Drude’s resistance within 2.7 %; the probes’ band limit
+(<code class="docutils literal notranslate"><span class="pre">probe_band</span></code>) moves a short channel’s current where Γ approaches kT (0.70 against 0.84 of the ballistic
+current at 200 cm²/Vs).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">doping_profile</span></code> and <code class="docutils literal notranslate"><span class="pre">gate_extent</span></code> grade the junctions and place the gate per slice; <code class="docutils literal notranslate"><span class="pre">to_ema</span></code> passes a
 film geometry’s grading and overlap.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">oxide_conduction_offset</span></code> gives the measured offsets of Al₂O₃ and HfO₂ on Ge and III–V bodies, and

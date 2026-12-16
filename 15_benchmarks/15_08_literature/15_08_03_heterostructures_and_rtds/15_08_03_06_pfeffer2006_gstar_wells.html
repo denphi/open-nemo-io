@@ -940,6 +940,13 @@ not solved directly: three iterations (Q = 0, then linear, then quadratic in Q) 
 hard walls on the <code class="docutils literal notranslate"><span class="pre">&quot;staggered_valence&quot;</span></code> grid (the valence and upper bands are first order in k), spacings 0.1
 and 0.05 nm extrapolated to zero, and the zone-centre Zeeman term (1 + C′) μ_B σ·B on S alone through
 <code class="docutils literal notranslate"><span class="pre">landau_levels(zeeman_term=...)</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Pfeffer and Zawadzki 2006, the g* of GaAs/Ga0.67Al0.33As wells (issue #115)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

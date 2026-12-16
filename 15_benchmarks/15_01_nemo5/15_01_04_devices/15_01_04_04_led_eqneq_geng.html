@@ -947,6 +947,13 @@ library’s. One sweep takes about 4 minutes on two cores.</p>
 <p>The raw runs are the Klimeck group’s (18 GB). <code class="docutils literal notranslate"><span class="pre">extract_nemo5.py</span></code> reduces them to about 3 MB
 (<code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_04_led_eqneq_geng/README.md</span></code>, which also says which of NEMO5’s files matter), committed
 in <code class="docutils literal notranslate"><span class="pre">book/15_benchmarks/15_01_nemo5/15_01_04_devices/15_01_04_04_led_eqneq_geng/data/</span></code>. This notebook reads that extract.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>NEMO5 six-well LED (Geng, MultiEqNeq) (issue #50)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

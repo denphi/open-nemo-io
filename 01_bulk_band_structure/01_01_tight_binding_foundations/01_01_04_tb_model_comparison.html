@@ -981,6 +981,13 @@ model gets right: band gaps at every valley, the split-off energy and the effect
 quantities of Si, Ge, GaAs, InAs and AlAs against experiment (table and picture); why the d
 orbitals matter for the Si Δ valley; the temperature a set was fitted at, and the Varshni shift
 to another, with every valley on its own law and the masses held (4c); band offsets between sets (<code class="docutils literal notranslate"><span class="pre">tb.offset_material</span></code>); and NEMO5’s II–VI sets.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Klimeck 2000 second-neighbour sp3s* Si, Table 1’s E_c(L) and the NN sets’ m_lh[111] (issue #118)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>

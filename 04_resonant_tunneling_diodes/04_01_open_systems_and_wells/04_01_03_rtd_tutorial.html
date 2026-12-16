@@ -1925,8 +1925,8 @@ decides which limit it sees.</p>
 <p>Step 9h is a threshold of the same level: past ħω = E_b − E_B (0.30 meV here) its electrons reach the band, and Re Y
 starts to absorb. <code class="docutils literal notranslate"><span class="pre">static_limit</span></code> warns when its two frequencies reach it, since its extrapolation then starts from the
 wrong side; take a grid step well below the binding energy there.</p>
-<p>The phonon steps below set <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, the overlap of the optical phonon’s shift operators their stored
-results were made with; the default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, takes <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> where the grid holds ħω (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9, compares the two). The rows
+<p>The phonon steps below run under the default overlap of the optical phonon’s shift operators, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=auto</span></code>,
+<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> where the grid holds ħω and <code class="docutils literal notranslate"><span class="pre">exact</span></code> elsewhere (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9, compares the two). The rows
 on the phonon’s own grid (<code class="docutils literal notranslate"><span class="pre">phonon_grid=&quot;periodic&quot;</span></code>, the default) do not read it: C_LL = 0.4741 aF and C_gg = 2.6481 aF under both.
 On the caller’s grid, which does not resolve the leads’ 1/√ε edge, <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> puts C_gg closer to those (2.5273 against 2.5267 aF on
 1/2 meV, 2.6403 against 2.6377 on 1/16) and C_LL farther (0.930 against 0.287 aF, 1.167 against 0.697), and 13 of step 9m’s

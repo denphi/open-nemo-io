@@ -958,6 +958,14 @@ Ando’s roughness (<code class="docutils literal notranslate"><span class="pre"
 near threshold (its Sec. III-C) is not modelled. The scripts and data are in
 <code class="docutils literal notranslate"><span class="pre">takagi1994_universal_mobility/</span></code> (<code class="docutils literal notranslate"><span class="pre">universal.py</span></code>, <a class="reference external" href="http://README.md">README.md</a>).</p>
 <p><strong>Part II</strong> (IEEE Trans. Electron Devices 41, 2363 (1994); <code class="docutils literal notranslate"><span class="pre">docs/papers/takagi1994_part2_surface_orientation.md</span></code>) measures the (110) and (111) surfaces; section 9 takes the (100) model of section 7 unchanged onto its devices.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> Differences between open-nemo and the reference in this notebook are not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. They are kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Fischetti &amp; Laux 1993, the phonon-limited fall with density (issue #102)</p></li>
+<li><p>Takagi 1994 Part II, (110) and (111) at 300 and 77 K (issue #119)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

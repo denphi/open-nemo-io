@@ -974,14 +974,16 @@ the orbital pairs (sections 3 and 5), else <code class="docutils literal notrans
 (<code class="docutils literal notranslate"><span class="pre">pair_storage</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_PAIR_STORAGE</span></code>, default <code class="docutils literal notranslate"><span class="pre">auto</span></code>; section 4), which halves its mixing. The
 result reports G on the mechanism’s orbital pairs either way (mapped once, at the end),
 <code class="docutils literal notranslate"><span class="pre">attrs[&quot;sigma_basis&quot;]</span></code> the basis used and <code class="docutils literal notranslate"><span class="pre">attrs[&quot;reduced_storage&quot;]</span></code> how the reduced columns were
-kept. The timings below are of one run on 3 threads of a machine shared with another job; earlier
-16-thread runs are quoted where they differ.</p>
-<p>This notebook sets <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, the overlap of the inelastic shift operators its stored results were
-made with; the default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, takes <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> where the grid holds ħω (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>, section 9, compares the two).</p>
+kept. The timings below are of one run on 4 threads; earlier runs (with the exact overlap, on 3 threads of a
+machine shared with another job, or on 16) are quoted where they differ.</p>
+<p>The shift operators’ overlap is the default, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=auto</span></code> (<code class="docutils literal notranslate"><span class="pre">10_01_01_electron_phonon_scba</span></code>,
+section 9): the trapezoid, the exact shift, for each phonon energy a grid’s step divides (the bond
+modulation’s 60 meV and <code class="docutils literal notranslate"><span class="pre">BondPhonon</span></code>’s 10–50 meV bins on the 10 and 20 meV grids of sections 1–4, 9 and 10),
+<code class="docutils literal notranslate"><span class="pre">exact</span></code> for the others (among them the polar phonon’s 36 meV of sections 7 and 8). Numbers from earlier runs
+with <code class="docutils literal notranslate"><span class="pre">exact</span></code>, the default before 2026-12-14, are labelled so.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -993,9 +995,6 @@ made with; the default, <code class="docutils literal notranslate"><span class="
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.solvers.mechanisms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BondModulationPhonon</span><span class="p">,</span> <span class="n">BondPhonon</span><span class="p">,</span> <span class="n">CorrelatedDephasing</span><span class="p">,</span> <span class="n">ElasticPhonon</span>
 
 <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
-<span class="c1"># the stored results below were made with the shift operators' exact overlap; the default is "auto"</span>
-<span class="c1"># (10_01_01_electron_phonon_scba, section 9)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SHIFT_OVERLAP"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"exact"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">chain</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
@@ -1082,21 +1081,22 @@ slabs), 65 modes (energy sampling with Mil’nikov’s count vector), the 60 meV
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals:  14.7 s, 13 iterations; NEGF kernel 0.66 s, pair projection 1.94 s, Σ in the modes 0.00 s; the SCBA's Σ columns: 115600 beyond the orbitals
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals:  21.5 s, 16 iterations; NEGF kernel 0.70 s, pair projection 2.13 s, Σ in the modes 0.00 s; the SCBA's Σ columns: 115600 beyond the orbitals
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes   :   5.2 s, 14 iterations; NEGF kernel 0.70 s, pair projection 0.54 s, Σ in the modes 2.25 s; the SCBA's Σ columns: 21255 beyond the orbitals
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes   :   6.9 s, 16 iterations; NEGF kernel 0.67 s, pair projection 0.53 s, Σ in the modes 3.38 s; the SCBA's Σ columns: 21255 beyond the orbitals
 65 modes for 160 orbitals, 115600 orbital pairs
-modes against orbitals: ΔI/I = +7.5e-08, max Δn/n = 1.2e-07, max |ΔG^n| on the pairs / max = 2.3e-07
+modes against orbitals: ΔI/I = -1.8e-11, max Δn/n = 6.7e-10, max |ΔG^n| on the pairs / max = 1.2e-09
 </pre></div>
 </div>
 </div>
 </div>
-<p>The two agree to the SCBA’s tolerance (1e-6 of the observables’ change per iteration), and the modes
-skip the projection of G and Σ to and from the 115,600 orbital pairs and mix 21,255 reduced columns
-(the Hermitian halves of 42,250, section 4) instead of them: 14.7 s against 5.2 s in the run above,
-2.8x (with the full 42,250 columns: 13.4 against 5.3 s on 16 threads, 2.5x; 24.7 and 10.6 s, and
-32.9 and 12.7 s, on 3 threads).</p>
+<p>The two agree well inside the SCBA’s tolerance (1e-6 of the observables’ change per iteration): the
+current to 2e-11, the density to 7e-10, in the same 16 iterations. The modes skip the projection of G and
+Σ to and from the 115,600 orbital pairs and mix 21,255 reduced columns (the Hermitian halves of 42,250,
+section 4) instead of them: 21.5 s against 6.9 s in the run above, 3.1x (4 threads; with the exact overlap
+and the full 42,250 columns: 13.4 against 5.3 s on 16 threads, 2.5x; 24.7 and 10.6 s, and 32.9 and
+12.7 s, on 3 threads).</p>
 <p>The cost of a layer’s sandwich is (m_q + m_{q+1})³ in the modes against s³ on the orbital pairs,
 s the orbitals of the layer’s three atomic planes (120 here): on this small wire the two are alike
 (a two-slab window holds 130 modes), so the gain is the projection and the mixing. On wider wires
@@ -1163,28 +1163,31 @@ the mechanism’s part, the same in both bases, larger), the SCBA tol 1e-10:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>vogl1983_sp3s: 65 modes for 160 orbitals, 3200 orbital pairs
-  orbitals:  15.9 s, 29 iterations, 3200 Σ columns beyond the orbitals
-  modes   :  19.1 s, 32 iterations, 8580 Σ columns beyond the orbitals
-  auto takes orbitals; modes against orbitals: ΔI/I = +1.5e-10, max Δn/n = 1.1e-10
+  orbitals:  10.9 s, 27 iterations, 3200 Σ columns beyond the orbitals
+  modes   :   9.0 s, 28 iterations, 8580 Σ columns beyond the orbitals
+  auto takes orbitals; modes against orbitals: ΔI/I = -1.1e-10, max Δn/n = 7.6e-11
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>boykin2004_sp3d5s: 51 modes for 320 orbitals, 12800 orbital pairs
-  orbitals:  42.0 s, 30 iterations, 12800 Σ columns beyond the orbitals
-  modes   :  25.1 s, 29 iterations, 5304 Σ columns beyond the orbitals
-  auto takes modes; modes against orbitals: ΔI/I = +7.8e-11, max Δn/n = 3.6e-11
+  orbitals:  22.0 s, 33 iterations, 12800 Σ columns beyond the orbitals
+  modes   :  17.0 s, 28 iterations, 5304 Σ columns beyond the orbitals
+  auto takes modes; modes against orbitals: ΔI/I = -4.1e-11, max Δn/n = 5.3e-11
 </pre></div>
 </div>
 </div>
 </div>
-<p>The two bases give the same SCBA (to its tolerance, 1e-10: the current within 1.5e-10 and the
-density within 2e-10), and the time follows the columns. With sp3s* the modes mix 8580 columns
-against 3200 orbital pairs and take 19.1 s against 15.9 s (the run above, one thread, the machine
-shared with other jobs), so <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps the pairs; with sp3d5s* (ten orbitals an atom) they mix 5304
-against 12,800 and take 25.1 s against 42.0 s, and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the modes. The orbital pairs take 30
-iterations there to the modes’ 29 since the outscattering guard reads the non-local blocks (section 9;
-27 before, at 7.9 s against 9.9 s, 1.25x, on 3 threads). The gain grows as the basis shrinks against the atoms’ blocks: the sp3d5s* wire
+<p>The two bases give the same SCBA (to its tolerance, 1e-10: the current within 1.1e-10 and the
+density within 8e-11). With sp3s* the modes mix 8580 columns against 3200 orbital pairs, and <code class="docutils literal notranslate"><span class="pre">auto</span></code>
+keeps the pairs, the fewer columns; in the run above they took 9.0 s against 10.9 s (28 iterations
+against 27), in an earlier one with the exact overlap 19.1 s against 15.9 s (one thread, the machine
+shared with other jobs), so at this size the columns do not set the time alone. With sp3d5s* (ten orbitals
+an atom) the modes mix 5304 against 12,800 and take 17.0 s against 22.0 s, and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the modes.
+The orbital pairs take 33 iterations there to the modes’ 28 (with the exact overlap 30 and 29, and 27 on
+the pairs before the outscattering guard read the non-local blocks, section 9, at 7.9 s against 9.9 s,
+1.25x, on 3 threads). The gain grows as the basis shrinks against the atoms’ blocks: the sp3d5s* wire
 with the 0.3 eV window (41 modes, 3444 columns; 8 q points and 8 meV bins) took 4.0 s in the modes
-against 6.2 s on the pairs, 1.5x (3 threads; 3.2 against 4.4 s with the full 6724 columns on 4).</p>
+against 6.2 s on the pairs, 1.5x (the exact overlap, 3 threads; 3.2 against 4.4 s with the full 6724
+columns on 4).</p>
 </section>
 <section id="hermitian-halves-of-the-reduced-columns">
 <h2>4. Hermitian halves of the reduced columns<a class="headerlink" href="#hermitian-halves-of-the-reduced-columns" title="Link to this heading">#</a></h2>
@@ -1223,18 +1226,18 @@ column (<code class="docutils literal notranslate"><span class="pre">attrs[&quot
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bond modulation, sp3s*  pair_storage='full':  41.1 s, 21 iterations, 42250 columns (full)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bond modulation, sp3s*  pair_storage='full':  13.8 s, 27 iterations, 42250 columns (full)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bond modulation, sp3s*  pair_storage='auto':  36.5 s, 21 iterations, 21255 columns (hermitian_half)
-  halves against every column: ΔI/I = +2.5e-14, max |ΔG^n| / max G^n = 3.5e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bond modulation, sp3s*  pair_storage='auto':   9.5 s, 26 iterations, 21255 columns (hermitian_half)
+  halves against every column: ΔI/I = -2.8e-14, max |ΔG^n| / max G^n = 7.0e-13
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>BondPhonon, sp3d5s*     pair_storage='full':  25.1 s, 29 iterations, 10404 columns (full)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>BondPhonon, sp3d5s*     pair_storage='full':  17.2 s, 28 iterations, 10404 columns (full)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>BondPhonon, sp3d5s*     pair_storage='auto':  24.3 s, 29 iterations, 5304 columns (hermitian_half)
-  halves against every column: ΔI/I = -7.5e-15, max |ΔG^n| / max G^n = 2.3e-14
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>BondPhonon, sp3d5s*     pair_storage='auto':  16.7 s, 28 iterations, 5304 columns (hermitian_half)
+  halves against every column: ΔI/I = +1.3e-14, max |ΔG^n| / max G^n = 1.9e-14
 </pre></div>
 </div>
 </div>
@@ -1265,13 +1268,13 @@ column (<code class="docutils literal notranslate"><span class="pre">attrs[&quot
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals pair_storage='full': 2.31 s, 26 iterations, 88.7 ms an iteration, 3200 columns
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals pair_storage='full': 5.16 s, 28 iterations, 184.4 ms an iteration, 3200 columns
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='full': 2.39 s, 29 iterations, 82.5 ms an iteration, 4356 columns
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='full': 3.29 s, 27 iterations, 121.9 ms an iteration, 4356 columns
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='auto': 2.15 s, 29 iterations, 74.2 ms an iteration, 2244 columns
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='auto': 3.04 s, 27 iterations, 112.7 ms an iteration, 2244 columns
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>33 modes; auto takes modes (hermitian_half)
@@ -1279,16 +1282,18 @@ column (<code class="docutils literal notranslate"><span class="pre">attrs[&quot
 </div>
 </div>
 </div>
-<p>The halves are the full columns’ SCBA to round-off (the current to 3e-14, the same iterations),
-and they take the mixing’s share of the time: 41.1 → 36.5 s with the bond modulation (42,250 → 21,255
-columns), 25.1 → 24.3 s with BondPhonon, whose mechanism map dominates (one thread on a shared machine;
-9.6 → 7.8 and 8.8 → 8.2 s on 3 threads before). The time an iteration is a
+<p>The halves are the full columns’ SCBA to round-off (the current to 3e-14; 27 and 26 iterations with the
+bond modulation, 28 each with BondPhonon), and they take the mixing’s share of the time: 13.8 → 9.5 s with
+the bond modulation (42,250 → 21,255 columns), 17.2 → 16.7 s with BondPhonon, whose mechanism map dominates
+(with the exact overlap 41.1 → 36.5 and 25.1 → 24.3 s on one thread of a shared machine, 9.6 → 7.8 and
+8.8 → 8.2 s on 3 threads). The time an iteration is a
 base cost plus about 3.7 µs a column (33 energies; the same slope in both models, measured on 3
 threads), and on the sp3s* wire the base costs of the two bases are equal, so <code class="docutils literal notranslate"><span class="pre">auto</span></code>’s rule for the
 on-site blocks stays “fewer columns”, counted as the SCBA keeps them. The halves move the choice
 where the full columns were near the orbital pairs: with 33 modes (2244 halves, 4356 full, against
-3200 pairs) the modes now take 74 ms an iteration against 89 ms on the pairs (83 ms with the full
-columns, which would have kept the pairs), and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes them.</p>
+3200 pairs) the modes take 113 ms an iteration against 184 ms on the pairs (122 ms with the full
+columns, whose count would have kept the pairs; with the exact overlap 74, 89 and 83 ms), and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes
+them.</p>
 </section>
 <section id="correlated-dephasing-in-the-modes">
 <h2>5. Correlated dephasing in the modes<a class="headerlink" href="#correlated-dephasing-in-the-modes" title="Link to this heading">#</a></h2>
@@ -1340,18 +1345,18 @@ rule. A complete basis (the strip of section 1) and the 1.1 nm sp3s* wire with �
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>complete basis, modes: current -8.0e-14 of the full SCBA's, max |ΔG^n| / max G^n = 3.7e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>complete basis, modes: current +5.3e-15 of the full SCBA's, max |ΔG^n| / max G^n = 1.6e-13
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals pair_storage='full':  29.6 s, 76 iterations, 36400 columns
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals pair_storage='full':  19.1 s, 73 iterations, 36400 columns
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='full':  25.9 s, 62 iterations, 42250 columns
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='full':  17.9 s, 63 iterations, 42250 columns
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='auto':  21.4 s, 62 iterations, 21255 columns
-  modes/full against the orbital pairs: ΔI/I = -6.4e-12, max Δn/n = 7.0e-11
-  modes/auto against the orbital pairs: ΔI/I = +4.6e-14, max Δn/n = 2.2e-11
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>modes    pair_storage='auto':  13.5 s, 63 iterations, 21255 columns
+  modes/full against the orbital pairs: ΔI/I = -1.7e-12, max Δn/n = 1.4e-11
+  modes/auto against the orbital pairs: ΔI/I = -1.7e-12, max Δn/n = 1.4e-11
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>36400 orbital pairs; auto takes modes
@@ -1359,11 +1364,11 @@ rule. A complete basis (the strip of section 1) and the 1.1 nm sp3s* wire with �
 </div>
 </div>
 </div>
-<p>The modes agree with the full SCBA to round-off in a complete basis (8e-14) and with the orbital
-pairs to the SCBA’s tolerance on the wire (the current to 5e-14, the density to 2e-11 with the
-halves), and they take 21.4 s against 29.6 s on the pairs, 1.4x: 21,255 columns against 36,400,
-and fewer iterations (62 against 76). With every reduced column (42,250, more than the pairs)
-they still take 25.9 s, so the iterations matter too, but <code class="docutils literal notranslate"><span class="pre">auto</span></code> would not have taken them; with the
+<p>The modes agree with the full SCBA to round-off in a complete basis (5e-15) and with the orbital
+pairs to the SCBA’s tolerance on the wire (the current to 2e-12, the density to 1.4e-11 with the
+halves), and they take 13.5 s against 19.1 s on the pairs, 1.4x: 21,255 columns against 36,400,
+and fewer iterations (63 against 73). With every reduced column (42,250, more than the pairs)
+they still take 17.9 s, so the iterations matter too, but <code class="docutils literal notranslate"><span class="pre">auto</span></code> would not have taken them; with the
 halves it does. Without a cutoff the pairs fill every block (256,000 here) and the reduced columns
 stay as they are.</p>
 </section>
@@ -1402,12 +1407,10 @@ columns instead of the orbital pairs (the halves for Σ and its history; G keeps
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CorrelatedDephasing on the strip under auto: orbitals
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sigma_basis='modes': sigma_basis='modes' needs every non-local mechanism as a sum of sandwiches (BondModulationPhonon), on complete on-site blocks (BondPhonon, the site_block forms) or element-wise on the pairs (CorrelatedDephasing without kpoints, PolarOpticalPhonon); not CorrelatedDephasing
-orbitals pair_storage='full': Green's functions and Σ  245.5 MB, Anderson history 1468.9 MB, kernel pairs 155.2 MB, total 1877.7 MB
-modes    pair_storage='full': Green's functions and Σ   90.6 MB, Anderson history  539.4 MB, kernel pairs 155.2 MB, total  793.3 MB
-modes    pair_storage='auto': Green's functions and Σ   68.4 MB, Anderson history  273.4 MB, kernel pairs 155.2 MB, total  505.1 MB
+sigma_basis='modes': sigma_basis='modes' needs every non-local mechanism as a sum of sandwiches (BondModulationPhonon), on complete on-site blocks (BondPhonon, the site_block forms) or element-wise on the pairs (CorrelatedDephasing without kpoints, PolarOpticalPhonon); not CorrelatedDephasing
+orbitals pair_storage='full': Green's functions and Σ  245.5 MB, Anderson history 1468.9 MB, kernel pairs 155.2 MB, total 1884.4 MB
+modes    pair_storage='full': Green's functions and Σ   90.6 MB, Anderson history  539.4 MB, kernel pairs 155.2 MB, total  800.0 MB
+modes    pair_storage='auto': Green's functions and Σ   68.4 MB, Anderson history  273.4 MB, kernel pairs 155.2 MB, total  511.8 MB
 </pre></div>
 </div>
 </div>
@@ -1460,16 +1463,16 @@ other jobs; a timing case, the Fröhlich constants of GaAs on the Si atoms):</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3s*   orbitals:  18.8 s, 25 iterations, 102400 Σ columns beyond the orbitals, weights: None
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3s*   orbitals:  15.4 s, 25 iterations, 102400 Σ columns beyond the orbitals, weights: None
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3s*   modes   :   3.3 s, 25 iterations, 8580 Σ columns beyond the orbitals, weights: {'PolarOpticalPhonon': {'form': 'dense_blocks', 'ranks': [32, 32, 32, 32], 'sizes': [32, 32, 32, 32]}}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3s*   modes   :   3.0 s, 25 iterations, 8580 Σ columns beyond the orbitals, weights: {'PolarOpticalPhonon': {'form': 'dense_blocks', 'ranks': [32, 32, 32, 32], 'sizes': [32, 32, 32, 32]}}
   modes against orbitals: ΔI/I = -4.9e-11, max Δn/n = 3.2e-11
 </pre></div>
 </div>
 </div>
 </div>
-<p>The modes take 3.3 s against 18.8 s on the orbital pairs, 5.7x, in the same 25 iterations, the
+<p>The modes take 3.0 s against 15.4 s on the orbital pairs, 5.1x, in the same 25 iterations, the
 current within 4.9e-11 and the density within 3.2e-11 of each other (SCBA tol 1e-8). Most of the
 gain is the mixing, on 8580 columns instead of 102,400 (in a profile of the orbital path the
 Anderson mixer took 8.4 of its 17.9 s, the pair self-energies 3.5 s). With ten orbitals an atom
@@ -1498,25 +1501,25 @@ and the reduced columns shrink:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* orbitals elementwise_form='auto'        :  54.9 s, 18 iterations, 409600 Σ columns
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* orbitals elementwise_form='auto'        :  45.3 s, 18 iterations, 409600 Σ columns
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* modes    elementwise_form='dense_blocks':   3.0 s, 18 iterations, 5304 Σ columns, dense_blocks (ranks [])
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* modes    elementwise_form='dense_blocks':   2.3 s, 18 iterations, 5304 Σ columns, dense_blocks (ranks [])
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* modes    elementwise_form='low_rank'    :   2.8 s, 18 iterations, 5304 Σ columns, low_rank (ranks [32, 32, 32, 32])
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* modes    elementwise_form='low_rank'    :   2.0 s, 18 iterations, 5304 Σ columns, low_rank (ranks [32, 32, 32, 32])
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* modes    elementwise_form='auto'        :   2.8 s, 18 iterations, 5304 Σ columns, low_rank (ranks [32, 32, 32, 32])
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sp3d5s* modes    elementwise_form='auto'        :   2.0 s, 18 iterations, 5304 Σ columns, low_rank (ranks [32, 32, 32, 32])
   modes (dense blocks) against orbitals: ΔI/I = -1.0e-09, max Δn/n = 2.3e-09
-  low rank against dense blocks: ΔI/I = -2.3e-15, max Δn/n = 6.8e-15
+  low rank against dense blocks: ΔI/I = +2.0e-15, max Δn/n = 4.3e-15
 </pre></div>
 </div>
 </div>
 </div>
-<p>409,600 orbital pairs against 5304 reduced half columns: 54.9 s on the pairs against 2.8 s in the
-modes, 20x, equal to 2.3e-9 of the density (tol 1e-8). The dense blocks and the low-rank form of
-section 8 give the same SCBA (to 7e-15), and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the low rank here (2.8 against 3.0 s).</p>
+<p>409,600 orbital pairs against 5304 reduced half columns: 45.3 s on the pairs against 2.0 s in the
+modes, 23x, equal to 2.3e-9 of the density (tol 1e-8). The dense blocks and the low-rank form of
+section 8 give the same SCBA (to 5e-15), and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the low rank here (2.0 against 2.3 s).</p>
 </section>
 <section id="low-rank-weights">
 <h2>8. Low-rank weights<a class="headerlink" href="#low-rank-weights" title="Link to this heading">#</a></h2>
@@ -1573,16 +1576,16 @@ peak at short distances (D(0) set by the Debye cut-off, then about 1/r) keeps ev
 Fröhlich D(r)     : s_min/s_max = 9.6e-03; terms kept of 32 at 1e-12, 1e-9, 1e-6: 32, 32, 32
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='dense_blocks' weight_rank_tol=None :   4.8 s ( 403 ms an iteration), ranks -; ΔI/I = +0.0e+00, max Δn/n = 0.0e+00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='dense_blocks' weight_rank_tol=None :   3.3 s ( 272 ms an iteration), ranks -; ΔI/I = +0.0e+00, max Δn/n = 0.0e+00
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='low_rank'     weight_rank_tol=1e-12:   4.2 s ( 346 ms an iteration), ranks [32]; ΔI/I = +4.4e-16, max Δn/n = 2.3e-15
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='low_rank'     weight_rank_tol=1e-12:   2.9 s ( 244 ms an iteration), ranks [32]; ΔI/I = -1.6e-15, max Δn/n = 4.3e-15
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='low_rank'     weight_rank_tol=1e-09:   4.1 s ( 340 ms an iteration), ranks [27, 28]; ΔI/I = +1.7e-12, max Δn/n = 6.2e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='low_rank'     weight_rank_tol=1e-09:   2.7 s ( 227 ms an iteration), ranks [27, 28]; ΔI/I = +1.7e-12, max Δn/n = 6.3e-13
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='low_rank'     weight_rank_tol=1e-06:   3.2 s ( 264 ms an iteration), ranks [13, 14]; ΔI/I = +7.0e-09, max Δn/n = 2.7e-09
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elementwise_form='low_rank'     weight_rank_tol=1e-06:   2.2 s ( 181 ms an iteration), ranks [13, 14]; ΔI/I = +7.0e-09, max Δn/n = 2.7e-09
 </pre></div>
 </div>
 </div>
@@ -1603,32 +1606,32 @@ the largest), the Gaussian 32, 28 and 14 at 1e-12, 1e-9 and 1e-6. Twelve Born st
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dense_blocks</span></code></p></td>
 <td><p>–</p></td>
 <td><p>–</p></td>
-<td><p>403</p></td>
+<td><p>272</p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">low_rank</span></code></p></td>
 <td><p>1e-12 (default)</p></td>
 <td><p>32</p></td>
-<td><p>346</p></td>
-<td><p>2.3e-15</p></td>
+<td><p>244</p></td>
+<td><p>4.3e-15</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">low_rank</span></code></p></td>
 <td><p>1e-9</p></td>
 <td><p>27–28</p></td>
-<td><p>340</p></td>
-<td><p>6.2e-13</p></td>
+<td><p>227</p></td>
+<td><p>6.3e-13</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">low_rank</span></code></p></td>
 <td><p>1e-6</p></td>
 <td><p>13–14</p></td>
-<td><p>264</p></td>
+<td><p>181</p></td>
 <td><p>2.7e-9</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>At the default tolerance the low-rank form keeps every term and is the dense blocks’ SCBA to
-round-off, 1.16x faster on this wire; 1e-6 is 1.5x faster but moves the density by 2.7e-9, a change
+round-off, 1.11x faster on this wire; 1e-6 is 1.5x faster but moves the density by 2.7e-9, a change
 of the order of the SCBA tolerances used, so the default stays 1e-12 (the closest to the dense
 blocks) and the gain comes from <code class="docutils literal notranslate"><span class="pre">auto</span></code>’s choice per block, not from dropping terms. On the sp3s*
 wire (five orbitals an atom) the same 32 terms cost more than the 160-orbital block: one block of
@@ -1701,32 +1704,32 @@ of section 1, from Σ = 0 (<code class="docutils literal notranslate"><span clas
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  largest_element orbitals:  26
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  26, ΔI/I = 3e-15
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  26, ΔI/I = 6e-15
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  26, ΔI/I = 1e-10
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  26, ΔI/I = 8e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  26, ΔI/I = 2e-13
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  energy_two_norm orbitals:  26
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  26, ΔI/I = 3e-15
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  26, ΔI/I = 6e-15
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  26, ΔI/I = 3e-10
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  26, ΔI/I = 8e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  26, ΔI/I = 2e-13
 mass 0.5 u, ballistic contacts
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  largest_element orbitals:  45
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  45, ΔI/I = 1e-15
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  45, ΔI/I = 4e-15
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  55, ΔI/I = 1e-09
@@ -1738,20 +1741,20 @@ mass 0.5 u, ballistic contacts
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  energy_two_norm orbitals:  55
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  55, ΔI/I = 5e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  55, ΔI/I = 1e-13
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  55, ΔI/I = 3e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  55, ΔI/I = 3e-12
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  55, ΔI/I = 6e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  55, ΔI/I = 3e-12
 mass 0.5 u, bulk contacts
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  largest_element orbitals:  55
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  55, ΔI/I = 1e-14
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  55, ΔI/I = 8e-15
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  56, ΔI/I = 1e-09
@@ -1763,7 +1766,7 @@ mass 0.5 u, bulk contacts
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  energy_two_norm orbitals:  55
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  55, ΔI/I = 1e-14
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  55, ΔI/I = 8e-15
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  56, ΔI/I = 1e-09
@@ -1779,7 +1782,7 @@ mass 0.2 u, ballistic contacts
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  75, ΔI/I = 6e-09
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  77, ΔI/I = 3e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  77, ΔI/I = 1e-12
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  98, ΔI/I = 2e-08
@@ -1788,20 +1791,20 @@ mass 0.2 u, ballistic contacts
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  energy_two_norm orbitals:  98
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  98, ΔI/I = 2e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  98, ΔI/I = 4e-13
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  98, ΔI/I = 4e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  98, ΔI/I = 3e-13
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  98, ΔI/I = 8e-14
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 7 :  98, ΔI/I = 3e-13
 mass 0.2 u, bulk contacts
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  largest_element orbitals:  84
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  84, ΔI/I = 2e-13
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  identity :  84, ΔI/I = 8e-13
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                  random 5 :  96, ΔI/I = 2e-08
@@ -1832,7 +1835,7 @@ where the test matters: with the largest element a rotated basis restarts at oth
 against 45 at 0.5 u), and at 0.2 u the rotated bases, and with bulk leads the orbital path, lost the history
 for good until the outscattering guard read the non-local blocks (below): now they converge, in 77–98
 iterations. With the energies’ two-norm the rotated bases take the orbital path’s steps with ballistic
-contacts up to where the safeguards below act (55 in each at 0.5 u, the current to 6e-13), the orbital path
+contacts up to where the safeguards below act (55 in each at 0.5 u, the current to 3e-12), the orbital path
 itself is sometimes the slower for it (55 against 45), and every basis converges at 0.2 u, with ballistic
 contacts in the same 98 iterations (2 steps damped by the guard; 83–92 without it). Across ordinary
 solves no restart happens: 14 of 18 cases (elastic, optical, polar, correlated and bond-modulation mechanisms
@@ -1894,27 +1897,27 @@ is the former behaviour. G^p is positive semidefinite at the fixed point, so all
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  reduced_diagonal  85, ΔI/I = 4e-08
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  none             200 (not converged), ΔI/I = 7e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  none             200 (not converged), ΔI/I = 1e-02
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4-cell wire: orbitals 42 iterations
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4-cell wire: orbitals 39 iterations
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  orbital_diagonal  42, ΔI/I = 4e-12
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  orbital_diagonal  39, ΔI/I = 9e-12
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  reduced_diagonal  42, ΔI/I = 4e-12
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  reduced_diagonal  39, ΔI/I = 9e-12
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  none              42, ΔI/I = 4e-12
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  none              39, ΔI/I = 9e-12
 </pre></div>
 </div>
 </div>
 </div>
-<p>Without a clip the strip does not settle (its current 7e-4 off after 200 iterations, and in other bases,
+<p>Without a clip the strip does not settle (its current 1e-2 off after 200 iterations, and in other bases,
 under the former restart test, a Σ that overflows in the mixer). The two clips converge on both devices. On
-the wire every clip now takes the orbital path’s 42 iterations (the orbitals’ diagonal took 42 against 70
-and 74 before the guard below, and the reduced diagonal, under the former restart test, stayed on a clipped
+the wire every clip now takes the orbital path’s 39 iterations (42 with the exact overlap, where the
+orbitals’ diagonal took 42 against 70 and 74 before the guard below, and the reduced diagonal, under the former restart test, stayed on a clipped
 state with its current 1.75 off, G^p_qq = 0 on the modes that hold it). The orbitals’ diagonal is the default as the closest to the orbital path: each Born step is that
 path’s, and with the identity basis every iterate. The bases still differ a little at the strongest couplings through the
 mixer’s safeguards (Im Σ^R ≤ 0, Σ^in ≥ 0), which act on the diagonal of whichever basis the columns are
@@ -1981,20 +1984,33 @@ from <code class="docutils literal notranslate"><span class="pre">scattered_dire
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals, Si: I/I_ballistic = 0.342
-orbitals, Si/8: I/I_ballistic = 0.139
-window 0.10 eV, 12 modes: weight outside 0.59, ballistic ΔI/I 1e-13, Si 2e-03, Si/8 2e-02
-window 0.33 eV, 17 modes: weight outside 0.33, ballistic ΔI/I 4e-14, Si 2e-03, Si/8 6e-03
-window 0.60 eV, 20 modes: weight outside 0.19, ballistic ΔI/I 3e-14, Si 2e-04, Si/8 3e-03
-window 1.00 eV, 28 modes: weight outside 0.20, ballistic ΔI/I 3e-14, Si 2e-04, Si/8 3e-03
-window 2.00 eV, 35 modes: weight outside 0.08, ballistic ΔI/I 1e-14, Si 6e-06, Si/8 2e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals, Si: I/I_ballistic = 0.344
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbitals, Si/8: I/I_ballistic = 0.140
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>window 0.10 eV, 12 modes: weight outside 0.59, ballistic ΔI/I 9e-14, Si 2e-03, Si/8 2e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>window 0.33 eV, 17 modes: weight outside 0.33, ballistic ΔI/I 2e-14, Si 1e-03, Si/8 8e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>window 0.60 eV, 20 modes: weight outside 0.19, ballistic ΔI/I 2e-15, Si 1e-04, Si/8 3e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>window 1.00 eV, 28 modes: weight outside 0.20, ballistic ΔI/I 9e-15, Si 2e-04, Si/8 3e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>window 2.00 eV, 35 modes: weight outside 0.08, ballistic ΔI/I 6e-15, Si 6e-06, Si/8 2e-04
 </pre></div>
 </div>
 </div>
 </div>
 <p>A truncated basis does miss them. The ballistic current holds to 1e-13 in every basis while the SCBA’s is
-2e-4–2e-3 off at Si’s mass and up to 2 % at eight times its variance, and it barely follows a wider window:
-the 8 modes from 0.6 to 1.0 eV change nothing, as those bands are not where M^L takes the carriers. On the same wire with 20 modes (and the current’s share of the ballistic one):
+1e-4–2e-3 off at Si’s mass and up to 2 % at eight times its variance, and it barely follows a wider window:
+the 8 modes from 0.6 to 1.0 eV change nothing, as those bands are not where M^L takes the carriers. On the same wire with 20 modes (and the current’s share of the ballistic one; runs with
+<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>):
 a polar phonon 1.9e-6 (0.65), a correlated potential 3.6e-6 (0.58), an optical phonon 1.1e-6 (0.90) and 5.5e-5
 at ten times the coupling (0.49), all well inside this. <code class="docutils literal notranslate"><span class="pre">BondPhonon</span></code> is not: 3.0e-3 (0.36). Its Σ̃_qq =
 Σ_a U_a† Σ_aa U_a holds the carriers restricted to one atom, a direction of its own; those directions (16 on
@@ -2033,10 +2049,18 @@ valid and the mechanisms are not known when a basis is built, so the default can
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>singular values: [1.   0.9  0.79 0.44 0.34 0.28]
-20 modes: ballistic ΔI/I 3e-14, Si 2e-04 (23 it, 3.7 s), Si/8 3e-03 (58 it, 8.4 s)
-22 modes: ballistic ΔI/I 3e-14, Si 4e-05 (23 it, 4.3 s), Si/8 7e-04 (67 it, 9.9 s)
-24 modes: ballistic ΔI/I 3e-14, Si 1e-05 (23 it, 4.7 s), Si/8 2e-04 (67 it, 11.9 s)
-26 modes: ballistic ΔI/I 1e-14, Si 1e-12 (23 it, 5.1 s), Si/8 2e-11 (67 it, 13.3 s)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>20 modes: ballistic ΔI/I 2e-15, Si 1e-04 (28 it, 2.4 s), Si/8 3e-03 (92 it, 5.4 s)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>22 modes: ballistic ΔI/I 6e-15, Si 3e-05 (28 it, 2.5 s), Si/8 6e-04 (70 it, 5.2 s)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>24 modes: ballistic ΔI/I 5e-14, Si 1e-05 (28 it, 3.0 s), Si/8 2e-04 (74 it, 6.5 s)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>26 modes: ballistic ΔI/I 4e-14, Si 9e-13 (28 it, 3.4 s), Si/8 1e-12 (92 it, 8.5 s)
 </pre></div>
 </div>
 </div>
@@ -2063,7 +2087,7 @@ weight of the operators outside the bands' basis: 0.19
 <p>On this small wire there are six directions (none between them and round-off), and with them the 26 modes
 are invariant under H and every M^L: the SCBA is the orbital solve’s to its tolerance. On the 1.1 nm wire
 (65 modes of 160 orbitals) they do not close: 95 directions, singular values from 1 down to 0.2. Measured
-there on one run (3 threads, 17 energies, ballistic contacts, eight times the variance, where the current
+there on one run (with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, 3 threads, 17 energies, ballistic contacts, eight times the variance, where the current
 falls to 26 %; the orbital solve took 98 s):</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -2182,7 +2206,7 @@ points and 8 meV bins):</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy, 8 directions : 28 modes (band_energy), ΔI/I -2.4e-04
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>auto, every direction     : 40 modes (band_energy), ΔI/I -2.5e-14
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>auto, every direction     : 40 modes (band_energy), ΔI/I -7.3e-14
 the bond modulation on the same wire: auto takes coupling (6 directions)
 </pre></div>
 </div>
@@ -2226,28 +2250,28 @@ where the coupling directions fill the slab:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling   : the first five at [0.16, 0.51, 0.77, 2.57, -0.97] eV; within 1 eV of the window among the first 10/20/30: [4, 9, 10]; spread 8.1 eV
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling   : the first five at [0.15, 0.51, 0.76, 2.57, -0.97] eV; within 1 eV of the window among the first 10/20/30: [4, 9, 10]; spread 8.1 eV
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy: the first five at [1.6, 5.53, 6.24, 7.42, 6.18] eV; within 1 eV of the window among the first 10/20/30: [0, 0, 0]; spread 3.9 eV
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbital SCBA at Si's variance: I/I_ballistic 0.61 (34 s)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>orbital SCBA at Si's variance: I/I_ballistic 0.61 (23 s)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bands' basis, 65 modes: ΔI/I +7.6e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bands' basis, 65 modes: ΔI/I +7.7e-04
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling    10 directions, 79 modes: ΔI/I +1.9e-03
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling    20 directions, 89 modes: ΔI/I -5.8e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling    20 directions, 89 modes: ΔI/I -6.4e-04
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy 10 directions, 75 modes: ΔI/I -2.3e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy 10 directions, 75 modes: ΔI/I -2.1e-04
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy 20 directions, 85 modes: ΔI/I +1.2e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy 20 directions, 85 modes: ΔI/I +1.3e-04
 </pre></div>
 </div>
 </div>
@@ -2255,7 +2279,10 @@ where the coupling directions fill the slab:</p>
 <p>Of <code class="docutils literal notranslate"><span class="pre">coupling</span></code>’s first ten directions four lie within 1 eV of the window (the first inside it), of
 <code class="docutils literal notranslate"><span class="pre">band_energy</span></code>’s none in the first thirty, with half the spread. Against the orbital SCBA (17 energies;
 the runs at 30 and 40 directions and at eight times the variance were made outside this notebook with
-the same set-up, 2 threads; at 8x the bands’ basis is 9.4e-3 off):</p>
+the same set-up, 2 threads; at 8x the bands’ basis is 9.4e-3 off). The table is of runs with the exact
+overlap, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, the default before 2026-12-14; under the default the cell above
+prints +7.7e-4, +1.9e-3, −6.4e-4, −2.1e-4 and +1.3e-4 where the table has +7.6e-4, +1.9e-3, −5.8e-4,
+−2.3e-4 and +1.2e-4:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>directions</p></th>
@@ -2338,10 +2365,16 @@ above 1e-3 eV, and a budget takes them in that Krylov order: a direction, its im
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling    every:   order 1: 38 modes, ΔI/I +1.8e-03   order 2: 40 modes, ΔI/I +2.2e-16
-band_energy     2:   order 1: 25 modes, ΔI/I +1.5e-04   order 2: 24 modes, ΔI/I +1.4e-03
-band_energy     8:   order 1: 28 modes, ΔI/I -2.4e-04   order 2: 28 modes, ΔI/I +1.5e-03
-band_energy    12:   order 1: 32 modes, ΔI/I -2.5e-04   order 2: 32 modes, ΔI/I +9.6e-04
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>coupling    every:   order 1: 38 modes, ΔI/I +1.8e-03   order 2: 40 modes, ΔI/I -1.6e-13
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy     2:   order 1: 25 modes, ΔI/I +1.5e-04   order 2: 24 modes, ΔI/I +1.6e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy     8:   order 1: 28 modes, ΔI/I -2.4e-04   order 2: 28 modes, ΔI/I +1.5e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy    12:   order 1: 32 modes, ΔI/I -2.5e-04   order 2: 32 modes, ΔI/I +9.6e-04
 the bond modulation's directions at order 2: 6
 </pre></div>
 </div>
@@ -2352,7 +2385,7 @@ orbital SCBA), and the bond modulation’s six stay six (closed under H and ever
 1e-3 eV). But <code class="docutils literal notranslate"><span class="pre">band_energy</span></code>, which <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes for <code class="docutils literal notranslate"><span class="pre">BondPhonon</span></code>, reaches the whole complement at order
 1 too, and its budgets are further off at order 2: a budget spent on the images of the first directions
 is not spent on the next ones. On the 1.1 nm wire of section 2 (65 modes, 17 energies; measured outside
-this notebook with the set-up of the cell above it, 2 threads), <code class="docutils literal notranslate"><span class="pre">band_energy</span></code> against the orbital SCBA:</p>
+this notebook with the set-up of the cell above it, 2 threads, with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>), <code class="docutils literal notranslate"><span class="pre">band_energy</span></code> against the orbital SCBA:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>directions</p></th>
@@ -2448,20 +2481,36 @@ Si’s variance (<code class="docutils literal notranslate"><span class="pre">or
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy    10 directions, 75 modes: shares 0.14 below, 0.34 above
-band_energy    20 directions, 85 modes: shares 0.38 below, 0.48 above
-band_energy    30 directions, 96 modes: shares 0.53 below, 0.63 above
-band_energy    40 directions, 105 modes: shares 0.73 below, 0.80 above
-balanced_sides 10 directions, 75 modes: shares 0.24 below, 0.25 above; ΔI/I +4.9e-04
-balanced_sides 20 directions, 85 modes: shares 0.42 below, 0.43 above; ΔI/I +3.8e-04
-balanced_sides 30 directions, 95 modes: shares 0.60 below, 0.59 above; ΔI/I +6.2e-04
-balanced_sides 40 directions, 105 modes: shares 0.76 below, 0.74 above; ΔI/I +5.1e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy    20 directions, 85 modes: shares 0.38 below, 0.48 above
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy    30 directions, 96 modes: shares 0.53 below, 0.63 above
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>band_energy    40 directions, 105 modes: shares 0.73 below, 0.80 above
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>balanced_sides 10 directions, 75 modes: shares 0.25 below, 0.25 above; ΔI/I +5.0e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>balanced_sides 20 directions, 85 modes: shares 0.42 below, 0.43 above; ΔI/I +3.8e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>balanced_sides 30 directions, 95 modes: shares 0.60 below, 0.59 above; ΔI/I +6.2e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>balanced_sides 40 directions, 105 modes: shares 0.76 below, 0.74 above; ΔI/I +4.9e-04
 </pre></div>
 </div>
 </div>
 </div>
 <p>The shares rise together, as the rule makes them, but the current does not follow them. Against the orbital
 SCBA (the runs this notebook does not print measured outside it with the set-ups of the cells above, 2
-threads):</p>
+threads; the table and the measurements below it with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, under which the cell
+above printed <code class="docutils literal notranslate"><span class="pre">balanced_sides</span></code>’ +4.9e-4, +3.8e-4, +6.2e-4 and +5.1e-4, where the default gives +5.0e-4,
++3.8e-4, +6.2e-4 and +4.9e-4):</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>directions</p></th>
@@ -2505,7 +2554,7 @@ threads):</p>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">balanced_sides</span></code> stays below the bands’ basis error at every budget (0.4–0.8 of it), where <code class="docutils literal notranslate"><span class="pre">band_energy</span></code> passes it
+<p><code class="docutils literal notranslate"><span class="pre">balanced_sides</span></code> stays below the bands’ basis error at every budget (0.5–0.8 of it), where <code class="docutils literal notranslate"><span class="pre">band_energy</span></code> passes it
 at 30, but it does not fall: from 20 to 30 directions it rises at both variances. With <code class="docutils literal notranslate"><span class="pre">BondPhonon</span></code> on the
 0.54 nm wire two of its directions leave +1.9e-3 where <code class="docutils literal notranslate"><span class="pre">band_energy</span></code>’s two leave +1.5e-4, four +4.3e-4 against
 +8.3e-4, and from eight on the two take the same set. <code class="docutils literal notranslate"><span class="pre">band_energy</span></code> is the closer at 7 of these 12 budgets,
@@ -2543,26 +2592,26 @@ responses to zero gives +1.1e-5 to +1.3e-5 at 10–40 by fitting the one current
 Σ̃ = Σ_L M̃^L X̃ M̃^L†, exact where G = U G̃ U†, and the SCBA iterates the reduced Σ: with a complete
 basis it equals the full SCBA to the SCBA’s tolerance (2e-10 at tol 1e-10), in the 65-mode basis
 of the 1.1 nm wire it equals the orbital-pair path to that tolerance.</p></li>
-<li><p>The default <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes it wherever the mechanisms allow (the same result, faster: 2.3–2.8x on that
-wire and 11x on the 3 × 3-cell one, as the projection to and from the orbital pairs and the mixing
+<li><p>The default <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes it wherever the mechanisms allow (the same result, faster: 3.1x on that
+wire, 2.3–2.8x in earlier runs, and 11x on the 3 × 3-cell one, as the projection to and from the orbital pairs and the mixing
 on them go).</p></li>
 <li><p>Mechanisms on complete on-site blocks (<code class="docutils literal notranslate"><span class="pre">BondPhonon</span></code>, the <code class="docutils literal notranslate"><span class="pre">site_block</span></code> forms) form Σ in the modes
 through each atom’s rows of U, Σ̃_qq = Σ_a U_a† Σ_aa U_a, and <code class="docutils literal notranslate"><span class="pre">CorrelatedDephasing</span></code> on dense slab
 blocks, U_i† (W_ij ∘ U_i G̃_ij U_j†) U_j: the orbital path’s arithmetic per Born step (equal to
 1e-10 at tol 1e-10, 2e-11 at 1e-11); the mixing then decides, and <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the modes only
-where their columns are fewer than the orbital pairs (1.25–1.5x with BondPhonon on the sp3d5s*
+where their columns are fewer than the orbital pairs (1.3–1.5x with BondPhonon on the sp3d5s*
 wire, 1.4x with CorrelatedDephasing on the sp3s* one).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">PolarOpticalPhonon</span></code> goes to the modes the same way, the Fröhlich D(r_ij) weighing the
 energy-shifted reduced G and the Pauli clip of G^p added on the orbitals’ diagonal: the
 orbital path’s Born step to round-off (<code class="docutils literal notranslate"><span class="pre">tests/test_modespace_nonlocal.py</span></code>), the SCBA equal to
-its tolerance and 5.7x faster than on the orbital pairs on the 1.1 nm sp3s* wire (3.3 against
-18.8 s), 20x on the sp3d5s* one (2.8 against 54.9 s).</p></li>
+its tolerance and 5.1x faster than on the orbital pairs on the 1.1 nm sp3s* wire (3.0 against
+15.4 s), 23x on the sp3d5s* one (2.0 against 45.3 s).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">elementwise_form</span></code> applies the weights on the dense orbital block or as low-rank sandwiches of
 their singular vectors, K at most the slab’s atoms; <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes the cheaper per block (the low
-rank on the sp3d5s* wire, 1.07–1.16x; the dense blocks on sp3s*), and <code class="docutils literal notranslate"><span class="pre">weight_rank_tol</span></code>’s
+rank on the sp3d5s* wire, 1.11–1.15x; the dense blocks on sp3s*), and <code class="docutils literal notranslate"><span class="pre">weight_rank_tol</span></code>’s
 1e-12 keeps the low-rank form equal to the dense one.</p></li>
 <li><p>The SCBA keeps the reduced columns as Hermitian halves (<code class="docutils literal notranslate"><span class="pre">pair_storage=&quot;auto&quot;</span></code>), the full columns’
-iterates to round-off with half the mixing (1.2x with the bond modulation), unless a principal
+iterates to round-off with half the mixing (1.5x with the bond modulation), unless a principal
 part makes Re Σ^R Hermitian.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">estimate()</span></code> of the mode-space SCBA counts the kernel’s reduced pairs, the cross blocks included,
 and the halves.</p></li>
@@ -2574,7 +2623,7 @@ the rest within 2 iterations) gives every basis the same steps and converges at 
 does not in 200–300. <code class="docutils literal notranslate"><span class="pre">empty_state_clip=&quot;orbital_diagonal&quot;</span></code> clips G^p where the orbital path does, each Born
 step that path’s to round-off.</p></li>
 <li><p>A truncated basis misses what the bond modulation scatters its states into (section 10): the ballistic
-current holds to 1e-13 while the SCBA’s is 2e-4–2e-3 off, up to 2 % at eight times Si’s variance, and wider
+current holds to 1e-13 while the SCBA’s is 1e-4–2e-3 off, up to 2 % at eight times Si’s variance, and wider
 windows barely help. <code class="docutils literal notranslate"><span class="pre">build(scattering=[...])</span></code> (<code class="docutils literal notranslate"><span class="pre">scattered_basis</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_MS_SCATTERED_TOL</span></code>,
 <code class="docutils literal notranslate"><span class="pre">scattered_modes</span></code>) adds the directions: six on the 0.54 nm wire make the SCBA the orbital solve’s; on the
 1.1 nm wire sixty take 9.4e-3 to 9.9e-4 at 5.8 times the time, not steadily. <code class="docutils literal notranslate"><span class="pre">BondPhonon</span></code>’s Σ is a sum
@@ -2587,7 +2636,7 @@ H and M: they close <code class="docutils literal notranslate"><span class="pre"
 directions below the window and those above it move the current in opposite directions, each by
 several times the bands’ basis error; the default stays 1, as neither order is the closer throughout.
 <code class="docutils literal notranslate"><span class="pre">scattered_selection=&quot;balanced_sides&quot;</span></code> keeps the two sides’ held shares of that virtual propagation
-together (<code class="docutils literal notranslate"><span class="pre">info[&quot;scattered_shares&quot;]</span></code>), but the current does not follow them (Si’s variance +4.9e-4 to
+together (<code class="docutils literal notranslate"><span class="pre">info[&quot;scattered_shares&quot;]</span></code>), but the current does not follow them (Si’s variance +3.8e-4 to
 +6.2e-4, 8x +4.0e-3 to +6.1e-3 at 10–40 directions, not steadily): single directions move it by amounts
 neither their share nor their energy orders, so <code class="docutils literal notranslate"><span class="pre">auto</span></code> keeps <code class="docutils literal notranslate"><span class="pre">band_energy</span></code>.
 Folding the complement into Σ and ordering by the SCBA’s own response to each direction converge no

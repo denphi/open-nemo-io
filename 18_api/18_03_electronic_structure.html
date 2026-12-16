@@ -1759,11 +1759,18 @@ None: the object’s) merges the extrema closer than it (the class notes).</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="opennemo.simulations.bands.LeadExtrema.ranges">
-<span class="sig-name descname"><span class="pre">ranges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gap_edges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.simulations.bands.LeadExtrema.ranges" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">ranges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gap_edges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.simulations.bands.LeadExtrema.ranges" title="Link to this definition">#</a></dt>
 <dd><p>Energy ranges (m, 2) covered by the propagating subbands, merged and sorted: each band’s
-lowest and highest extremum (a band is continuous in ka). The extrema are the sampled
-parabola vertices, refined where <a class="reference internal" href="#opennemo.simulations.bands.LeadExtrema.within" title="opennemo.simulations.bands.LeadExtrema.within"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within()</span></code></a> has been asked, so the ranges have the
-accuracy of <a class="reference internal" href="18_04_transport.html#opennemo.solvers.boundstates.lead_band_ranges" title="opennemo.solvers.boundstates.lead_band_ranges"><code class="xref py py-func docutils literal notranslate"><span class="pre">lead_band_ranges()</span></code></a> without sampling the lead again.</p>
+lowest and highest extremum (a band is continuous in ka). The off-sample extrema that may set
+an end of a range (those within their stencil’s energy span of one) are refined first, as
+<a class="reference internal" href="#opennemo.simulations.bands.LeadExtrema.within" title="opennemo.simulations.bands.LeadExtrema.within"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within()</span></code></a> refines them (<code class="docutils literal notranslate"><span class="pre">refine</span></code> passes, its default), so the ranges are the same
+whether or not <a class="reference internal" href="#opennemo.simulations.bands.LeadExtrema.within" title="opennemo.simulations.bands.LeadExtrema.within"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within()</span></code></a> has been asked before, and exact without sampling the lead again.
+Before 2026-12-16 the ends kept the coarse parabola vertices until <a class="reference internal" href="#opennemo.simulations.bands.LeadExtrema.within" title="opennemo.simulations.bands.LeadExtrema.within"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within()</span></code></a> refined
+them, and the charge models, which cache the ranges at their first call, kept those: on a
+2-orbital lead with off-centre extrema (a phase on its second-neighbour hoppings) a gap’s edges
+3.2e-5 and 2.6e-6 eV off, so a charge model that had first solved a bias point whose window
+did not reach that gap missed the gap’s two edge poles at the next one and its electrons were
+3.7e-4 low (N140).</p>
 <p><code class="docutils literal notranslate"><span class="pre">gap_edges</span></code> (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_LEAD_GAP_EDGES</span></code>) as in
 <a class="reference internal" href="18_04_transport.html#opennemo.solvers.boundstates.lead_band_ranges" title="opennemo.solvers.boundstates.lead_band_ranges"><code class="xref py py-func docutils literal notranslate"><span class="pre">lead_band_ranges()</span></code></a>: “searched” (default) searches the
 extrema at each gap the sampling does not resolve by golden section (two sorted bands that
@@ -1772,7 +1779,10 @@ extrema replace their parabola vertices here (and in <a class="reference interna
 alone (before 2026-11-13).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>gap_edges</strong> (<em>str</em><em> | </em><em>None</em>)</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gap_edges</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>refine</strong> (<em>int</em>)</p></li>
+</ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>NDArray[<em>float64</em>]</p>

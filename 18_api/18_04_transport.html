@@ -1179,6 +1179,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.golden_section_extrema"><code class="docutils literal notranslate"><span class="pre">golden_section_extrema()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.integrate"><code class="docutils literal notranslate"><span class="pre">integrate()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.line_shape"><code class="docutils literal notranslate"><span class="pre">line_shape()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.line_windows"><code class="docutils literal notranslate"><span class="pre">line_windows()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.merge"><code class="docutils literal notranslate"><span class="pre">merge()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.merged_ranges"><code class="docutils literal notranslate"><span class="pre">merged_ranges()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.quad"><code class="docutils literal notranslate"><span class="pre">quad()</span></code></a></li>
@@ -4415,7 +4416,8 @@ per slab and step. The results are those of <code class="docutils literal notran
 and the spectral function, mode-space projections, given self-energies and mode counts included.
 Energies whose decimation fails the Dyson check fall back to the CPU’s self-energy, which has the
 transfer-matrix method behind it.</p>
-<p>Build:</p>
+<p>The released wheels (0.1.0) are CPU builds, so <code class="docutils literal notranslate"><span class="pre">gpu.available()</span></code> is false there; a GPU build comes from
+a source checkout, which is not published yet (<code class="docutils literal notranslate"><span class="pre">docs/releasing.md</span></code>):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">.</span> <span class="o">-</span><span class="n">Ccmake</span><span class="o">.</span><span class="n">define</span><span class="o">.</span><span class="n">OPENNEMO_GPU</span><span class="o">=</span><span class="n">cuda</span>              <span class="c1"># cuBLAS / cuSOLVER (CUDA &gt;= 11)</span>
 <span class="n">pip</span> <span class="n">install</span> <span class="o">.</span> <span class="o">-</span><span class="n">Ccmake</span><span class="o">.</span><span class="n">define</span><span class="o">.</span><span class="n">OPENNEMO_GPU</span><span class="o">=</span><span class="n">cuda</span> \
     <span class="o">-</span><span class="n">Ccmake</span><span class="o">.</span><span class="n">define</span><span class="o">.</span><span class="n">CMAKE_CUDA_ARCHITECTURES</span><span class="o">=</span><span class="mi">80</span>              <span class="c1"># A100 only (default: 70, 80, 90)</span>
@@ -6091,7 +6093,19 @@ growing geometrically to <code class="docutils literal notranslate"><span class=
 integrates to 1e-7 of its area, one 0.73 times as wide and shifted by 0.22 w (the
 renormalization of a state next to a continuum) to 6e-6, one half as wide to 1e-4. W stays
 below half the distance to any breakpoint (a lead band edge) and to the next line; the
-window’s points replace the regular ones inside it. A row (centre, width, Δu, k) sets cells of Δu
+window’s points replace the regular ones inside it. Lines closer together than the smallest of
+their widths (a cluster: from its first centre to its last less than each width, no breakpoint
+between) share one window, centred midway between the outer two, of the smallest width, reaching
+de/Δu from that centre (or half the way to the next breakpoint, or to the midpoint between an outer
+line and its neighbour outside the cluster). Each line’s pole, E = c_i ± i g_i/2, then lies at
+Im u = Im arcsinh((2 (c_i − c) + i g_i)/w) ≥ Im arcsinh(1 + i) = 0.666 from the real axis of u,
+against 0.687 for the line 0.73 as wide shifted by 0.22 w and π/2 for the line of the estimated
+width; the aliasing error of the Δu cells falls as exp(−2π Im u/Δu), so each line of a cluster is
+held to 1e-5 of its area at worst (at a distance of one width) and to the 6e-6 of that line when
+closer than 0.94 widths. Each line’s own window, cut to half the distance to its partner (TODO V6:
+pairs 27–742 µeV apart on the 2 nm DFTB wire, lines 1.2–23 meV wide), left the line to the regular
+cells beside it. Lines farther apart, and rows of four (below), keep their own windows, bit for bit.
+A row (centre, width, Δu, k) sets cells of Δu
 instead of 0.4 within k widths of the centre (0.4 beyond) and a window of at least k widths either
 side (room permitting): a line with hard edges about a width from its centre, which de/0.4 leaves to
 the regular grid on a fine one (the SCBA’s bound lines,
@@ -6273,6 +6287,33 @@ optical absorption call it.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>NDArray[<em>float64</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="opennemo.structures.energy.line_windows">
+<span class="sig-prename descclassname"><span class="pre">opennemo.structures.energy.</span></span><span class="sig-name descname"><span class="pre">line_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lorentzians</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">emax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">de</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">breakpoints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.structures.energy.line_windows" title="Link to this definition">#</a></dt>
+<dd><p>(lo, hi, centre, width) of the window <a class="reference internal" href="#opennemo.structures.energy.band_edge_quadrature" title="opennemo.structures.energy.band_edge_quadrature"><code class="xref py py-func docutils literal notranslate"><span class="pre">band_edge_quadrature()</span></code></a> gives each of <code class="docutils literal notranslate"><span class="pre">lorentzians</span></code>
+with the same <code class="docutils literal notranslate"><span class="pre">emin</span></code>, <code class="docutils literal notranslate"><span class="pre">emax</span></code>, <code class="docutils literal notranslate"><span class="pre">de</span></code> and <code class="docutils literal notranslate"><span class="pre">breakpoints</span></code> (a line whose window has no room gets
+none): the energies of its grid inside (lo, hi) are that line’s. A window reaches de/Δu (Δu =
+<code class="docutils literal notranslate"><span class="pre">LORENTZIAN_CELL</span></code>) from its centre, with two points a cell of Δu in u = arcsinh(2 (E − c)/w): 2
+ceil(2 arcsinh(2 de/(Δu w))/Δu) points where it has the room, 64 for w = 1e-4 eV and 178 for
+1e-9 eV at de = 5 meV (TODO V6). Lines closer than their widths share one window (since 2026-12-16),
+listed once with the centre and width of its map: midway between its outer lines, their smallest
+width.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lorentzians</strong> (<em>ArrayLike</em>)</p></li>
+<li><p><strong>emin</strong> (<em>float</em>)</p></li>
+<li><p><strong>emax</strong> (<em>float</em>)</p></li>
+<li><p><strong>de</strong> (<em>float</em>)</p></li>
+<li><p><strong>breakpoints</strong> (<em>ArrayLike</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[float, float, float, float]]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -15268,6 +15309,7 @@ the given grid, which must reach a few kT beyond the biases (the window falls as
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.golden_section_extrema"><code class="docutils literal notranslate"><span class="pre">golden_section_extrema()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.integrate"><code class="docutils literal notranslate"><span class="pre">integrate()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.line_shape"><code class="docutils literal notranslate"><span class="pre">line_shape()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.line_windows"><code class="docutils literal notranslate"><span class="pre">line_windows()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.merge"><code class="docutils literal notranslate"><span class="pre">merge()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.merged_ranges"><code class="docutils literal notranslate"><span class="pre">merged_ranges()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.structures.energy.quad"><code class="docutils literal notranslate"><span class="pre">quad()</span></code></a></li>

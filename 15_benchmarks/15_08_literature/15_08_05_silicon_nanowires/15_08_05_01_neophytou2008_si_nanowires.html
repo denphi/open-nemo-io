@@ -959,6 +959,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <li><p><strong>Holes:</strong> the bulk heavy-hole masses are −0.276 and −0.595 m₀ (paper −0.276, −0.581). The 3 nm [111] top subband is 0.125 m₀ (paper 0.13). [110] gives 0.17–0.25 m₀ against 0.14, because an anticrossing at −0.08 eV enters the 0.1 eV fit.</p></li>
 </ul>
 <p><strong>Pending: the self-consistent transistors</strong> (e-Fig. 4: C_G, C_Q, v_inj and I_D against V_G; h-Fig. 5: the same for holes at 3 and 6 nm). open-nemo has no self-consistent atomistic top-of-the-barrier wire model. Such a model needs the Bloch states of H(k) + U filled from two Fermi levels, a 2-D cross-section Poisson with the gate all around, and mixing: <code class="docutils literal notranslate"><span class="pre">GatedRibbon._tight_binding</span></code> with one more cross-section dimension and two Fermi levels (the note’s “missing piece”). The papers’ I_OFF, needed to align the curves, is not printed either.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Neophytou 2008 Si nanowires (issue #75)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

@@ -970,6 +970,15 @@ in-plane ellipses in <a class="reference internal" href="15_08_08_03_hayakawa202
 writes <code class="docutils literal notranslate"><span class="pre">data/ours_macrospin.json</span></code> (about 75 min on one core, nearly all of it the 10,000-macrospin
 ensembles of Kanai’s Fig. 4(a)). The formula parts are recomputed below in a second; the stochastic
 LLG ensembles are loaded.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> Differences between open-nemo and the reference in this notebook are not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. They are kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Camsari 2017 in-plane p-bit disc (issue #60)</p></li>
+<li><p>Kanai 2021 Fig. 4a (issue #62)</p></li>
+<li><p>Safranski 2021 Δτ_ac (issue #63)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

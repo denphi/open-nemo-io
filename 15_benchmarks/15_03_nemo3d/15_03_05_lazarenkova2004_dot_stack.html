@@ -938,6 +938,13 @@ anharmonic constants) and A is <code class="docutils literal notranslate"><span 
 reproduce Table II), the constants <code class="docutils literal notranslate"><span class="pre">nemo3d_usman2009_keating</span></code>; FIRE from the GaAs lattice; NEMO 3-D’s local
 strain (<code class="docutils literal notranslate"><span class="pre">atomic_strain(definition=&quot;cube_edges&quot;)</span></code>, each bond against its own binary); sp3d5s* local band
 edges with <code class="docutils literal notranslate"><span class="pre">nemo3d2003_sp3d5s</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> A difference between open-nemo and the reference in this notebook is not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. It is kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Lazarenkova 2004’s quantum-dot crystal (Fig. 2, Table III’s QDC row) (issue #87)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

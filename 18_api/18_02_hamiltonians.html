@@ -27395,19 +27395,22 @@ and the solvers.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="opennemo.models.nonorthogonal.threaded_energy_map">
-<span class="sig-prename descclassname"><span class="pre">opennemo.models.nonorthogonal.</span></span><span class="sig-name descname"><span class="pre">threaded_energy_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energies</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.models.nonorthogonal.threaded_energy_map" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">opennemo.models.nonorthogonal.</span></span><span class="sig-name descname"><span class="pre">threaded_energy_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.models.nonorthogonal.threaded_energy_map" title="Link to this definition">#</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">fn(i,</span> <span class="pre">energies[i])</span></code> for every energy, on <code class="docutils literal notranslate"><span class="pre">OPENNEMO_NUM_THREADS</span></code> threads (else every
 core): the per-energy work is LAPACK calls on blocks, which release the GIL. With more than one
 thread each runs a single-threaded BLAS (<code class="docutils literal notranslate"><span class="pre">threadpoolctl</span></code>, when installed); one thread is the
 serial loop with the BLAS as it is. The threads are the process’s kept single-BLAS pool
 (<a class="reference internal" href="18_08_infrastructure.html#opennemo.core.parallel.thread_map" title="opennemo.core.parallel.thread_map"><code class="xref py py-func docutils literal notranslate"><span class="pre">opennemo.core.parallel.thread_map()</span></code></a>, TODO N50): a <a class="reference internal" href="18_08_infrastructure.html#opennemo.core.parallel.blas_pool" title="opennemo.core.parallel.blas_pool"><code class="xref py py-func docutils literal notranslate"><span class="pre">blas_pool()</span></code></a>
 per call cost 0.46-0.82 ms on 8 threads of an M3 Max; inside another map’s items the energies run
-on that map’s share of the threads.</p>
+on that map’s share of the threads. With a <code class="docutils literal notranslate"><span class="pre">label</span></code>, at <code class="docutils literal notranslate"><span class="pre">OPENNEMO_VERBOSE=1</span></code> a heartbeat logs
+how many energies are done (<code class="docutils literal notranslate"><span class="pre">&quot;&lt;label&gt;:</span> <span class="pre">k</span> <span class="pre">of</span> <span class="pre">n</span> <span class="pre">energies&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENNEMO_HEARTBEAT</span></code> seconds apart)
+and, after a loop that logged one, its end (TODO V6, 2026-12-16).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>fn</strong> (<em>Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>float</em><em>]</em><em>, </em><em>None</em><em>]</em>)</p></li>
 <li><p><strong>energies</strong> (<em>NDArray</em><em>[</em><em>float64</em><em>]</em>)</p></li>
+<li><p><strong>label</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>

@@ -936,7 +936,8 @@ chains:</p>
 Poisson loop, at every gate voltage (<code class="docutils literal notranslate"><span class="pre">phonons</span></code> also takes <code class="docutils literal notranslate"><span class="pre">&quot;acoustic&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;intervalley&quot;</span></code>, a list of mechanisms
 or a <code class="docutils literal notranslate"><span class="pre">ChainPhonons</span></code> with the SCBA’s settings);</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">wire.bulk_phonons()</span></code>: Si’s bulk phonons (an elastic acoustic phonon, six intervalley phonons of 12–62 meV) as
-local self-energies on the chains, with the wire’s form factor <code class="docutils literal notranslate"><span class="pre">wire.effective_area()</span></code>;</p></li>
+local self-energies on the chains, projected on the modes with their form factors (<code class="docutils literal notranslate"><span class="pre">projection</span></code>,
+<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_PHONON_PROJECTION</span></code>; the ground mode’s is <code class="docutils literal notranslate"><span class="pre">wire.effective_area()</span></code>);</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">wire.mode_chain_transport(result,</span> <span class="pre">i)</span></code>: the chains of gate point <code class="docutils literal notranslate"><span class="pre">i</span></code> of a solve, with and without phonons, on
 that point’s potential: the SCBA on the ballistic potential (not self-consistent), or the ballistic current in
 the phonons’ potential, and the current’s energy spectrum along the wire;</p></li>
@@ -972,36 +973,55 @@ paper; this page uses a 2 nm wire with a 10 nm gate that runs in a few minutes o
 <h2>1. The mode chains and the phonons<a class="headerlink" href="#the-mode-chains-and-the-phonons" title="Link to this heading">#</a></h2>
 <p>At each slice the wire’s cross-section has one subband per valley of every valley pair; each becomes one
 orbital of a 1-D chain along the wire, with the pair’s transport mass (finite differences on the slices, the
-leads repeating the end slices). The phonons are local self-energies on the chain, and every orbital of a slice
-is fed by the slice’s trace over all valleys and subbands (an electron reaches every valley there with unit
-overlap: the envelope approximation). A phonon <span class="math notranslate nohighlight">\(\lambda\)</span> couples with</p>
+leads repeating the end slices). The phonons are local self-energies: in the wire itself one number per point,
+<span class="math notranslate nohighlight">\(\Sigma(\mathbf r) = D\,G(\mathbf r, \mathbf r)\)</span>. Projected on the modes (<code class="docutils literal notranslate"><span class="pre">bulk_phonons()</span></code>’s default,
+<code class="docutils literal notranslate"><span class="pre">projection=&quot;form_factor&quot;</span></code>), mode <span class="math notranslate nohighlight">\(m\)</span> of a slice is fed by mode <span class="math notranslate nohighlight">\(k\)</span> of the same slice with their form factor,
+and only in the phonon’s final valleys <span class="math notranslate nohighlight">\(f_\lambda(m)\)</span> (the same valley for the acoustic phonon, the opposite one
+for a g-type phonon, the four perpendicular ones for an f-type phonon):</p>
 <div class="math notranslate nohighlight">
-\[D_\lambda = \frac{Z_f}{6}\,\frac{(D_tK)_\lambda^2\,\hbar}{2\rho\,\omega_\lambda\,A_\mathrm{eff}\,\Delta z},
-\qquad D_\mathrm{ac} = \frac{\Xi^2 k_BT}{6\rho v_s^2 A_\mathrm{eff}\Delta z},
+\[\Sigma_m = \sum_\lambda D_\lambda \sum_{k\,\in\,f_\lambda(m)} M_{mk}\,G_k,\qquad
+M_{mk} = A_\mathrm{eff}\!\int|\chi_m|^2|\chi_k|^2\,dA,\qquad
+D_\lambda = \frac{(D_tK)_\lambda^2\,\hbar}{2\rho\,\omega_\lambda\,A_\mathrm{eff}\,\Delta z},
+\qquad D_\mathrm{ac} = \frac{\Xi^2 k_BT}{\rho v_s^2 A_\mathrm{eff}\Delta z},
 \qquad A_\mathrm{eff} = \left(\int |\chi_0|^4\,dA\right)^{-1},\]</div>
-<p>with <span class="math notranslate nohighlight">\(Z_f\)</span> the phonon’s final valleys (1 for the g-type and acoustic phonons, 4 for the f-type), 6 the Δ valleys
-of the trace, <span class="math notranslate nohighlight">\(\rho\)</span> Si’s density, <span class="math notranslate nohighlight">\(\Delta z\)</span> the slice and <span class="math notranslate nohighlight">\(A_\mathrm{eff}\)</span> the effective area of the ground
-mode <span class="math notranslate nohighlight">\(\chi_0\)</span>: the form factor of a local potential in the wire. A thinner wire scatters more.</p>
+<p>with <span class="math notranslate nohighlight">\(\rho\)</span> Si’s density, <span class="math notranslate nohighlight">\(\Delta z\)</span> the slice and <span class="math notranslate nohighlight">\(A_\mathrm{eff}\)</span> the effective area of the ground mode
+<span class="math notranslate nohighlight">\(\chi_0\)</span>: the form factor of a local potential in the wire (<span class="math notranslate nohighlight">\(M_{00} = 1\)</span>). A thinner wire scatters more. The
+uncoupled mode space keeps <span class="math notranslate nohighlight">\(\Sigma_m\)</span> and drops the off-diagonal <span class="math notranslate nohighlight">\(\Sigma_{mn}\)</span>, which acts at second order: on a
+4 × 2 node wire the projection gives the real-space SCBA’s current within 2 × 10⁻³ (<code class="docutils literal notranslate"><span class="pre">tests/test_wire_phonons.py</span></code>).</p>
+<p>The other form, <code class="docutils literal notranslate"><span class="pre">projection=&quot;site_trace&quot;</span></code>, feeds every orbital of a slice from the slice’s trace over all
+valleys and subbands with unit overlap and <span class="math notranslate nohighlight">\(Z_f/6\)</span> of each coupling (<span class="math notranslate nohighlight">\(Z_f\)</span> the phonon’s final valleys, 1 for the
+g-type and acoustic phonons, 4 for the f-type; 6 the Δ valleys of the trace). Where every valley holds the
+ground mode’s states alike the two agree; on this 2 nm [100] wire the Δ2 pair lies 0.2 eV above the four Δ4
+valleys, and the trace scatters a Δ4 electron acoustically at 4/6 of the golden rule’s rate and moves it into
+Δ2 states, which an intravalley phonon does not (§4 compares them; on the 4 × 2 node wire it is 6 × 10⁻² off).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a_eff</span> <span class="o">=</span> <span class="n">wire</span><span class="o">.</span><span class="n">effective_area</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"effective area of the ground mode: </span><span class="si">{</span><span class="n">a_eff</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> nm^2 (the disc: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> nm^2)"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">wire</span><span class="o">.</span><span class="n">bulk_phonons</span><span class="p">():</span>  <span class="c1"># the golden rule's D; the chains multiply it by Z_f/6</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">wire</span><span class="o">.</span><span class="n">bulk_phonons</span><span class="p">():</span>  <span class="c1"># the golden rule's D, in each final valley with the modes' form factors</span>
     <span class="n">energy</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="o">.</span><span class="n">energy</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> meV"</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"  elastic"</span>
-    <span class="n">z_f</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">valleys</span><span class="o">.</span><span class="n">final_valleys</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">valleys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s2">14s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">energy</span><span class="si">}</span><span class="s2">: D = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">coupling</span><span class="p">)</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> eV^2, Z_f = </span><span class="si">{</span><span class="n">z_f</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s2">14s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">energy</span><span class="si">}</span><span class="s2">: D = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">coupling</span><span class="p">)</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> eV^2, final valleys: </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">valleys</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># the form factors A_eff ∫|χ_a|²|χ_b|² dA of the chains' rows (pairs 0 and 1: the four Δ4 valleys, pair 2: Δ2)</span>
+<span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"intravalley"</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">:</span><span class="s2">11s</span><span class="si">}</span><span class="s2"> overlaps of a Δ4 row (valley 0 of pair 0) with the six rows:"</span><span class="p">,</span>
+          <span class="n">np</span><span class="o">.</span><span class="n">array2string</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">chain_overlaps</span><span class="p">(</span><span class="n">kind</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>effective area of the ground mode: 2.061 nm^2 (the disc: 3.142 nm^2)
-OpticalPhonon   12.1 meV: D = 3.743e-05 eV^2, Z_f = 1
-OpticalPhonon   18.5 meV: D = 6.240e-05 eV^2, Z_f = 1
-OpticalPhonon   62.0 meV: D = 3.523e-03 eV^2, Z_f = 1
-OpticalPhonon   19.0 meV: D = 8.576e-06 eV^2, Z_f = 4
-OpticalPhonon   47.4 meV: D = 1.525e-04 eV^2, Z_f = 4
-OpticalPhonon   59.0 meV: D = 1.224e-04 eV^2, Z_f = 4
-ElasticPhonon    elastic: D = 7.186e-06 eV^2, Z_f = 1
+OpticalPhonon   12.1 meV: D = 3.743e-05 eV^2, final valleys: g
+OpticalPhonon   18.5 meV: D = 6.240e-05 eV^2, final valleys: g
+OpticalPhonon   62.0 meV: D = 3.523e-03 eV^2, final valleys: g
+OpticalPhonon   19.0 meV: D = 8.576e-06 eV^2, final valleys: f
+OpticalPhonon   47.4 meV: D = 1.525e-04 eV^2, final valleys: f
+OpticalPhonon   59.0 meV: D = 1.224e-04 eV^2, final valleys: f
+ElasticPhonon    elastic: D = 7.186e-06 eV^2, final valleys: intravalley
+intravalley overlaps of a Δ4 row (valley 0 of pair 0) with the six rows: [1. 0. 0. 0. 0. 0.]
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>g           overlaps of a Δ4 row (valley 0 of pair 0) with the six rows: [0. 1. 0. 0. 0. 0.]
+f           overlaps of a Δ4 row (valley 0 of pair 0) with the six rows: [0.    0.    0.943 0.943 0.842 0.842]
 </pre></div>
 </div>
 </div>
@@ -1057,33 +1077,33 @@ ElasticPhonon    elastic: D = 7.186e-06 eV^2, Z_f = 1
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic sweep 3 s, Poisson iterations [5, 5, 4, 4, 5, 9]
-with phonons    57 s, Poisson iterations [14, 9, 11, 26, 13, 18], SCBA solves [17, 10, 14, 29, 16, 21], Born iterations [264, 141, 127, 136, 89, 117]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic sweep 9 s, Poisson iterations [5, 5, 4, 4, 5, 9]
+with phonons    127 s, Poisson iterations [7, 6, 6, 8, 8, 8], SCBA solves [8, 7, 7, 9, 9, 9], Born iterations [177, 138, 102, 67, 69, 64]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> V_G (V)  I_ball (A) I_scatt (A)  self-consistent  fixed potential  same potential
-     0.0   7.241e-13   6.173e-13            1.173            1.178           1.179
-     0.1   3.257e-11   2.722e-11            1.197            1.201           1.201
-     0.2   1.439e-09   1.172e-09            1.228            1.223           1.218
-     0.3   5.377e-08   4.253e-08            1.264            1.255           1.255
-     0.4   8.915e-07   6.617e-07            1.347            1.383           1.377
-     0.5   4.297e-06   2.810e-06            1.529            1.650           1.522
+     0.0   7.241e-13   5.917e-13            1.224            1.233           1.230
+     0.1   3.257e-11   2.606e-11            1.250            1.254           1.254
+     0.2   1.439e-09   1.121e-09            1.284            1.274           1.274
+     0.3   5.377e-08   4.071e-08            1.321            1.316           1.312
+     0.4   8.915e-07   6.243e-07            1.428            1.494           1.476
+     0.5   4.297e-06   2.611e-06            1.646            1.843           1.633
 </pre></div>
 </div>
-<img alt="../../_images/b2ff9b695d9b9d4d8fb6a7941bf243292466dfc2dba77e9869647241a3b72c72.png" src="../../_images/b2ff9b695d9b9d4d8fb6a7941bf243292466dfc2dba77e9869647241a3b72c72.png" />
-<img alt="../../_images/a8695b16e985611ab8f8ad7791e66c34664969cab6d925294d5b8bded3a34fb3.png" src="../../_images/a8695b16e985611ab8f8ad7791e66c34664969cab6d925294d5b8bded3a34fb3.png" />
+<img alt="../../_images/642e003c21130bab1de49ea4afedcf278f62300b0baf13c81bc219fe1a003ed6.png" src="../../_images/642e003c21130bab1de49ea4afedcf278f62300b0baf13c81bc219fe1a003ed6.png" />
+<img alt="../../_images/f359d7b098cb35141ed42a9757cf8d2e542da05bd634dab48a2cef385923f3ff.png" src="../../_images/f359d7b098cb35141ed42a9757cf8d2e542da05bd634dab48a2cef385923f3ff.png" />
 </div>
 </div>
-<p>Below threshold (0–0.3 V) the phonons cut the current by 1.17–1.26 times, and the three ratios agree within
+<p>Below threshold (0–0.3 V) the phonons cut the current by 1.22–1.32 times, and the three ratios agree within
 1 %: the potential barely moves, so the reduction is the transmission lost to back-scattering on a fixed
-potential. Above it they part. At 0.5 V the SCBA on the ballistic potential gives 1.650, the self-consistent
-pair 1.529 and the ballistic current in the phonons’ potential 1.522. On this short wire the phonons’ own
-potential raises their current by 8 % (1.650/1.529) and leaves the ballistic current within 0.5 % of its own
-(1.529 against 1.522). On lecture 45.3’s 2.5 nm wire with a 15 nm gate (φ_M = 4.1 eV) at 0.5 V the phonons’
-potential raises their current by 2 % (2.093 on the ballistic potential against 2.052 self-consistent) and lowers
-the ballistic current in it by 7 % (1.915): how the phonons’ charge moves the barrier depends on the device, so
-the SCBA has to sit inside the Poisson loop. The sweep costs 3 s ballistic and 57 s
-with phonons (91 Poisson iterations, 107 SCBA solves, 874 Born iterations on two threads).</p>
+potential. Above it they part. At 0.5 V the SCBA on the ballistic potential gives 1.843, the self-consistent
+pair 1.646 and the ballistic current in the phonons’ potential 1.633. On this short wire the phonons’ own
+potential raises their current by 12 % (1.843/1.646) and leaves the ballistic current within 0.8 % of its own
+(1.646 against 1.633). On lecture 45.3’s 2.5 nm wire with a 15 nm gate (φ_M = 4.1 eV) at 0.5 V the phonons’
+potential raises their current by 7 % (2.400 on the ballistic potential against 2.240 self-consistent) and lowers
+the ballistic current in it by 7 % (2.078): how the phonons’ charge moves the barrier depends on the device, so
+the SCBA has to sit inside the Poisson loop. The sweep costs 9 s ballistic and 127 s
+with phonons (43 Poisson iterations, 49 SCBA solves, 617 Born iterations on two threads of a shared machine).</p>
 </section>
 <section id="where-the-current-flows-in-energy">
 <h2>3. Where the current flows in energy<a class="headerlink" href="#where-the-current-flows-in-energy" title="Link to this heading">#</a></h2>
@@ -1123,18 +1143,18 @@ keeps its energy from source to drain, the current with phonons follows the band
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/bd1eb39393789ed983552ec214332be9f2f1f6eacd428abc47b41554991a1dd4.png" src="../../_images/bd1eb39393789ed983552ec214332be9f2f1f6eacd428abc47b41554991a1dd4.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic   : I = 4.279e-06 A, constant along z within 5.1e-15; mean energy 36.7 meV at the source end, 36.7 meV at the drain end
-with phonons: I = 2.827e-06 A, constant along z within 4.3e-04; mean energy 36.5 meV at the source end, -2.5 meV at the drain end
+<img alt="../../_images/12c0d7d4971df8477e9ffd769c581a14f9580ce84e49a3be83c83fbad1c1cd63.png" src="../../_images/12c0d7d4971df8477e9ffd769c581a14f9580ce84e49a3be83c83fbad1c1cd63.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ballistic   : I = 4.279e-06 A, constant along z within 7.8e-15; mean energy 36.7 meV at the source end, 36.7 meV at the drain end
+with phonons: I = 2.624e-06 A, constant along z within 7.2e-04; mean energy 36.8 meV at the source end, 0.8 meV at the drain end
 </pre></div>
 </div>
 </div>
 </div>
-<p>Without phonons every energy carries the same current from source to drain (to 5 × 10⁻¹⁵), with a mean energy
+<p>Without phonons every energy carries the same current from source to drain (to 8 × 10⁻¹⁵), with a mean energy
 of 36.7 meV above the source’s Fermi level everywhere. With phonons only the total current is conserved (to
-4 × 10⁻⁴, the SCBA’s tolerance), and the mean energy falls from 36.5 meV at the source end to −2.5 meV at the
-drain end: each electron leaves 39 meV in the lattice inside the 26 nm device, the rest of the 500 meV drop in
-the drain contact. The 2 meV grid’s current, 2.827 µA, is the 4 meV loop’s 2.810 µA within 0.6 %.</p>
+7 × 10⁻⁴, inside the SCBA’s 1 % on the bond currents), and the mean energy falls from 36.8 meV at the source end
+to 0.8 meV at the drain end: each electron leaves 36 meV in the lattice inside the 26 nm device, the rest of the
+500 meV drop in the drain contact. The 2 meV grid’s current, 2.624 µA, is the 4 meV loop’s 2.611 µA within 0.5 %.</p>
 </section>
 <section id="which-phonons">
 <h2>4. Which phonons<a class="headerlink" href="#which-phonons" title="Link to this heading">#</a></h2>
@@ -1147,36 +1167,40 @@ the highest gate voltage.</p>
     <span class="n">ib</span> <span class="o">=</span> <span class="n">wire</span><span class="o">.</span><span class="n">mode_chain_transport</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">phonons</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="s2">"ballistic"</span><span class="p">]</span><span class="o">.</span><span class="n">current</span>
     <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="n">which</span><span class="p">:</span> <span class="n">ib</span> <span class="o">/</span> <span class="n">wire</span><span class="o">.</span><span class="n">mode_chain_transport</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">phonons</span><span class="o">=</span><span class="n">which</span><span class="p">,</span> <span class="n">ballistic</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"scattering"</span><span class="p">]</span><span class="o">.</span><span class="n">current</span>
            <span class="k">for</span> <span class="n">which</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"acoustic"</span><span class="p">,</span> <span class="s2">"intervalley"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)}</span>
-    <span class="n">local</span> <span class="o">=</span> <span class="n">wire</span><span class="o">.</span><span class="n">bulk_phonons</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="s2">"acoustic"</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">local</span><span class="p">:</span>
-        <span class="n">m</span><span class="o">.</span><span class="n">site_trace</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># each orbital fed by itself: no transfer between valleys and subbands</span>
-    <span class="n">out</span><span class="p">[</span><span class="s2">"local"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ib</span> <span class="o">/</span> <span class="n">wire</span><span class="o">.</span><span class="n">mode_chain_transport</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">phonons</span><span class="o">=</span><span class="n">local</span><span class="p">,</span> <span class="n">ballistic</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"scattering"</span><span class="p">]</span><span class="o">.</span><span class="n">current</span>
+    <span class="k">for</span> <span class="n">which</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"acoustic"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">):</span>  <span class="c1"># every orbital fed by its slice's trace (OPENNEMO_WIRE_PHONON_PROJECTION)</span>
+        <span class="n">trace</span> <span class="o">=</span> <span class="n">wire</span><span class="o">.</span><span class="n">bulk_phonons</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="n">which</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">"site_trace"</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">which</span><span class="p">,</span> <span class="s2">"site_trace"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ib</span> <span class="o">/</span> <span class="n">wire</span><span class="o">.</span><span class="n">mode_chain_transport</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">phonons</span><span class="o">=</span><span class="n">trace</span><span class="p">,</span>
+                                                                  <span class="n">ballistic</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"scattering"</span><span class="p">]</span><span class="o">.</span><span class="n">current</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"V_G = </span><span class="si">{</span><span class="n">VG</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2"> V: I_ball/I_scatt = </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'acoustic'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (acoustic alone), </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'intervalley'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span>
-          <span class="sa">f</span><span class="s2">"(intervalley alone), </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'all'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (both); acoustic within each orbital </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'local'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+          <span class="sa">f</span><span class="s2">"(intervalley alone), </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'all'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (both); on the site trace </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'acoustic'</span><span class="p">,</span><span class="w"> </span><span class="s1">'site_trace'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"(acoustic alone), </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'all'</span><span class="p">,</span><span class="w"> </span><span class="s1">'site_trace'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (both)"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.0 V: I_ball/I_scatt = 1.121 (acoustic alone), 1.078 (intervalley alone), 1.178 (both); acoustic within each orbital 1.034
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.0 V: I_ball/I_scatt = 1.171 (acoustic alone), 1.100 (intervalley alone), 1.233 (both); on the site trace 1.121 (acoustic alone), 1.178 (both)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.5 V: I_ball/I_scatt = 1.452 (acoustic alone), 1.236 (intervalley alone), 1.650 (both); acoustic within each orbital 1.142
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>V_G = 0.5 V: I_ball/I_scatt = 1.621 (acoustic alone), 1.286 (intervalley alone), 1.843 (both); on the site trace 1.452 (acoustic alone), 1.650 (both)
 </pre></div>
 </div>
 </div>
 </div>
-<p>At 0.5 V each family reduces the current, the elastic acoustic phonon most (1.45 times, the intervalley
-phonons 1.24 times; together 1.65). At 0 V, 420 meV below the barrier’s top, each reduces it too: 1.12 times
-(acoustic alone), 1.08 (intervalley alone), 1.18 (both). Until 2026-12-15 this page read 0.621 for the acoustic
+<p>At 0.5 V each family reduces the current, the elastic acoustic phonon most (1.62 times, the intervalley
+phonons 1.29 times; together 1.84). At 0 V, 420 meV below the barrier’s top, each reduces it too: 1.17 times
+(acoustic alone), 1.10 (intervalley alone), 1.23 (both). Until 2026-12-15 this page read 0.621 for the acoustic
 phonon alone, 1.6 times the ballistic current: the Born loop had stopped on the change of its density and
 current with the bond currents 68 % apart. At one energy 0.4 meV below the source lead’s band edge the source
 extension’s broadened band tail has no lead state to fill it (only the lead’s η of 10⁻⁸ eV reaches it), the
 elastic phonon alone moves its occupation by a few 10⁻⁴ an iteration, and the left terminal read that
-unsettled flow as current; through the channel the current was 1/1.12 of the ballistic one. <code class="docutils literal notranslate"><span class="pre">phonon_mode_space</span></code>
-now continues such a loop with <code class="docutils literal notranslate"><span class="pre">stop=&quot;conserved&quot;</span></code> until the bond currents agree within 1 % (TODO N166). Fed by
-itself alone (<code class="docutils literal notranslate"><span class="pre">site_trace</span> <span class="pre">=</span> <span class="pre">False</span></code>: each orbital at <span class="math notranslate nohighlight">\(Z_f/6\)</span> of the golden rule, no transfer between orbitals)
-the acoustic phonon reduces the current 1.034 and 1.142 times. On the lectures’ 15 nm gates the acoustic phonon
-alone reduces it too (lecture 45.2: 1.58 at 0.1 V).</p>
+unsettled flow as current; through the channel the current was 1/1.12 of the ballistic one. The SCBA’s default
+stop now holds such a loop while the terminals draw more than 1 % of the current where their leads have no state,
+and the loop goes on to its fixed point, the tail filled at the source’s Fermi function (TODO N168; from
+2026-12-15 <code class="docutils literal notranslate"><span class="pre">phonon_mode_space</span></code> continued it with <code class="docutils literal notranslate"><span class="pre">stop=&quot;conserved&quot;</span></code>). On the slice’s trace
+(<code class="docutils literal notranslate"><span class="pre">projection=&quot;site_trace&quot;</span></code>, the form before 2026-12-15) the acoustic phonon alone reduces it 1.12 and 1.45
+times and both families 1.18 and 1.65: the trace scatters a Δ4 electron at 4/6 of the golden rule’s rate and
+into Δ2 states (§3). On the lectures’ 15 nm gates the acoustic phonon alone reduces it too (lecture 45.2’s
+2 nm wire: 1.77 at 0.1 V).</p>
 </section>
 <section id="the-loop-with-phonons-its-start-and-its-predictor">
 <h2>5. The loop with phonons: its start and its predictor<a class="headerlink" href="#the-loop-with-phonons-its-start-and-its-predictor" title="Link to this heading">#</a></h2>
@@ -1188,17 +1212,19 @@ first one from the wire’s own semiclassical start);</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;ballistic&quot;</span></code>: the ballistic sweep first, then each gate voltage from its ballistic potential.</p></li>
 </ul>
 <p>Within a gate voltage every SCBA starts from the previous Poisson iteration’s self-energies (the warm start
-of <code class="docutils literal notranslate"><span class="pre">DissipativeSelfConsistent</span></code>). The wire’s <code class="docutils literal notranslate"><span class="pre">predictor</span></code> turns the density into the next potential:
-<code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> (the default with phonons) takes the SCBA’s density with a Boltzmann response,
-<span class="math notranslate nohighlight">\(n\,e^{\delta V/kT}\)</span>; <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> (the default without them) builds the response from the modes’ ballistic
-spectral weight, scaled slice by slice to the SCBA’s density.</p>
+of <code class="docutils literal notranslate"><span class="pre">DissipativeSelfConsistent</span></code>). The wire’s <code class="docutils literal notranslate"><span class="pre">predictor</span></code> turns the density into the next potential: <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code>
+(the default, with phonons and without them) builds the response from the modes’ ballistic spectral weight,
+scaled slice by slice to the SCBA’s density; <code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> takes the SCBA’s density with a Boltzmann
+response, <span class="math notranslate nohighlight">\(n\,e^{\delta V/kT}\)</span>. The cell below runs the other three pairs of start and predictor and counts
+the Born and Poisson iterations, which do not depend on the machine’s load as the timings do.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">runs</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"boltzmann"</span><span class="p">,</span> <span class="s2">"previous_point"</span><span class="p">):</span> <span class="p">(</span><span class="n">scat</span><span class="p">,</span> <span class="n">t_scat</span><span class="p">)}</span>
-<span class="k">for</span> <span class="n">predictor</span><span class="p">,</span> <span class="n">phonon_start</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"ldos"</span><span class="p">,</span> <span class="s2">"previous_point"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"boltzmann"</span><span class="p">,</span> <span class="s2">"ballistic"</span><span class="p">)):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">runs</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"ldos"</span><span class="p">,</span> <span class="s2">"previous_point"</span><span class="p">):</span> <span class="p">(</span><span class="n">scat</span><span class="p">,</span> <span class="n">t_scat</span><span class="p">)}</span>
+<span class="k">for</span> <span class="n">predictor</span><span class="p">,</span> <span class="n">phonon_start</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"boltzmann"</span><span class="p">,</span> <span class="s2">"previous_point"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ldos"</span><span class="p">,</span> <span class="s2">"ballistic"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"boltzmann"</span><span class="p">,</span> <span class="s2">"ballistic"</span><span class="p">)):</span>
     <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">wire</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">VG</span><span class="p">,</span> <span class="n">drain_voltage</span><span class="o">=</span><span class="n">VD</span><span class="p">,</span> <span class="n">phonons</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">predictor</span><span class="o">=</span><span class="n">predictor</span><span class="p">,</span> <span class="n">phonon_start</span><span class="o">=</span><span class="n">phonon_start</span><span class="p">)</span>
     <span class="n">runs</span><span class="p">[</span><span class="n">predictor</span><span class="p">,</span> <span class="n">phonon_start</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the ballistic sweep a ballistic start runs first: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">ball</span><span class="p">[</span><span class="s1">'iterations'</span><span class="p">])</span><span class="si">}</span><span class="s2"> Poisson iterations"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'predictor'</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'phonon_start'</span><span class="si">:</span><span class="s2">15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'time (s)'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Poisson it.'</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'SCBA solves'</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Born it.'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'max |dI|/I'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">for</span> <span class="p">(</span><span class="n">predictor</span><span class="p">,</span> <span class="n">phonon_start</span><span class="p">),</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="ow">in</span> <span class="n">runs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -1210,25 +1236,31 @@ spectral weight, scaled slice by slice to the SCBA’s density.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>predictor  phonon_start    time (s) Poisson it. SCBA solves Born it. max |dI|/I
-boltzmann  previous_point        57          91         107      874    0.0e+00
-                           Poisson iterations per gate voltage [14, 9, 11, 26, 13, 18]
-ldos       previous_point       173         136         156     1997    1.8e-03
-                           Poisson iterations per gate voltage [89, 10, 10, 9, 9, 9]
-boltzmann  ballistic             68          75          93      946    4.4e-03
-                           Poisson iterations per gate voltage [24, 9, 16, 7, 9, 10]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>the ballistic sweep a ballistic start runs first: 32 Poisson iterations
+predictor  phonon_start    time (s) Poisson it. SCBA solves Born it. max |dI|/I
+ldos       previous_point       127          43          49      617    0.0e+00
+                           Poisson iterations per gate voltage [7, 6, 6, 8, 8, 8]
+boltzmann  previous_point       167          46          58      782    7.5e-03
+                           Poisson iterations per gate voltage [9, 7, 7, 7, 7, 9]
+ldos       ballistic            147          38          48      635    2.1e-03
+                           Poisson iterations per gate voltage [7, 7, 5, 5, 6, 8]
+boltzmann  ballistic            148          39          49      614    5.6e-03
+                           Poisson iterations per gate voltage [8, 6, 6, 6, 5, 8]
 </pre></div>
 </div>
 </div>
 </div>
-<p>All three reach the same currents within 0.5 % (the SCBA’s and the loop’s tolerances). The start from the
-previous point is the faster: 57 s against 68 s from the ballistic potentials, which first needs the
-ballistic sweep and then 24 iterations at 0 V, where the phonons’ potential is not the ballistic one. The
-predictor decides more. The <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> predictor takes 89 Poisson iterations at 0 V: its first start does not
-converge within 40 and the lone gate voltage’s retry brings it in; from 0.1 V on it needs 9–10 iterations
-against the Boltzmann form’s 9–26. Over the sweep <code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> is three times faster (57 against 173 s, 874
-against 1,997 Born iterations), which is why it is the default with phonons; on lecture 45.3’s 2.5 nm wire
-(φ_M = 4.1 eV) from 0.1 to 0.5 V the two cost about the same (34 and 32 iterations).</p>
+<p>All four reach the same currents within 0.75 % (the SCBA’s 1 % on the bond currents and the loop’s
+tolerance). Counted in Born and Poisson iterations, which do not depend on the machine’s load as the timings do,
+the defaults are the cheapest here since the phonons were projected on the modes: from the previous point with
+the <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> predictor the sweep takes 617 Born iterations (43 Poisson iterations), with <code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> 782 (46);
+from the ballistic potentials 635 (38) and 614 (39), each plus the ballistic sweep’s 32 Poisson iterations. On
+lecture 45.3’s 2.5 nm wire (φ_M = 4.1 eV, V_D = 0.6 V, V_G = 0.1–0.5 V by 0.1 V) the same four take 515 (34),
+532 (34), 559 (46) and 568 (52) Born (Poisson) iterations, each ballistic start plus 38, at the same currents
+within 0.4 %. Only the previous point with <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code> is the cheaper on both wires (the ballistic start with
+<code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> saves 3 Born iterations here and costs 36 there), so it is the default since 2026-12-16
+(<code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> before: on the slice’s trace, before the projection, it took 874 Born iterations here against
+1,997 for <code class="docutils literal notranslate"><span class="pre">&quot;ldos&quot;</span></code>).</p>
 </section>
 <section id="what-the-phonons-refuse">
 <h2>6. What the phonons refuse<a class="headerlink" href="#what-the-phonons-refuse" title="Link to this heading">#</a></h2>
@@ -1247,9 +1279,13 @@ rest with a reason.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'buttiker': 0.01}: phonons need the uncoupled mode space without Büttiker probes (two scattering models of one electron)
-{'coupled': True}: phonons need the uncoupled mode space without Büttiker probes (two scattering models of one electron)
-{'charge_response': 'nonlocal'}: charge_response='nonlocal' needs predictor='ldos' and the uncoupled quantum ballistic mode space without probes or phonons
-notebook run time 319 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'coupled': True}: phonons need the uncoupled mode space without Büttiker probes (two scattering models of one electron)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'charge_response': 'nonlocal'}: charge_response='nonlocal' needs predictor='ldos' and the uncoupled quantum ballistic mode space without probes or phonons
+notebook run time 680 s
 </pre></div>
 </div>
 </div>
@@ -1260,14 +1296,17 @@ notebook run time 319 s
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GateAllAroundWire.solve(phonons=&quot;all&quot;)</span></code> puts Si’s bulk phonons, in the SCBA on the wire’s mode chains,
 inside its Poisson loop; <code class="docutils literal notranslate"><span class="pre">mode_chain_transport</span></code> runs one gate point’s chains with and without phonons.</p></li>
-<li><p>On a 2 nm [100] wire with a 10 nm gate at V_D = 0.5 V the phonons cut the current by 1.17–1.26 times below
-threshold, where the potential does not move, and by 1.53 times at 0.5 V, where their charge reshapes the
-barrier (1.65 on the ballistic potential).</p></li>
-<li><p>With phonons the current’s mean energy falls by 39 meV across the device; without them it stays constant.</p></li>
-<li><p>Each phonon family reduces the current at 0 V and at 0.5 V (the acoustic phonon alone 1.12 and 1.45 times);
+<li><p>On a 2 nm [100] wire with a 10 nm gate at V_D = 0.5 V the phonons cut the current by 1.22–1.32 times below
+threshold, where the potential does not move, and by 1.65 times at 0.5 V, where their charge reshapes the
+barrier (1.84 on the ballistic potential).</p></li>
+<li><p>With phonons the current’s mean energy falls by 36 meV across the device; without them it stays constant.</p></li>
+<li><p>Each phonon family reduces the current at 0 V and at 0.5 V (the acoustic phonon alone 1.17 and 1.62 times);
 the SCBA goes on until the bond currents agree within 1 %.</p></li>
-<li><p>Defaults: <code class="docutils literal notranslate"><span class="pre">phonon_start=&quot;previous_point&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_PHONON_START</span></code>; 57 against 68 s) and, with phonons,
-<code class="docutils literal notranslate"><span class="pre">predictor=&quot;boltzmann&quot;</span></code> (57 against 173 s, the same currents within 0.2 %).</p></li>
+<li><p>Defaults: <code class="docutils literal notranslate"><span class="pre">phonon_start=&quot;previous_point&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">OPENNEMO_WIRE_PHONON_START</span></code>) and <code class="docutils literal notranslate"><span class="pre">predictor=&quot;ldos&quot;</span></code>, with
+phonons too since 2026-12-16: 617 Born and 43 Poisson iterations here, 515 and 34 on lecture 45.3’s 2.5 nm
+wire, the same currents as the other three pairs within 0.75 %. It is the only pair that costs less on both
+wires (the ballistic start with <code class="docutils literal notranslate"><span class="pre">&quot;boltzmann&quot;</span></code> takes 614 and 39 here, plus the ballistic sweep, and 568 and 52
+there).</p></li>
 </ul>
 </section>
 </section>

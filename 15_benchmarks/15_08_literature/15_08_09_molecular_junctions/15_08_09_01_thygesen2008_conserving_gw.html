@@ -954,6 +954,14 @@ the magnetic range.</p></li>
 Hamiltonian and Coulomb integrals it does not print. A π-electron (Pariser–Parr–Pople) benzene
 reproduces its trends, not its values: both gaps close with Γ, the GW gap closes faster, and GW
 and HF conduct alike, G0W0[HF] less.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> Differences between open-nemo and the reference in this notebook are not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. They are kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>Thygesen &amp; Rubio 2008 Fig. 7, HF dI/dV at V = 0.4 and 0.8 (issue #78)</p></li>
+<li><p>Thygesen &amp; Rubio 2008 Fig. 9, G0W0 ΔI in the magnetic range (issue #79)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

@@ -948,6 +948,14 @@ document.addEventListener("DOMContentLoaded", () => {
 <li><p><strong>The gap is in the K valley.</strong> The K-only mobilities are off by 0.72× (MoSe₂), 1.96× (WS₂) and 2.5× (WSe₂), and no Q-valley coupling enters them. For WS₂ the paper’s own Fig. 4 edge rates give eτ/m ≈ 1230 cm²/Vs, close to our 1351, so the factor 2 lies between Jin’s rates and Jin’s MC, not in the fit.</p></li>
 </ul>
 <p><strong>Pending.</strong> The holes (µ_v of Table III, the WS₂ hole curve of Fig. 5). Jin’s Table V hole deformation potentials (K and Γ valleys) are not loaded in <code class="docutils literal notranslate"><span class="pre">data/phonons/jin2014_tmd.toml</span></code>, and <code class="docutils literal notranslate"><span class="pre">tmd_valley_phonons</span></code> builds electrons only. They need the K and Γ valley groups with Table V’s couplings and Table I’s hole masses and Γ–K offsets. The note’s §11 lists this as step 5.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> Differences between open-nemo and the reference in this notebook are not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. They are kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>TMD mobility (Backman 2024; Jin 2014) (issue #70)</p></li>
+<li><p>2-D mobility and bands (issue #109)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>

@@ -986,6 +986,14 @@ from 100 + 100 dots at the paper’s own size and box.</p>
 <code class="docutils literal notranslate"><span class="pre">mechanics.relax(cell=True)</span></code> (the breathing periodic cell), <code class="docutils literal notranslate"><span class="pre">tb.local_band_edges</span></code> (the band edges
 of each cation’s own four bonds, Fig. 12) and <code class="docutils literal notranslate"><span class="pre">onsite_scale</span></code> in the Boykin strain table (the
 “C diag” of Table III, §3).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Not settled.</strong> Differences between open-nemo and the reference in this notebook are not explained yet: every candidate open-nemo can test has been tried, and what would settle it (the authors’ inputs, a closed code, an unprinted setting) is not available. They are kept open as issues, with what was ruled out and what would settle it (also in <code class="docutils literal notranslate"><span class="pre">docs/benchmark_differences.md</span></code>):</p>
+<ul class="simple">
+<li><p>NEMO 3-D 2002 Figs. 9 and 10 (issue #54)</p></li>
+<li><p>NEMO 3-D 2002 dots (issue #55)</p></li>
+</ul>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span>

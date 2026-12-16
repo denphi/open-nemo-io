@@ -906,6 +906,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-opennemo.solvers.scattering"><code class="docutils literal notranslate"><span class="pre">opennemo.solvers.scattering</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.BROADENED_START_DAMPED_STEPS"><code class="docutils literal notranslate"><span class="pre">BROADENED_START_DAMPED_STEPS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.CONSERVED_SPREAD"><code class="docutils literal notranslate"><span class="pre">CONSERVED_SPREAD</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.CONTACT_SIDES"><code class="docutils literal notranslate"><span class="pre">CONTACT_SIDES</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.LINE_GRID_RATIO"><code class="docutils literal notranslate"><span class="pre">LINE_GRID_RATIO</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.ContactBlocks"><code class="docutils literal notranslate"><span class="pre">ContactBlocks</span></code></a><ul class="nav section-nav flex-column">
@@ -1837,6 +1838,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.polar_chain_weights"><code class="docutils literal notranslate"><span class="pre">polar_chain_weights()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.polar_convolve"><code class="docutils literal notranslate"><span class="pre">polar_convolve()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.add_scaled"><code class="docutils literal notranslate"><span class="pre">add_scaled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.work_array"><code class="docutils literal notranslate"><span class="pre">work_array()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.polar_nonlocal"><code class="docutils literal notranslate"><span class="pre">polar_nonlocal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.kane_kinetic"><code class="docutils literal notranslate"><span class="pre">kane_kinetic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.valley_exchange"><code class="docutils literal notranslate"><span class="pre">valley_exchange()</span></code></a></li>
@@ -2689,6 +2691,14 @@ iterations in all against 237 (5: 4.6e-11 in 44; 20: 45)</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="opennemo.solvers.scattering.CONSERVED_SPREAD">
+<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.scattering.</span></span><span class="sig-name descname"><span class="pre">CONSERVED_SPREAD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.01</span></em><a class="headerlink" href="#opennemo.solvers.scattering.CONSERVED_SPREAD" title="Link to this definition">#</a></dt>
+<dd><p>The relative spread of the block currents (<a class="reference internal" href="#opennemo.solvers.scattering.block_current_spread" title="opennemo.solvers.scattering.block_current_spread"><code class="xref py py-func docutils literal notranslate"><span class="pre">block_current_spread()</span></code></a>) above which a converged SCBA
+warns, and the most its default stop passes at <code class="docutils literal notranslate"><span class="pre">tol</span></code> 1e-3 or more (<code class="xref py py-func docutils literal notranslate"><span class="pre">_spread_limit()</span></code>): a spread above
+it passes only once it rests, and not where the terminals draw it in their leads’ band tails (TODO N168)</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="opennemo.solvers.scattering.CONTACT_SIDES">
 <span class="sig-prename descclassname"><span class="pre">opennemo.solvers.scattering.</span></span><span class="sig-name descname"><span class="pre">CONTACT_SIDES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('left',</span> <span class="pre">'right')</span></em><a class="headerlink" href="#opennemo.solvers.scattering.CONTACT_SIDES" title="Link to this definition">#</a></dt>
 <dd><p>the two contacts’ names, in the order of the per-side lists of a contact boundary (its orbitals and
@@ -3229,7 +3239,8 @@ Anderson’s stop was 2e-5 off.
 Over the 509 SCBA solves of the test suite it acted in 6, each in fewer iterations (60-155
 against 99-456), and left the others’ iterates unchanged. <code class="docutils literal notranslate"><span class="pre">None</span></code> takes
 <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SCBA_EDGE_STEP</span></code>. Results report <code class="docutils literal notranslate"><span class="pre">attrs[&quot;edge_newton_energies&quot;]</span></code> and
-<code class="docutils literal notranslate"><span class="pre">attrs[&quot;edge_newton_solves&quot;]</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">attrs[&quot;edge_newton_solves&quot;]</span></code>. An SCBA checkpoint (<code class="docutils literal notranslate"><span class="pre">scba_checkpoint</span></code>) holds the steps’ state
+since 2026-12-16 (ROADMAP N145; before, it refused <code class="docutils literal notranslate"><span class="pre">&quot;newton&quot;</span></code>), so a resumed SCBA takes them too.</p></li>
 <li><p><strong>non_blocking_check</strong> (<em>str</em><em> | </em><em>None</em>) – What the warning of a self-consistent mechanism without Pauli blocking (<code class="docutils literal notranslate"><span class="pre">pauli_blocking=False</span></code>)
 reads (TODO N87; <code class="xref py py-func docutils literal notranslate"><span class="pre">_warn_non_blocking()</span></code>). <code class="docutils literal notranslate"><span class="pre">&quot;density_error&quot;</span></code> (default): an estimate of each
 coupled orbital’s relative density error, the occupation weighed by the phonon’s share of the
@@ -3374,7 +3385,30 @@ Each of these also holds the block currents to 10 <code class="docutils literal 
 1 %, or to a spread that no longer falls by 0.1 % of itself an iteration (a floor: a grid, a
 clipped G^p): the observables’ change says how far the iterate is only when the iteration is not
 crawling (at a slow mode’s ratio ρ the distance is change / (1 − ρ); <code class="docutils literal notranslate"><span class="pre">_spread_limit</span></code>).
-A spread above 1 % stops once it no longer falls by 1 % of itself an iteration, with a warning.
+A spread above 1 % stops once it no longer falls by 1 % of itself an iteration, with a warning,
+except where it is a lead’s band tail: where the terminals draw more than 1 % of the current
+(<a class="reference internal" href="#opennemo.solvers.scattering.CONSERVED_SPREAD" title="opennemo.solvers.scattering.CONSERVED_SPREAD"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONSERVED_SPREAD</span></code></a>) at energies at which their leads have no propagating state, the stop is
+held (<code class="docutils literal notranslate"><span class="pre">attrs[&quot;tail_held&quot;]</span></code> counts the iterations; TODO N168). Just under a lead’s band edge an
+elastic mechanism’s broadening gives the device a band tail that only the lead’s <code class="docutils literal notranslate"><span class="pre">eta_lead</span></code>
+reaches: its occupation relaxes by η / Γ an iteration (its mode of the Born map lies within 1e-10
+of 1), and the broadened start fills it at the leads’ mean occupation. What fills it is the SCBA’s
+own fixed point, which the loop’s Anderson steps reach along that mode once the stop does not end
+them: on book 06_01_07’s wire at V_G = 0 with the acoustic phonon alone on the slice’s trace (the
+source extension’s tail 0.4 meV under its lead’s edge) the stop at 36 iterations left the tail at
+0.169 (half the source’s 0.338) and the bond currents 68 % apart, the left terminal at 1.6 times
+the ballistic current; held once, the loop reached the tail’s fixed point, the source’s Fermi
+function (0.338: the drain does not reach it through the barrier), in 42 iterations with the
+currents within 0.02 % and 1/1.121 of the ballistic one. At the fixed point the terminals’ flow
+there is 4e-8 of the current. A tail whose flow the leads’ bands at every k-point do not mark (a
+lead with propagating states of another subband at that energy, an overlap) stops as before.
+The hold is only where its fixed point is conserved (<code class="xref py py-meth docutils literal notranslate"><span class="pre">_tail_energies()</span></code>; N168 follow-up): not
+with a mechanism whose self-energy on a pair reads G on other pairs (<code class="docutils literal notranslate"><span class="pre">pair_local</span></code> False:
+<code class="xref py py-class docutils literal notranslate"><span class="pre">BondPhonon</span></code>’s Σ_nn takes the neighbours’ G_ll, <code class="xref py py-class docutils literal notranslate"><span class="pre">BondModulationPhonon</span></code>’s layer
+sandwiches), whose phonons carry part of the current between atoms past the Hamiltonian’s
+slab-to-slab blocks, so those blocks’ currents stay apart at the fixed point (≈ 1 % on the test
+wires, 7 % on a one-cell Si wire: <code class="xref py py-meth docutils literal notranslate"><span class="pre">BondPhonon.boundary_currents()</span></code> adds the phonons’ part); nor
+at a lead with no propagating state on the whole grid (a truncated mode-space basis), whose
+terminal current is all drawn through its <code class="docutils literal notranslate"><span class="pre">eta_lead</span></code> at any iterate.
 <code class="docutils literal notranslate"><span class="pre">&quot;conserved&quot;</span></code>: the integrated test, and the block currents within 1 % of each other (the
 conservation warning level), with no allowance for a spread above it that has stopped falling. A
 net current that is a small difference of large opposite flows can plateau: on Koswatta’s
@@ -3583,7 +3617,9 @@ the grid and the levels: where a level bound below both leads’ bands lies in t
 and keeps its start where every such level’s line spans ten of the given grid’s steps
 (<code class="xref py py-func docutils literal notranslate"><span class="pre">_level_line_spans()</span></code>; the lines <a class="reference internal" href="#opennemo.solvers.scattering.DissipativeTransport.solve_adaptive" title="opennemo.solvers.scattering.DissipativeTransport.solve_adaptive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve_adaptive()</span></code></a> calls resolved), and starts from Σ = 0
 otherwise; <code class="docutils literal notranslate"><span class="pre">&quot;given&quot;</span></code> with no such level, every stored solve’s start there. Against each grid’s
-fixed point on the well (m = 0.067) the default stops at 1.42411 on 0.1 meV and 1.40586 on 0.05 meV
+fixed point on the well (m = 0.067; these numbers under <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>, under
+<code class="docutils literal notranslate"><span class="pre">auto</span></code> the fixed points are 1.38817 and 1.38853, book 10_01_04 §11) the default stops at 1.42411
+on 0.1 meV and 1.40586 on 0.05 meV
 (the fixed points 1.42408–1.42416, the spread of tol-1e-9 and 1e-10 stops, and 1.40587) where
 Σ = 0 stops at 1.42279 (−0.09 %) and 1.40299 (−0.20 %); with m = 0.25 the two starts stop alike
 (−0.013 %, −0.009 % and −0.011 % on 0.1, 0.05 and 0.025 meV from the quarter, −0.012 %, −0.013 %
@@ -3613,7 +3649,8 @@ grid of a <a class="reference internal" href="#opennemo.solvers.scattering.Dissi
 elsewhere. It was made for the well of <code class="docutils literal notranslate"><span class="pre">start_grid</span></code>: with <code class="docutils literal notranslate"><span class="pre">outscattering_guard=&quot;off&quot;</span></code> its 0.1 meV
 grid started on the quarter stopped at 1.4210 (0.22 % low, a gap of 1.2e-3 and a distance of
 2.3e-2), and held, at its fixed point, 1.4242 (67 + 36 iterations against 18 + 59). With the default
-guard the stop alone is there too: 1.42411 in 83 + 20, held 1.42410 in 85 + 24. <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> is the
+guard the stop alone is there too: 1.42411 in 83 + 20, held 1.42410 in 85 + 24 (all under
+<code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>). <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> is the
 default (since 2026-11-14): over nine quarter starts (m = 0.067 on 0.1 and 0.05 meV, m = 0.25 on
 0.1, 0.05 and 0.025 meV, bulk leads on 0.05 meV, 0.1 meV at 0 and 0.1 V and at D = 1e-3 eV²) the
 two lie 0.0057 % from the fixed points on average, no pair more than 0.0034 % apart (the fixed
@@ -4483,7 +4520,9 @@ resumed loop solves no NEGF it has solved already; the Anderson mixer’s ring h
 use, the previous iterate and residual, the restart norm and counters, in its own storage, float64 or
 float32); the stop test’s state (the rounding readings, the held counters, the trace of residuals and Σ
 changes, the level fillings, the sweeps chosen from the connected blocks); the mechanisms’ clipped
-G^p counts; the Born iteration and the SCBA’s seconds; the caller’s <code class="docutils literal notranslate"><span class="pre">context</span></code> (the drivers keep the
+G^p counts; since 2026-12-16 the band edge’s Newton steps (<code class="docutils literal notranslate"><span class="pre">edge_step=&quot;newton&quot;</span></code>, ROADMAP N145: the stall
+test’s window and counts, the energies taken, damped and ever taken, their Newton steps and residuals at the
+stall, the solves); the Born iteration and the SCBA’s seconds; the caller’s <code class="docutils literal notranslate"><span class="pre">context</span></code> (the drivers keep the
 gate, the Poisson step and that step’s potential φ there); and, in its JSON header, the keys below. The
 potential the SCBA itself reads (the sites’ potential energy) is in the identity, as a digest.</p>
 <p>Its keys:</p>
@@ -4495,7 +4534,9 @@ is <strong>refused</strong> (<a class="reference internal" href="18_08_infrastru
 another path;</p></li>
 <li><p>since 2026-12-01 the run’s checked settings too (<a class="reference internal" href="#opennemo.solvers.scba_checkpoint.run_settings" title="opennemo.solvers.scba_checkpoint.run_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_settings()</span></code></a>; review of 2026-11-27, K8, TODO
 N131 (9)): each mechanism’s parameters (the fields it is made from, an array by its digest), the options
-the mechanisms read (<a class="reference internal" href="#opennemo.solvers.scba_checkpoint.MECHANISM_OPTIONS" title="opennemo.solvers.scba_checkpoint.MECHANISM_OPTIONS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MECHANISM_OPTIONS</span></code></a>, the environment applied), the leads’ broadening and a
+the mechanisms read (<a class="reference internal" href="#opennemo.solvers.scba_checkpoint.MECHANISM_OPTIONS" title="opennemo.solvers.scba_checkpoint.MECHANISM_OPTIONS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MECHANISM_OPTIONS</span></code></a>, the environment applied), the leads’ broadening (and
+since 2026-12-16 the band edge’s step the SCBA takes, <code class="docutils literal notranslate"><span class="pre">edge_step</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;anderson&quot;</span></code> where the Newton steps
+do not apply, whatever was asked; a file without it is compared on the rest) and a
 digest of the device Hamiltonian’s blocks without a potential. Before, the settings held the mechanisms’
 classes alone, and an SCBA with <code class="docutils literal notranslate"><span class="pre">OpticalPhonon(0.002,</span> <span class="pre">0.03)</span></code> resumed after Born iteration 3 the file
 <code class="docutils literal notranslate"><span class="pre">OpticalPhonon(0.02,</span> <span class="pre">0.05)</span></code> wrote under the same key (Σ change 5.45 at its first iteration). A file
@@ -4509,11 +4550,15 @@ grid), and it is not used, with a line saying so; this SCBA’s first write repl
 </ul>
 <p>What it does not hold, and is refused (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>) where it would be needed: the energy ranks’ loop
 (<code class="docutils literal notranslate"><span class="pre">layout</span></code> with energy ranks and <code class="docutils literal notranslate"><span class="pre">exchange=&quot;neighbors&quot;</span></code>), the bulk leads’ boundary state
-(<code class="docutils literal notranslate"><span class="pre">contacts=&quot;bulk&quot;</span></code> with pairs across the boundary), the band edge’s Newton steps (<code class="docutils literal notranslate"><span class="pre">edge_step=&quot;newton&quot;</span></code>
-on a broadened start), and mechanisms that carry their own state from one Born iteration to the next
-(<a class="reference internal" href="#opennemo.solvers.scba_checkpoint.STATEFUL_MECHANISMS" title="opennemo.solvers.scba_checkpoint.STATEFUL_MECHANISMS"><code class="xref py py-data docutils literal notranslate"><span class="pre">STATEFUL_MECHANISMS</span></code></a>). Without a <code class="docutils literal notranslate"><span class="pre">path</span></code> (the lines alone, nothing held) only the energy ranks’ loop,
-which prints no lines, is refused (before 2026-12-01 every case above was, so a BondPhonon solve whose
-leads’ first cells take the device’s in-scattering printed none). The tolerance, the stop test and the
+(<code class="docutils literal notranslate"><span class="pre">contacts=&quot;bulk&quot;</span></code> with pairs across the boundary), and mechanisms that carry their own state from one
+Born iteration to the next (<a class="reference internal" href="#opennemo.solvers.scba_checkpoint.STATEFUL_MECHANISMS" title="opennemo.solvers.scba_checkpoint.STATEFUL_MECHANISMS"><code class="xref py py-data docutils literal notranslate"><span class="pre">STATEFUL_MECHANISMS</span></code></a>). The band edge’s Newton steps were refused here
+before 2026-12-16 (an SCBA that takes them checkpointed only with <code class="docutils literal notranslate"><span class="pre">edge_step=&quot;anderson&quot;</span></code>); a file written
+before then holds none, and an SCBA that would take them resumes from it on Anderson’s steps, as the file’s
+run took them, with a warning saying so. Since then the band edge’s step the SCBA takes is among the
+checked settings (<code class="docutils literal notranslate"><span class="pre">solver.edge_step</span></code>): a file of the other step is refused. Without a <code class="docutils literal notranslate"><span class="pre">path</span></code> (the lines
+alone, nothing held) only the energy ranks’ loop, which prints no lines, is refused (before 2026-12-01
+every case above was, the band edge’s Newton steps too, so a BondPhonon solve whose leads’ first cells take
+the device’s in-scattering printed none). The tolerance, the stop test and the
 iteration limit are not in the key: a resumed SCBA may run to another tolerance (an inexact Poisson
 iteration’s), from the same iterate.</p>
 <p>Exactness: a resumed SCBA continues from the saved state. Where the kernel gives the same bits for the
@@ -4788,7 +4833,7 @@ object by its class alone (what it holds is not compared).</p>
 <dd><p>What a checkpoint checks of its run beyond the mechanisms’ classes (module notes; TODO N131 (9)):
 each mechanism’s <a class="reference internal" href="#opennemo.solvers.scba_checkpoint.parameters" title="opennemo.solvers.scba_checkpoint.parameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">parameters()</span></code></a> (by its place and class), the options the mechanisms read
 (<a class="reference internal" href="#opennemo.solvers.scba_checkpoint.MECHANISM_OPTIONS" title="opennemo.solvers.scba_checkpoint.MECHANISM_OPTIONS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MECHANISM_OPTIONS</span></code></a>, the environment applied), the solver’s settings given as <code class="docutils literal notranslate"><span class="pre">solver</span></code> (the
-leads’ broadening) and <a class="reference internal" href="#opennemo.solvers.scba_checkpoint.hamiltonian_digest" title="opennemo.solvers.scba_checkpoint.hamiltonian_digest"><code class="xref py py-func docutils literal notranslate"><span class="pre">hamiltonian_digest()</span></code></a>.</p>
+leads’ broadening and the band edge’s step) and <a class="reference internal" href="#opennemo.solvers.scba_checkpoint.hamiltonian_digest" title="opennemo.solvers.scba_checkpoint.hamiltonian_digest"><code class="xref py py-func docutils literal notranslate"><span class="pre">hamiltonian_digest()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9465,15 +9510,15 @@ contact self-energy. It is a <code class="docutils literal notranslate"><span cl
 <p>On the 20-cell two-band chain with a correlated potential (elastic, λ = 0.15 nm) the current is the
 same to 1e-10 with either (G^R at the boundary is the lead’s). With a polar-optical phonon on
 neighbouring slabs (ħω = 50 meV, ε 12.9 / 10.9, 0.02 nm³ per site: D(0) = 4.7 meV², D(0.3 nm) = 1.8 meV²;
-2 mV, 1.25 meV grid) the drop of the local occupation into the last cell is 0.99952 of the interior’s
-(the first 0.99991), where the lead’s equilibrium coupling left it at 1.0896 (the mirrored chain: 1.0919
-at the first cell, 1.0016 here; 40 cells: 1.0924 against 1.0009); the interior varies by 1.8e-3 with both,
-a standing wave of the chain’s, not the grid’s detailed balance: the same on a 0.625 meV grid and with the
-trapezoid shift overlap, which keeps that balance exactly here (ħω is 40 steps; the end drops then 0.99980
-and 0.99969, which the exact overlap reaches on the 0.625 meV grid), the terminals agree to 7e-11 (tol
-1e-9), and the
-SCBA takes 11 iterations with either (14 against 12 at 40 cells). The resistance moves by −3.6 Ω of
-13.9 kΩ (−3.3 Ω at 40 cells, the resistance per cell inside the same to 4e-4): a boundary resistance.
+2 mV, 1.25 meV grid) the drop of the local occupation into the last cell is 0.99969 of the interior’s
+(the first 0.99980), where the lead’s equilibrium coupling left it at 1.0899 (the mirrored chain: 1.0917
+at the first cell, 1.0014 here; 40 cells: 1.0927 against 1.0012); the interior varies by 1.8e-3 with both,
+a standing wave of the chain’s, not the grid’s detailed balance, which the default’s trapezoid shift overlap
+keeps exactly here (ħω is 40 steps): the same on a 0.625 meV grid (with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>
+the end drops are 0.99991 and 0.99952, and reach the trapezoid’s on the 0.625 meV grid), the terminals agree
+to 4e-11 (tol 1e-9), and the
+SCBA takes 11 iterations with either (12 at 40 cells). The resistance moves by −3.6 Ω of
+13.9 kΩ (−3.3 Ω at 40 cells, the resistance per cell inside the same to 3e-4): a boundary resistance.
 Book 10_01_05 §5. Full pair storage, as the in-scattering; per k at several transverse k.</p>
 <p><strong>The boundary in mode-space leads</strong> (2026-10-28). On a
 <a class="reference internal" href="18_04_transport.html#opennemo.models.modespace.ModeSpaceDissipativeTransport" title="opennemo.models.modespace.ModeSpaceDissipativeTransport"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModeSpaceDissipativeTransport</span></code></a> the boundary terms above (the pairs’
@@ -9502,9 +9547,10 @@ exchange likewise. On the 1.1 nm sp3s* Si wire, 65 modes for 160 orbitals (four 
 neighbouring slabs (ħω = 63 meV) gives the current to 5.5e-6 and the drop of the local occupation per
 slab (over its mean) to 5e-5 (1.05333, 0.96306, 0.98361 against 1.05333, 0.96311, 0.98356), where the
 lead’s equilibrium at the boundary was 1.7e-2 off in the current and put the last drop at 1.02678; the
-bond modulation (60 meV) the current to 2.2e-5 (the basis’s 1.2e-5 with the lead’s equilibrium coupling
-on both sides) and the drops to 1.2e-4 (1.03488, 0.98211, 0.98301 against 1.03479, 0.98223, 0.98298),
-where the lead’s equilibrium coupling was 1.1e-2 off with the drops 1.01914, 0.98213, 0.99874. Cost
+bond modulation (60 meV) the current to 2.3e-5 (the basis’s 1.2e-5 with the lead’s equilibrium coupling
+on both sides) and the drops to 1.3e-4 (1.03053, 0.98283, 0.98663 against 1.03040, 0.98296, 0.98664),
+where the lead’s equilibrium coupling was 1.1e-2 off with the drops 1.01434, 0.98290, 1.00276 (the
+default’s trapezoid shift overlap; with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code> 2.2e-5 and 1.2e-4). Cost
 (four threads of a loaded Mac): 34 s against 22 s with the lead’s equilibrium (polar), 38 against 30 s
 (bond modulation); the orbital solves 80 and 66 s. Book 10_01_05 §5.</p>
 <p><strong>The boundary at several transverse k</strong> (2026-10-28). With a list of k-points the device’s local
@@ -9530,10 +9576,11 @@ tol 1e-9) the drop of the local occupation into the first and last cell with a c
 the k-points relaxing into each other), where the lead’s equilibrium left them at 0.99964 and 0.98981; the
 current moves by +4.1e-4, the terminals agree to 1.3e-11 and the SCBA takes the same 18 iterations; on 20
 cells 1.00019 and 1.00020 against 0.99975 and 0.98992 (+3.9e-4). With a polar-optical phonon on
-neighbouring slabs (its Σ^R from the device, the contact self-energy per k) the end drops are 1.00062 and
-0.99934, the interior within 7e-4 (mostly not the grid’s detailed balance: with the trapezoid shift overlap,
-which keeps it exactly on this 2.5 meV grid, 1.00024, 1.00000 and 6e-4), where the lead’s equilibrium gave
-0.9963 and 0.8866 (20 cells and a 1.25 meV grid: 1.0009 and 1.0007 against 0.9963 and 0.8875); the current
+neighbouring slabs (its Σ^R from the device, the contact self-energy per k) the end drops are 1.00024 and
+1.00000, the interior within 6e-4 (mostly not the grid’s detailed balance, which the default’s trapezoid shift
+overlap keeps exactly on this 2.5 meV grid: 1.00062, 0.99934 and 7e-4 with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>),
+where the lead’s equilibrium gave 0.9963 and 0.8866 (20 cells and a 1.25 meV grid: 1.0006 and 1.0009 against
+0.9960 and 0.8877); the current
 moves by −7.4e-5 and the terminals agree to 1.6e-10 (2.4e-9 before, at tol 1e-9), in 11 iterations against 9.
 Each k’s kernel call is the call it was; the boundary adds per iteration the products on the contact
 slab’s blocks at every k (the 12-cell film: 7.8 and 3.9 s for the correlated and the polar solve, against
@@ -10363,7 +10410,8 @@ outweighs a 2 mV response (the occupation fraction’s drops run 1.53 … −0.9
 where every bin energy is a whole number of steps, at 2 mV (0.54 nm sp3s* wire, 6 slabs, μ 0.1 eV above the
 edge, 108 energies, tol 1e-8) the reference’s own drops run 1.051 … 0.950 of the interior’s with 8 extension
 slabs and 1.008 … 0.993 with 16 (its spread 4.4e-2 in the end drops, 9e-4 in the contact densities), the
-six-slab device’s 1.32 … 0.69: the end drops are 0.317 and −0.305 off the 16-slab reference’s with
+six-slab device’s 1.32 … 0.69 (all with <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code>): the end drops are 0.317 and
+−0.305 off the 16-slab reference’s with
 <code class="docutils literal notranslate"><span class="pre">&quot;lead_equilibrium&quot;</span></code>, 0.322 and −0.314 with <code class="docutils literal notranslate"><span class="pre">&quot;device_nonequilibrium&quot;</span></code>, the contact densities 5.6e-3 and
 5.8e-3 against 5.2e-3 and 5.7e-3. The cells’ change lies inside the reference’s resolution, and it is not what
 leaves the drops off: their δτ falls tenfold a cell from the first (1.8e-2 to 5e-7 at 50 mV), their δΣ^R is
@@ -10597,8 +10645,8 @@ the retarded self-energy of a pair-local mechanism’s pairs that straddle the d
 <dt class="sig sig-object py" id="opennemo.solvers.lead_scattering.DEFAULT_CONTACT_BOUNDARY_PAIR_COUPLING">
 <span class="sig-prename descclassname"><span class="pre">opennemo.solvers.lead_scattering.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_CONTACT_BOUNDARY_PAIR_COUPLING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'device_green_function'</span></em><a class="headerlink" href="#opennemo.solvers.lead_scattering.DEFAULT_CONTACT_BOUNDARY_PAIR_COUPLING" title="Link to this definition">#</a></dt>
 <dd><p>the closer to a uniform chain (a polar-optical
-phonon on neighbouring slabs, two-band chain, 2 mV: the drop into the last cell 0.99952 of the
-interior’s, against 1.0896 with the bulk lead’s equilibrium Σ^R; elastic mechanisms unchanged to 1e-10)</p>
+phonon on neighbouring slabs, two-band chain, 2 mV: the drop into the last cell 0.99969 of the
+interior’s, against 1.0899 with the bulk lead’s equilibrium Σ^R; elastic mechanisms unchanged to 1e-10)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>from the device’s G and G^n every SCBA iteration</p>
@@ -18441,16 +18489,18 @@ along the axis and m_d across it, Q is the momentum the phonon takes, whatever t
 
 <dl class="py function">
 <dt class="sig sig-object py" id="opennemo.solvers.valley_ladder.polar_convolve">
-<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">polar_convolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.polar_convolve" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">polar_convolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.polar_convolve" title="Link to this definition">#</a></dt>
 <dd><p>Σ_l W[|L − M|, j, l] x[E, l, L, M] (ne, nq, ns, ns) of a chain’s (ne, nq, ns, ns) <code class="docutils literal notranslate"><span class="pre">x</span></code> and the kernel
 <code class="docutils literal notranslate"><span class="pre">kernel</span></code> W (ns, nq, nq) of <a class="reference internal" href="#opennemo.solvers.valley_ladder.polar_chain_weights" title="opennemo.solvers.valley_ladder.polar_chain_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">polar_chain_weights()</span></code></a>: as one contraction with W spread over the pairs
 of sites (ns, ns, nq, nq) where that is at most 2²⁵ numbers (256 MB), else one distance (a diagonal of
-every matrix) at a time.</p>
+every matrix) at a time. <code class="docutils literal notranslate"><span class="pre">out</span></code> (2026-12-16; None: a new array) a complex array of <code class="docutils literal notranslate"><span class="pre">x</span></code>’s shape, not
+<code class="docutils literal notranslate"><span class="pre">x</span></code> itself, to write the result into (the same numbers).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>NDArray</em><em>[</em><em>complex128</em><em>]</em>)</p></li>
 <li><p><strong>kernel</strong> (<em>NDArray</em><em>[</em><em>float64</em><em>]</em>)</p></li>
+<li><p><strong>out</strong> (<em>NDArray</em><em>[</em><em>complex128</em><em>] </em><em>| </em><em>None</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -18463,7 +18513,9 @@ every matrix) at a time.</p>
 <dt class="sig sig-object py" id="opennemo.solvers.valley_ladder.add_scaled">
 <span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">add_scaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.add_scaled" title="Link to this definition">#</a></dt>
 <dd><p>out += factor x in place: BLAS’s axpy where both are contiguous complex arrays (no temporary; about
-five times numpy’s on the chains’ (ne, nq, ns, ns) arrays), else numpy’s.</p>
+five times numpy’s on the chains’ (ne, nq, ns, ns) arrays), else numpy’s, by blocks of the first axis
+where the arrays are large and of one shape (2026-12-16: the product’s temporary a block’s, not a whole
+array’s; the same numbers).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -18479,8 +18531,26 @@ five times numpy’s on the chains’ (ne, nq, ns, ns) arrays), else numpy’s.<
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="opennemo.solvers.valley_ladder.work_array">
+<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">work_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buffer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.work_array" title="Link to this definition">#</a></dt>
+<dd><p>A complex array of <code class="docutils literal notranslate"><span class="pre">shape</span></code> in the memory of the contiguous complex <code class="docutils literal notranslate"><span class="pre">buffer</span></code> (2026-12-16; its
+first elements, whatever its own shape), or None when there is none or it is too small.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>buffer</strong> (<em>NDArray</em><em>[</em><em>complex128</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>shape</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>NDArray[<em>complex128</em>] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="opennemo.solvers.valley_ladder.polar_nonlocal">
-<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">polar_nonlocal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coupling</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threaded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.polar_nonlocal" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">polar_nonlocal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coupling</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threaded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">work</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.polar_nonlocal" title="Link to this definition">#</a></dt>
 <dd><p>The polar optical phonon’s non-local width Γ and in-scattering Σ^in (ne, nq, ns, ns) of a chain from
 its own G^n <code class="docutils literal notranslate"><span class="pre">gn</span></code> and spectral function <code class="docutils literal notranslate"><span class="pre">spectral</span></code> A = i(G − G†) (ne, nq, ns, ns), with the kernel
 <code class="docutils literal notranslate"><span class="pre">kernel</span></code> (<a class="reference internal" href="#opennemo.solvers.valley_ladder.polar_chain_weights" title="opennemo.solvers.valley_ladder.polar_chain_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">polar_chain_weights()</span></code></a>), <code class="docutils literal notranslate"><span class="pre">coupling</span></code> C (eV² nm,
@@ -18498,6 +18568,13 @@ one kernel (2026-12-10: the LO phonon–plasmon coupled modes): the sums run ove
 convolutions done once. <code class="docutils literal notranslate"><span class="pre">threaded</span></code> (2026-12-15; False: as before) does the convolutions and the shifted
 sums on chunks of the energies in threads (<code class="docutils literal notranslate"><span class="pre">thread_map</span></code>): the same sums, the Lindhard loss’s many
 kernels’ (<a class="reference internal" href="#opennemo.solvers.roughness.lindhard_lo_phonons" title="opennemo.solvers.roughness.lindhard_lo_phonons"><code class="xref py py-func docutils literal notranslate"><span class="pre">opennemo.solvers.roughness.lindhard_lo_phonons()</span></code></a>).</p>
+<p>Memory (2026-12-16): three (ne, nq, ns, ns) arrays beside the inputs, the masked source, its convolution
+and Σ^in (the second convolution written over the first, Γ built in the source’s array), where it took
+four; the threaded form likewise without the whole A − G^n. The same numbers as before, bit for bit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">work</span></code> (2026-12-16; None: a new array) a contiguous complex array of at least <code class="docutils literal notranslate"><span class="pre">gn</span></code>’s size whose memory
+holds the convolution (the caller’s idle array: the Γ period’s kept G while its chain is solved), and
+<code class="docutils literal notranslate"><span class="pre">out</span></code> (None: new arrays) the two arrays (<code class="docutils literal notranslate"><span class="pre">gn</span></code>’s shape, C-contiguous) Γ and Σ^in are written into and
+returned as; neither may be an input. The same numbers, bit for bit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -18509,6 +18586,8 @@ kernels’ (<a class="reference internal" href="#opennemo.solvers.roughness.lind
 <li><p><strong>nb</strong> (<em>float</em><em> | </em><em>Sequence</em><em>[</em><em>float</em><em>]</em>)</p></li>
 <li><p><strong>on</strong> (<em>NDArray</em><em>[</em><em>float64</em><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>threaded</strong> (<em>bool</em>)</p></li>
+<li><p><strong>work</strong> (<em>NDArray</em><em>[</em><em>complex128</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>out</strong> (<em>tuple</em><em>[</em><em>NDArray</em><em>[</em><em>complex128</em><em>]</em><em>, </em><em>NDArray</em><em>[</em><em>complex128</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -18624,7 +18703,7 @@ the outgoing lead’s own bond at the top <code class="docutils literal notransl
 
 <dl class="py function">
 <dt class="sig sig-object py" id="opennemo.solvers.valley_ladder.ladder_greens_dense">
-<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">ladder_greens_dense</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outgoing_lead</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.ladder_greens_dense" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">opennemo.solvers.valley_ladder.</span></span><span class="sig-name descname"><span class="pre">ladder_greens_dense</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outgoing_lead</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.ladder_greens_dense" title="Link to this definition">#</a></dt>
 <dd><p>The chain of <a class="reference internal" href="#opennemo.solvers.valley_ladder.ladder_greens" title="opennemo.solvers.valley_ladder.ladder_greens"><code class="xref py py-func docutils literal notranslate"><span class="pre">ladder_greens()</span></code></a> with a non-local self-energy beside its local ones (2026-12-09,
 <a class="reference internal" href="#opennemo.solvers.valley_ladder.ValleyLadder" title="opennemo.solvers.valley_ladder.ValleyLadder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValleyLadder</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">nonlocal_polar</span></code>): the width <code class="docutils literal notranslate"><span class="pre">gamma</span></code> and in-scattering <code class="docutils literal notranslate"><span class="pre">sin</span></code> (ne, nk, ns,
 ns, Hermitian; Σ^R = −iΓ/2) couple the sites of one period, so the period’s G and G^n are dense matrices,
@@ -18638,7 +18717,12 @@ of both ends: one inverse per energy and momentum. The outgoing lead past the to
 through the end sites’ bonds (as the Γ period’s polar self-energy). With <code class="docutils literal notranslate"><span class="pre">gamma</span></code> and <code class="docutils literal notranslate"><span class="pre">sin</span></code> zero it is
 <a class="reference internal" href="#opennemo.solvers.valley_ladder.ladder_greens" title="opennemo.solvers.valley_ladder.ladder_greens"><code class="xref py py-func docutils literal notranslate"><span class="pre">ladder_greens()</span></code></a> (to rounding).</p>
 <p>Returns <code class="docutils literal notranslate"><span class="pre">g</span></code> and <code class="docutils literal notranslate"><span class="pre">gn</span></code> (ne, nk, ns, ns) and the ends’ <code class="docutils literal notranslate"><span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">left_in</span></code>, <code class="docutils literal notranslate"><span class="pre">right</span></code>, <code class="docutils literal notranslate"><span class="pre">right_in</span></code>
-(ne, nk).</p>
+(ne, nk). <code class="docutils literal notranslate"><span class="pre">spectral</span></code> (2026-12-16; False: as before) returns in place of <code class="docutils literal notranslate"><span class="pre">g</span></code> the spectral function
+<code class="docutils literal notranslate"><span class="pre">a</span></code> = i(G − G†) (ne, nk, ns, ns), written over G energy slab by energy slab, and G’s diagonal
+<code class="docutils literal notranslate"><span class="pre">g_diag</span></code> (ne, nk, ns): what <a class="reference internal" href="#opennemo.solvers.valley_ladder.ValleyLadder" title="opennemo.solvers.valley_ladder.ValleyLadder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValleyLadder</span></code></a> keeps, without a second dense array for A.</p>
+<p>Memory (2026-12-16): the in-scattering (local and non-local) is formed per block of energies, not as a
+whole (ne, nk, ns, ns) copy of <code class="docutils literal notranslate"><span class="pre">sin</span></code>; beside <code class="docutils literal notranslate"><span class="pre">sin</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma</span></code> the call holds G (or A) and G^n
+and one slab’s work. The same numbers as before, bit for bit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -18650,6 +18734,7 @@ through the end sites’ bonds (as the Γ period’s polar self-energy). With <c
 <li><p><strong>step</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
 <li><p><strong>outgoing_lead</strong> (<em>NDArray</em><em>[</em><em>complex128</em><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>band</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>NDArray</em><em>[</em><em>float64</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>spectral</strong> (<em>bool</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -18688,7 +18773,13 @@ acts on it unchanged. The bonds across the period’s ends join a site at E to t
 self-energy beside its local ones (<a class="reference internal" href="#opennemo.solvers.valley_ladder.ValleyLadder.solve" title="opennemo.solvers.valley_ladder.ValleyLadder.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">gamma_nl</span></code> and <code class="docutils literal notranslate"><span class="pre">sin_nl</span></code>, the polar optical
 phonon’s of <a class="reference internal" href="#opennemo.solvers.valley_ladder.polar_nonlocal" title="opennemo.solvers.valley_ladder.polar_nonlocal"><code class="xref py py-func docutils literal notranslate"><span class="pre">polar_nonlocal()</span></code></a>): its G and G^n are then the period’s dense matrices
 (<a class="reference internal" href="#opennemo.solvers.valley_ladder.ladder_greens_dense" title="opennemo.solvers.valley_ladder.ladder_greens_dense"><code class="xref py py-func docutils literal notranslate"><span class="pre">ladder_greens_dense()</span></code></a>), kept as <code class="docutils literal notranslate"><span class="pre">g_full</span></code> and <code class="docutils literal notranslate"><span class="pre">gn_full</span></code> (ne, nk, ns, ns), and <code class="docutils literal notranslate"><span class="pre">g</span></code> and <code class="docutils literal notranslate"><span class="pre">gn</span></code>
-their diagonals, which every local self-energy and count reads as before.</p>
+their diagonals, which every local self-energy and count reads as before. Since 2026-12-16 the chain
+keeps the spectral function <code class="docutils literal notranslate"><span class="pre">a_full</span></code> = i(G − G†) in place of <code class="docutils literal notranslate"><span class="pre">g_full</span></code> (None then; only A is read,
+<a class="reference internal" href="#opennemo.solvers.valley_ladder.ValleyLadder.spectral_full" title="opennemo.solvers.valley_ladder.ValleyLadder.spectral_full"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spectral_full()</span></code></a>; a <code class="docutils literal notranslate"><span class="pre">g_full</span></code> restored from an earlier checkpoint is read as before), and
+<a class="reference internal" href="#opennemo.solvers.valley_ladder.ValleyLadder.solve" title="opennemo.solvers.valley_ladder.ValleyLadder.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a> takes the new non-local self-energies it is given as its own (mixed in their arrays) and
+lets go of the last dense state before it solves the next: the chain holds four (ne, nk, ns, ns) arrays
+between iterations and at most four while it solves, where it held up to nine. The same numbers as
+before, bit for bit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -18750,7 +18841,9 @@ their diagonals, which every local self-energy and count reads as before.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="opennemo.solvers.valley_ladder.ValleyLadder.spectral_full">
 <span class="sig-name descname"><span class="pre">spectral_full</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#opennemo.solvers.valley_ladder.ValleyLadder.spectral_full" title="Link to this definition">#</a></dt>
-<dd><p>A = i(G − G†) of the dense period (<code class="docutils literal notranslate"><span class="pre">nonlocal_polar</span></code>; ne, nk, ns, ns).</p>
+<dd><p>A = i(G − G†) of the dense period (<code class="docutils literal notranslate"><span class="pre">nonlocal_polar</span></code>; ne, nk, ns, ns): the array the chain keeps
+(<code class="docutils literal notranslate"><span class="pre">a_full</span></code>, not a copy: read it, do not write it), or from a <code class="docutils literal notranslate"><span class="pre">g_full</span></code> restored from a checkpoint
+written before 2026-12-16.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>NDArray[<em>complex128</em>]</p>
@@ -18779,8 +18872,11 @@ with it.</p>
 <dd><p>One step of the loop: the scattering’s new <code class="docutils literal notranslate"><span class="pre">gamma</span></code> and <code class="docutils literal notranslate"><span class="pre">sin</span></code> (ne, nk, ns) mixed into the
 valley’s by <code class="docutils literal notranslate"><span class="pre">mixing</span></code> (<code class="docutils literal notranslate"><span class="pre">first</span></code>: taken as they are), the broadening’s in-scattering <code class="docutils literal notranslate"><span class="pre">relax_in</span></code> =
 2η f (ne, ns) added (None: none), and the chain solved. With <code class="docutils literal notranslate"><span class="pre">nonlocal_polar</span></code> the non-local width
-<code class="docutils literal notranslate"><span class="pre">gamma_nl</span></code> and in-scattering <code class="docutils literal notranslate"><span class="pre">sin_nl</span></code> (ne, nk, ns, ns) are mixed in alike (None: zero). Returns
-the largest relative change of them all, the new against the held ones.</p>
+<code class="docutils literal notranslate"><span class="pre">gamma_nl</span></code> and in-scattering <code class="docutils literal notranslate"><span class="pre">sin_nl</span></code> (ne, nk, ns, ns) are mixed in alike (None: zero): since
+2026-12-16 into their own arrays, which the chain then keeps (the caller’s arrays are overwritten
+with the mixed self-energies; the same numbers as mixing into the held ones), and the last dense
+A and G^n are let go before the chain is solved. Returns the largest relative change of them all,
+the new against the held ones.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -20475,8 +20571,10 @@ zero order) into <a class="reference internal" href="#module-opennemo.solvers.sc
 the first-order and Fröhlich couplings as k-coupled, non-local
 <code class="xref py py-class docutils literal notranslate"><span class="pre">KCoupledPhonon</span></code> self-energies (<a class="reference internal" href="#opennemo.simulations.mobility.sheet_kernel" title="opennemo.simulations.mobility.sheet_kernel"><code class="xref py py-func docutils literal notranslate"><span class="pre">sheet_kernel()</span></code></a>).
 The SCBA mobility of a sheet with the local self-energies is the Boltzmann one up to the
-collisional broadening ħ/τ that the SCBA includes. On MoS₂’s couplings it is 5–9 % higher, and the
-excess vanishes as the coupling weakens (book <code class="docutils literal notranslate"><span class="pre">10_scattering/mos2_phonon_limited_mobility</span></code>).</p>
+collisional broadening ħ/τ that the SCBA includes. On MoS₂’s couplings it is 2–3 % higher between 40 and
+80 nm with the four q-independent phonons and about 7 % in the acoustic phonons’ diffusive limit, with the
+energy grid from below the band edge, and the excess vanishes as the coupling weakens (book
+<code class="docutils literal notranslate"><span class="pre">10_scattering/mos2_phonon_limited_mobility</span></code>, <code class="docutils literal notranslate"><span class="pre">15_benchmarks/15_09_studies/15_09_03_mos2_scba_mobility</span></code>).</p>
 <p>Units: energies eV, lengths nm, ρ kg/m², sound velocities m/s, rates 1/s, mobilities cm²/Vs.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="opennemo.simulations.mobility.ELASTIC_MECHANISMS">
@@ -28731,6 +28829,7 @@ around the atom where the bond has it (atom j at the bond’s image).</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-opennemo.solvers.scattering"><code class="docutils literal notranslate"><span class="pre">opennemo.solvers.scattering</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.BROADENED_START_DAMPED_STEPS"><code class="docutils literal notranslate"><span class="pre">BROADENED_START_DAMPED_STEPS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.CONSERVED_SPREAD"><code class="docutils literal notranslate"><span class="pre">CONSERVED_SPREAD</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.CONTACT_SIDES"><code class="docutils literal notranslate"><span class="pre">CONTACT_SIDES</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.LINE_GRID_RATIO"><code class="docutils literal notranslate"><span class="pre">LINE_GRID_RATIO</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.scattering.ContactBlocks"><code class="docutils literal notranslate"><span class="pre">ContactBlocks</span></code></a><ul class="nav section-nav flex-column">
@@ -29662,6 +29761,7 @@ around the atom where the bond has it (atom j at the bond’s image).</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.polar_chain_weights"><code class="docutils literal notranslate"><span class="pre">polar_chain_weights()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.polar_convolve"><code class="docutils literal notranslate"><span class="pre">polar_convolve()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.add_scaled"><code class="docutils literal notranslate"><span class="pre">add_scaled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.work_array"><code class="docutils literal notranslate"><span class="pre">work_array()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.polar_nonlocal"><code class="docutils literal notranslate"><span class="pre">polar_nonlocal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.kane_kinetic"><code class="docutils literal notranslate"><span class="pre">kane_kinetic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opennemo.solvers.valley_ladder.valley_exchange"><code class="docutils literal notranslate"><span class="pre">valley_exchange()</span></code></a></li>

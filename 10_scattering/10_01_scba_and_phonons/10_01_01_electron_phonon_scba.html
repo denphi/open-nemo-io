@@ -947,24 +947,21 @@ absorbs a phonon and moves down or up in energy by ħω.</p></li>
 self-consistent Born loop; 4. current conservation; 5. energy relaxation; 6. resistance against
 length and the mean free path; 7. atomistic bases: how many valleys a local
 self-energy reaches (<code class="docutils literal notranslate"><span class="pre">valley_weights</span></code>), on a Si wire against Boltzmann.</p>
-<p>Sections 1 to 8 set <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=exact</span></code> (how the optical phonon’s self-energies read
-G(E ± ħω) from the energy grid): their stored results were made with it, and they take hours. The default,
-<code class="docutils literal notranslate"><span class="pre">auto</span></code>, takes <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> on a grid that holds ħω and <code class="docutils literal notranslate"><span class="pre">exact</span></code> on one that does not; section 9 compares the
-two in numbers.</p>
+<p>Every section runs under the default <code class="docutils literal notranslate"><span class="pre">OPENNEMO_SHIFT_OVERLAP=auto</span></code> (how the optical phonon’s self-energies
+read G(E ± ħω) from the energy grid): <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> on a grid that holds ħω (section 3’s 20 meV grid, and the
+uniform grid <code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code> starts from where its step divides ħω) and <code class="docutils literal notranslate"><span class="pre">exact</span></code> on one that does not (the grids
+<code class="docutils literal notranslate"><span class="pre">solve_adaptive</span></code> refines, whose results are printed, and section 8’s band-edge grids); section 9 compares the two
+in numbers.</p>
 <p>The same solver is validated with reservoir relaxation (<code class="docutils literal notranslate"><span class="pre">15_benchmarks/nemo1d/default_rtd_outputs</span></code>)
 and against the Boltzmann mobility of bulk Si (<code class="docutils literal notranslate"><span class="pre">si_mobility_bulk_limit</span></code>).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">opennemo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nemo</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">opennemo.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">style</span><span class="p">,</span> <span class="n">viz</span>
 
 <span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1"># sections 1 to 8 were run with the shift operators' exact overlap; the default is "auto" (section 9)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENNEMO_SHIFT_OVERLAP"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"exact"</span>
 </pre></div>
 </div>
 </div>
@@ -1087,7 +1084,7 @@ how the current converges. The final solution is also refined on an adaptive ene
 elastic + optical  I =  17.229 µA,   7 SCBA iterations, 103 energies
 </pre></div>
 </div>
-<img alt="../../_images/60e233fce6c8392bdc64c6a6f3deee7273defd394c4d26a3f9513d05bf242958.png" src="../../_images/60e233fce6c8392bdc64c6a6f3deee7273defd394c4d26a3f9513d05bf242958.png" />
+<img alt="../../_images/83c97303ae43313175aeeb2bed79fedb284c0868365938322cbcab68fe657f44.png" src="../../_images/83c97303ae43313175aeeb2bed79fedb284c0868365938322cbcab68fe657f44.png" />
 </div>
 </div>
 </section>
@@ -1173,7 +1170,7 @@ The drop of the current’s mean energy inside the device is the heat given to t
 elastic + optical  mean energy -1.663 eV at the source side, -1.921 eV at the drain side: 258 meV per electron ≈ 4.3 phonons, 65 % of qV dissipated inside the device
 </pre></div>
 </div>
-<img alt="../../_images/14e06a79e84d1aff35e4d4c9e88cc01c3ddec944108b2b531538af7d2085a4e4.png" src="../../_images/14e06a79e84d1aff35e4d4c9e88cc01c3ddec944108b2b531538af7d2085a4e4.png" />
+<img alt="../../_images/abbda96321a9fc4e360be154579c632aa719484d46ec8f83e54d5749647c58e7.png" src="../../_images/abbda96321a9fc4e360be154579c632aa719484d46ec8f83e54d5749647c58e7.png" />
 </div>
 </div>
 <p>With the optical phonon the current slides down in energy along the potential, and most of the
@@ -1560,7 +1557,7 @@ D x 0.084, no empty-state factor       3.01           0.714
 1.09 nm wire, all phonons, in_window     2.97           0.678          0.746       -9.1 %
 </pre></div>
 </div>
-<img alt="../../_images/e1039044a75dab8e08011fa1613fe20973f72418ac7f3b767481f70a056ea5c5.png" src="../../_images/e1039044a75dab8e08011fa1613fe20973f72418ac7f3b767481f70a056ea5c5.png" />
+<img alt="../../_images/8c218dc31291f0b6baff8dc59a2375e53f87783c2f0ed583bf070a39a0a855b5.png" src="../../_images/8c218dc31291f0b6baff8dc59a2375e53f87783c2f0ed583bf070a39a0a855b5.png" />
 </div>
 </div>
 <p>Inelasticity alone moves the chain’s curve by about −1.5 % at 2 k_BT and −3 % at 3 k_BT; the
@@ -1594,14 +1591,14 @@ elastic ADP, against the same tube with one subband in the window:</p>
 one band (0 meV)                                           acoustic     0.60           0.944
 one band (0 meV)                                           acoustic     2.50           0.780
 one band (0 meV)                                           acoustic     3.00           0.747
-Δ4-like (0, 12, 67, 79 meV)                                acoustic     0.60           1.023
-Δ4-like (0, 12, 67, 79 meV)                                acoustic     2.50           0.816
-Δ4-like (0, 12, 67, 79 meV)                                acoustic     3.00           0.773
 wire bands (0, 12, 67, 86 meV; 0.57, 0.66, 0.41, 0.55 m0)  acoustic     0.60           1.012
 wire bands (0, 12, 67, 86 meV; 0.57, 0.66, 0.41, 0.55 m0)  acoustic     2.50           0.800
 wire bands (0, 12, 67, 86 meV; 0.57, 0.66, 0.41, 0.55 m0)  acoustic     3.00           0.757
 wire bands (0, 12, 67, 86 meV; 0.57, 0.66, 0.41, 0.55 m0)       all     2.50           0.760
 wire bands (0, 12, 67, 86 meV; 0.57, 0.66, 0.41, 0.55 m0)       all     3.00           0.714
+Δ4-like (0, 12, 67, 79 meV)                                acoustic     0.60           1.023
+Δ4-like (0, 12, 67, 79 meV)                                acoustic     2.50           0.816
+Δ4-like (0, 12, 67, 79 meV)                                acoustic     3.00           0.773
 
 1.09 nm wire in mode space (78 modes)                       phonons ħ/τ / kT  SCBA/Boltzmann
 atom_trace, ≤ 4 meV, slabs 8–16                                 all     2.51           0.725

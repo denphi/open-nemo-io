@@ -1108,7 +1108,12 @@ potential gives diagonal U_j and the uncoupled charge and current (1e-7). In a s
 modes) and uncoupled currents then agree within 0.3 % for an all-around gate, and within 1 % for
 a single top gate (two modes).
 Scattering enters the uncoupled mode space through Büttiker probes (<code class="docutils literal notranslate"><span class="pre">solve(buttiker=η)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">mode_space_chains.buttiker_mode_space</span></code>). Every node j carries the self-energy −iΓ_j/2 in every mode, with
+<code class="docutils literal notranslate"><span class="pre">mode_space_chains.buttiker_mode_space</span></code>). Every node j carries the self-energy −iΓ_j/2 in every mode above
+that mode’s subband edge at the node (<code class="docutils literal notranslate"><span class="pre">probe_band=&quot;local_edge&quot;</span></code>, the default: under its edge a mode has no
+final state; <code class="docutils literal notranslate"><span class="pre">&quot;everywhere&quot;</span></code> puts it at every energy, which fills each mode’s gap with a Lorentzian tail;
+<code class="docutils literal notranslate"><span class="pre">&quot;causal_edge&quot;</span></code> adds the band-limited Γ’s Kramers–Kronig real part, the elastic SCBA’s self-energy on a band
+of constant density of states with its edge kept at the local edge, so that each state keeps its spectral
+weight, moved upwards by (Γ/2π)[ln(2π(E − u)/Γ) + 1]), with
 Γ_j = η w_j, w_j the node’s lumped length and ħ/η the probe lifetime. Each node’s probe is one
 reservoir for all modes and valleys, at its own Fermi level μ_j. The μ_j are solved by Newton,
 with steps capped at 2 kT, for zero current per probe. An electron the probe absorbs comes back in
